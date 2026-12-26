@@ -23,6 +23,8 @@ export const createInvitationResponseSchema = z.object({
   invitedBy: z.object({ id: z.string() }),
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
+  /* Shown once, for the invite link. */
+  token: z.string(),
 });
 
 export const workspaceMemberInvitationSchema = z.object({
@@ -32,6 +34,8 @@ export const workspaceMemberInvitationSchema = z.object({
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
 });
+
+export const workspaceInvitationsResponseSchema = z.array(workspaceMemberInvitationSchema);
 
 export const workspaceMemberSchema = z.object({
   id: z.string(),

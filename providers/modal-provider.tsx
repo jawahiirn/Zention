@@ -3,8 +3,10 @@
 import type { ReactNode } from 'react';
 import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { InvitationModal } from '@/features/invitation/components/invitation-modal';
+import type { InviteLink } from '@/features/invitation/invite-link';
 import { OnboardingModal } from '@/features/onboarding/components/onboarding-modal';
 import { useOnboardingComplete } from '@/features/onboarding/hooks/use-onboarding-complete';
+import type { OnboardingValues } from '@/features/onboarding/types/request';
 
 export const ModalTypes = {
   ONBOARDING: 'onboarding',
@@ -45,6 +47,14 @@ export function ModalProvider({ children }: { children: ReactNode }) {
     setModalState(null);
   }, []);
 
+  const handleOnboardingComplete = useCallback(
+    async (data: OnboardingValues) => {
+      const inviteLinks = await complete(data);
+      if (inviteLinks.length > 0) openModal(ModalTypes.INVITATION, { inviteLinks });
+    },
+    [complete, openModal]
+  );
+
   const value = useMemo<ModalContextValue>(
     () => ({
       openModal,
@@ -61,13 +71,15 @@ export function ModalProvider({ children }: { children: ReactNode }) {
       <OnboardingModal
         open={modalState?.id === ModalTypes.ONBOARDING}
         onOpenChange={(v) => {
-          if (!v) closeModal();
+          // Finishing onboarding may already have opened the invite links.
+          if (!v) setModalState((current) => (current?.id === ModalTypes.ONBOARDING ? null : current));
         }}
-        onComplete={complete}
+        onComplete={handleOnboardingComplete}
         isPending={isPending}
       />
       <InvitationModal
         open={modalState?.id === ModalTypes.INVITATION}
+        initialLinks={modalState?.props?.inviteLinks as InviteLink[] | undefined}
         onOpenChange={(v) => {
           if (!v) closeModal();
         }}

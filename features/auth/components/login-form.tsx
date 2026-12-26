@@ -10,6 +10,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { InputGroupAddon } from '@/components/ui/input-group';
 import { useI18n } from '@/features/i18n/use-i18n';
+import { getPendingInvite, INVITE_PATH } from '@/features/invitation/invite-link';
 import { useAuthToken } from '@/hooks/use-auth-token';
 import { useLoginMutation } from '@/services/modules/auth';
 import { workspaceQueries } from '@/services/modules/workspace';
@@ -46,6 +47,11 @@ export function LoginForm() {
   };
 
   const postSubmission = async () => {
+    if (getPendingInvite()) {
+      router.replace(INVITE_PATH);
+      return;
+    }
+
     const workspaces = await queryClient.fetchQuery(workspaceQueries.list());
     router.replace(workspaces.length > 0 ? `/${workspaces[0].id}/home` : '/onboarding');
   };

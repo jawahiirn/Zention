@@ -4,22 +4,30 @@ import { useParams } from 'next/navigation';
 import * as React from 'react';
 import { toast } from 'sonner';
 import { useInviteByEmailMutation } from '@/services/modules/workspace';
+import { toInviteLink } from '../create-invite-links';
+import type { InviteLink } from '../invite-link';
 import { InvitationView } from './invitation-view';
+import { InviteLinkList } from './invite-link-list';
 import type { Tag } from './tag-input';
 
 interface Props {
   onOpenChange: () => void;
+  initialLinks?: InviteLink[];
 }
 
-export const InvitationContainer = ({ onOpenChange }: Props) => {
+export const InvitationContainer = ({ onOpenChange, initialLinks = [] }: Props) => {
   const params = useParams<{ workspaceId: string }>();
   const workspaceId = params?.workspaceId;
-  const { mutateAsync: invite, isPending } = useInviteByEmailMutation();
+  const { mutateAsync: invite } = useInviteByEmailMutation();
 
   const [tags, setTags] = React.useState<Tag[]>([]);
+  const [links, setLinks] = React.useState<InviteLink[]>(initialLinks);
+  const [isPending, setIsPending] = React.useState(false);
 
   const handleSendInvite = React.useCallback(
     async (tagsToSubmit: Tag[]) => {
+      if (isPending) return;
+
       if (!workspaceId) {
         toast.error('Workspace ID not found.');
         return;
@@ -37,30 +45,23 @@ export const InvitationContainer = ({ onOpenChange }: Props) => {
         return;
       }
 
-      try {
-        await Promise.all(
-          validTags.map((tag) =>
-            invite({
-              workspaceId,
-              data: { email: tag.email },
-            })
-          )
-        );
+      const emails = [...new Set(validTags.map((tag) => tag.email))];
+      setIsPending(true);
+      // Each token is shown only once, so one failure must not lose the others.
+      // Failures are toasted by the query client.
+      const results = await Promise.allSettled(emails.map((email) => invite({ workspaceId, data: { email } })));
+      setIsPending(false);
 
-        toast.success(`Successfully sent ${validTags.length} invitation(s)!`);
+      const created = results.flatMap((result) =>
+        result.status === 'fulfilled' ? [toInviteLink(workspaceId, result.value)] : []
+      );
+      const failed = emails.filter((_, index) => results[index].status === 'rejected');
 
-        // Update state to keep only invalid tags
-        setTags(invalidTags);
-
-        // If all emails were valid, close the dialog
-        if (invalidTags.length === 0) {
-          onOpenChange();
-        }
-      } catch (error: unknown) {
-        toast.error(error instanceof Error ? error.message : 'Failed to send invitations.');
-      }
+      setLinks((current) => [...current, ...created]);
+      // Keep what did not go through, to fix or retry.
+      setTags([...validTags.filter((tag) => failed.includes(tag.email)), ...invalidTags]);
     },
-    [workspaceId, invite, onOpenChange]
+    [workspaceId, invite, isPending]
   );
 
   return (
@@ -70,6 +71,9 @@ export const InvitationContainer = ({ onOpenChange }: Props) => {
       onSubmit={handleSendInvite}
       onCancel={onOpenChange}
       isPending={isPending}
-    />
+      cancelLabel={links.length > 0 ? 'Done' : 'Cancel'}
+    >
+      {links.length > 0 && <InviteLinkList links={links} />}
+    </InvitationView>
   );
 };
