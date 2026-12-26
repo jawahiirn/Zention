@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { InputGroupAddon } from '@/components/ui/input-group';
 import { useI18n } from '@/features/i18n/use-i18n';
+import { getPendingInvite } from '@/features/invitation/invite-link';
 import { useSignupMutation } from '@/services/modules/auth';
 import { type SignupFormValues, signupSchema } from '../schemas/auth.schema';
 import { AuthFormField } from './auth-form-field';
@@ -31,12 +32,15 @@ export function SignupForm() {
   const { mutate: signup, isPending } = useSignupMutation();
 
   const onSubmit = (data: SignupFormValues) => {
-    signup(data, {
-      onSuccess: () => {
-        toast.success('Account created! Please log in.');
-        router.replace('/');
-      },
-    });
+    signup(
+      { ...data, inviteToken: getPendingInvite()?.token },
+      {
+        onSuccess: () => {
+          toast.success('Account created! Please log in.');
+          router.replace('/');
+        },
+      }
+    );
   };
 
   return (

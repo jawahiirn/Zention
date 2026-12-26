@@ -5,6 +5,11 @@ export function proxy(request: NextRequest) {
   const token = request.cookies.get('auth_token')?.value;
   const { pathname } = request.nextUrl;
 
+  // Accepting an invite starts signed out and ends signed in, so it allows both.
+  if (pathname === '/invite') {
+    return NextResponse.next();
+  }
+
   const isAuthPage = ['/', '/signup'].includes(pathname);
 
   // Not logged in -> only allow auth pages

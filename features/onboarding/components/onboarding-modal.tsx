@@ -120,7 +120,8 @@ export function OnboardingModal({
   showCloseButton = false,
   isPending,
 }: OnboardingModalProps) {
-  const { data: allConfigs, isLoading } = useQuery(workspaceQueries.config());
+  // This modal is mounted on every page. Signed out, the request would get a 401 and bounce to the login page.
+  const { data: allConfigs, isLoading } = useQuery({ ...workspaceQueries.config(), enabled: open });
   const defaultConfigItem = allConfigs?.find((c) => c.key === 'default');
   const config = defaultConfigItem?.key === 'default' ? defaultConfigItem.config : undefined;
 

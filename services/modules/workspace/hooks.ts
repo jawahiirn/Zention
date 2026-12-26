@@ -2,11 +2,16 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { getMembers, setMembers } from '@/lib/workspace/member-store';
 import type { InviteByEmailRequest, WorkspaceMemberList } from '@/services/types';
-import { createWorkspace, getWorkspaceMembers, inviteByEmail } from './network';
+import { acceptInvitation, createWorkspace, getWorkspaceMembers, inviteByEmail } from './network';
 
 export const useCreateWorkspaceMutation = () =>
   useMutation({
     mutationFn: createWorkspace,
+  });
+
+export const useAcceptInvitationMutation = () =>
+  useMutation({
+    mutationFn: acceptInvitation,
   });
 
 export const useInviteByEmailMutation = () => {

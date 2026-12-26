@@ -4,14 +4,17 @@ import {
   createInvitationResponseSchema,
   createWorkspaceResponseSchema,
   getAllWorkspacesSchema,
+  workspaceInvitationsResponseSchema,
   workspaceMembersResponseSchema,
 } from '@/services/schemas';
 import type {
+  AcceptInvitationRequest,
   ConfigList,
   CreateInvitationResponse,
   CreateWorkspaceRequest,
   CreateWorkspaceResponse,
   InviteByEmailRequest,
+  WorkspaceInvitationList,
   WorkspaceList,
   WorkspaceMemberList,
 } from '@/services/types';
@@ -62,4 +65,38 @@ const inviteByEmail = async (workspaceId: string, data: InviteByEmailRequest): P
   return createInvitationResponseSchema.parse(result);
 };
 
-export { createWorkspace, getAllWorkspaces, getWorkspaceConfigs, getWorkspaceMembers, inviteByEmail };
+const getWorkspaceInvitations = async (workspaceId: string): Promise<WorkspaceInvitationList> => {
+  const result = await axiosRequest<WorkspaceInvitationList>({
+    url: `/workspaces/${workspaceId}/invitations`,
+    method: 'GET',
+  });
+  return workspaceInvitationsResponseSchema.parse(result);
+};
+
+/* A new token for a pending invitation. The previous one stops working. */
+const createInviteLink = async (workspaceId: string, invitationId: string): Promise<CreateInvitationResponse> => {
+  const result = await axiosRequest<CreateInvitationResponse>({
+    url: `/workspaces/${workspaceId}/invitations/${invitationId}/link`,
+    method: 'POST',
+  });
+  return createInvitationResponseSchema.parse(result);
+};
+
+const acceptInvitation = async ({ workspaceId, invitationId, token }: AcceptInvitationRequest): Promise<void> => {
+  await axiosRequest<void>({
+    url: `/workspaces/${workspaceId}/invitations/${invitationId}`,
+    method: 'PATCH',
+    data: { status: 'accepted', token },
+  });
+};
+
+export {
+  acceptInvitation,
+  createInviteLink,
+  createWorkspace,
+  getAllWorkspaces,
+  getWorkspaceConfigs,
+  getWorkspaceInvitations,
+  getWorkspaceMembers,
+  inviteByEmail,
+};
