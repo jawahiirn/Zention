@@ -1,5 +1,5 @@
 import { queryOptions } from '@tanstack/react-query';
-import { getAllWorkspaces, getWorkspaceConfigs, getWorkspaceMembers } from './network';
+import { getAllWorkspaces, getWorkspaceConfigs, getWorkspaceInvitations, getWorkspaceMembers } from './network';
 
 export const workspaceQueries = {
   list: () =>
@@ -19,5 +19,13 @@ export const workspaceQueries = {
       queryKey: ['workspace', 'members', workspaceId] as const,
       queryFn: () => getWorkspaceMembers(workspaceId),
       staleTime: 60 * 1000,
+    }),
+  invitations: (workspaceId: string) =>
+    queryOptions({
+      queryKey: ['workspace', 'invitations', workspaceId] as const,
+      queryFn: () => getWorkspaceInvitations(workspaceId),
+      staleTime: 0,
+      // Members get a 403, which a retry would not change.
+      retry: false,
     }),
 };

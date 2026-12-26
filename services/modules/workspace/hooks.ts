@@ -2,7 +2,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { getMembers, setMembers } from '@/lib/workspace/member-store';
 import type { InviteByEmailRequest, WorkspaceMemberList } from '@/services/types';
-import { acceptInvitation, createWorkspace, getWorkspaceMembers, inviteByEmail } from './network';
+import { acceptInvitation, createInviteLink, createWorkspace, getWorkspaceMembers, inviteByEmail } from './network';
+import { workspaceQueries } from './queries';
 
 export const useCreateWorkspaceMutation = () =>
   useMutation({
@@ -22,6 +23,20 @@ export const useInviteByEmailMutation = () => {
       inviteByEmail(workspaceId, data),
     onSuccess: (_data, { workspaceId }) => {
       queryClient.invalidateQueries({ queryKey: ['workspace', 'members', workspaceId] });
+      queryClient.invalidateQueries({ queryKey: workspaceQueries.invitations(workspaceId).queryKey });
+    },
+  });
+};
+
+export const useCreateInviteLinkMutation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ workspaceId, invitationId }: { workspaceId: string; invitationId: string }) =>
+      createInviteLink(workspaceId, invitationId),
+    // A failure can mean the invitation was accepted or removed meanwhile.
+    onError: (_error, { workspaceId }) => {
+      queryClient.invalidateQueries({ queryKey: workspaceQueries.invitations(workspaceId).queryKey });
     },
   });
 };

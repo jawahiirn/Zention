@@ -8,6 +8,7 @@ import { toInviteLink } from '../create-invite-links';
 import type { InviteLink } from '../invite-link';
 import { InvitationView } from './invitation-view';
 import { InviteLinkList } from './invite-link-list';
+import { PendingInvitations } from './pending-invitations';
 import type { Tag } from './tag-input';
 
 interface Props {
@@ -23,6 +24,11 @@ export const InvitationContainer = ({ onOpenChange, initialLinks = [] }: Props) 
   const [tags, setTags] = React.useState<Tag[]>([]);
   const [links, setLinks] = React.useState<InviteLink[]>(initialLinks);
   const [isPending, setIsPending] = React.useState(false);
+
+  // One link per person: a newer one replaces what was there.
+  const addLinks = React.useCallback((added: InviteLink[]) => {
+    setLinks((current) => [...current.filter((link) => !added.some((a) => a.email === link.email)), ...added]);
+  }, []);
 
   const handleSendInvite = React.useCallback(
     async (tagsToSubmit: Tag[]) => {
@@ -57,11 +63,11 @@ export const InvitationContainer = ({ onOpenChange, initialLinks = [] }: Props) 
       );
       const failed = emails.filter((_, index) => results[index].status === 'rejected');
 
-      setLinks((current) => [...current, ...created]);
+      addLinks(created);
       // Keep what did not go through, to fix or retry.
       setTags([...validTags.filter((tag) => failed.includes(tag.email)), ...invalidTags]);
     },
-    [workspaceId, invite, isPending]
+    [workspaceId, invite, isPending, addLinks]
   );
 
   return (
@@ -74,6 +80,13 @@ export const InvitationContainer = ({ onOpenChange, initialLinks = [] }: Props) 
       cancelLabel={links.length > 0 ? 'Done' : 'Cancel'}
     >
       {links.length > 0 && <InviteLinkList links={links} />}
+      {workspaceId && (
+        <PendingInvitations
+          workspaceId={workspaceId}
+          excludedEmails={links.map((link) => link.email)}
+          onNewLink={(link) => addLinks([link])}
+        />
+      )}
     </InvitationView>
   );
 };
