@@ -1,6 +1,6 @@
 # Zention API contract, version 1
 
-Drafted 2026-12-29. Decisions D1 to D5 accepted by the owner the same day (section 9); D1 changed later that day to short-lived tokens. Nothing here is built in the API yet.
+Drafted 2026-12-29. Decisions D1 to D5 accepted by the owner the same day (section 9); D1 changed later that day to short-lived tokens. Built in the API so far: sections 1 and 2, without the ticket for live text.
 
 This is the only thing the frontend and the API share. It says what is sent and what comes back, never how either side is built. When the API exists, it publishes the same endpoints as an OpenAPI file with each release, and the frontend generates its client from that file. `sync-cases.json` beside this file holds worked examples of the sync rules, which both projects run in their own tests.
 

@@ -29,6 +29,8 @@ Newest first.
 
 **The API** (the full text is in section 9 of [the contract](api/contract.md))
 - Its repository, `zention-api`, stays on the owner's computer until the owner says to put it on GitHub.
+- The database library is TypeORM, as in the old backend. Tables change only through migrations, which run when the server starts. *(Chosen by Claude)*
+- Tests and development use a Postgres that is installed with the project, so Docker is not needed. *(Chosen by Claude)*
 - D1: each device has its own session, with a short-lived JWT and a refresh token. On the web they are in secure cookies, passed through Netlify. People can see their sessions and end them. Details: section 2 of the contract.
 - D2: the API may store data it does not understand, so new modules need no API change.
 - D3: about a minute's wait for the first sign-in is fine until launch. Then decide about a paid server.

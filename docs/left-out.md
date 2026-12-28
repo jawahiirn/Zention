@@ -28,6 +28,8 @@ What we skipped on purpose, what does not work yet, and what nobody has checked.
 
 ## Not checked yet
 
+- Signing in to the API with a real Google account. The tests use their own keys in place of Google's. It needs Zention's Google client id in the API's `.env`, and a sign-in screen.
+- The sign-in limit behind Netlify and Render. The API must be told how many proxies stand before it (`PROXIES`), and that number has to be found out there. Wrong, everyone shares one limit or people can avoid it.
 - The app on a real Android phone. Only the cookie test page was tried there.
 - Installing it as an app, and other browsers such as Edge or Safari.
 - Large amounts of notes, 1,000 or more.
@@ -37,4 +39,5 @@ More technical ones are in section 13 of [plan.md](plan.md) and section 10 of [t
 
 ## Loose ends
 
+- The API does not look at the header `X-Zention-Contract` yet, and never answers `app_too_old`. Needed before there is a second version of the contract.
 - Folders named `zention-profile-…` in the Windows Temp folder are left from tests and can be deleted.

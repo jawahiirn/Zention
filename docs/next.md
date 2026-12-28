@@ -6,23 +6,23 @@ In order. **Each line with a box is one part: one branch and one short review.**
 
 In a **new repository**, an ordinary NestJS app. It must not copy the module structure of this one. It follows [the contract](api/contract.md).
 
-The repository is only on the owner's computer for now, in `D:\Projects\Build\nestjs\zention-api`. **Waiting for the owner:** a yes to putting it on GitHub. "Put it online on Render" needs that; the parts before it do not.
+The repository is only on the owner's computer for now, in `D:\Projects\Build\nestjs\zention-api`. **Waiting for the owner:** a yes to putting it on GitHub. "Put it online on Render" needs that; the other parts do not.
 
 **Start**
 - [x] Empty NestJS app with a health check, one test, and `CLAUDE.md` with the same working rules
-- [ ] Database connection and the first migration
-- [ ] The contract's error format and response headers
+- [x] Database connection and the first migration
+- [x] The contract's error format and response headers
 - [ ] Put it online on Render
 
 **Sign-in**
-- [ ] Tables for people and sessions (one session is one signed-in device)
-- [ ] Check a Google sign-in and create the account
-- [ ] The access token: a JWT for 10 minutes, and `GET /v1/me`
-- [ ] The refresh token: one per device, replaced at each use, a lost answer signs nobody out
-- [ ] End a session when an old refresh token comes back
-- [ ] The two web cookies, and signing out
-- [ ] List sessions, end one, or end all the others
-- [ ] Limit sign-in attempts, and accept changes only from our own site
+- [x] Tables for people and sessions (one session is one signed-in device)
+- [x] Check a Google sign-in and create the account
+- [x] The access token: a JWT for 10 minutes, and `GET /v1/me`
+- [x] The refresh token: one per device, replaced at each use, a lost answer signs nobody out
+- [x] End a session when an old refresh token comes back
+- [x] The two web cookies, and signing out
+- [x] List sessions, end one, or end all the others
+- [x] Limit sign-in attempts, and accept changes only from our own site
 
 **Workspaces**
 - [ ] Create, rename and list workspaces

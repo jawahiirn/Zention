@@ -4,8 +4,17 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2026-12-29
 
+**Sign-in was built in the API**, as section 2 of [the contract](api/contract.md) describes it:
+- Google sign-in, a 10-minute access token, and a refresh token for each device that is replaced at each use.
+- A lost answer signs nobody out. A copied refresh token ends only that session.
+- Signing out, listing the signed-in devices, ending one or all the others.
+- Changes are accepted only from our own site, and sign-in is limited to 10 a minute from one address.
+- Under it: the database with its migrations, and the contract's error format and headers.
+- Each part had its own branch, merged into the API's `main`.
+- Checked with 41 tests against a real Postgres, and by starting the built server. **Not yet tried with a real Google account**; see [left-out.md](left-out.md).
+
 **The API was started**, in its own repository: an empty NestJS app that answers `GET /health`, with one test and its own `CLAUDE.md`.
-- On the branch `feat/health-check` in `D:\Projects\Build\nestjs\zention-api`, waiting for the owner's review.
+- Merged into `main` in `D:\Projects\Build\nestjs\zention-api`.
 - Checked with its typecheck, test and build, and by starting the built server and opening `/health`.
 
 **The new app went live** at https://zention.netlify.app, replacing the old one.
