@@ -256,7 +256,7 @@ Sizes are relative, not time estimates. Each ends with something you can use or 
 
 Before milestone 3 goes live, close the backend gaps: turn off `synchronize`, restrict CORS, limit sign-in attempts, hide the API docs, add a licence.
 
-The live app stays up until milestone 3 replaces it. The API cannot run as part of the static Netlify site, so it keeps its own host (Render today) and is released separately. Netlify's build settings must change in the same step as the merge, because the site moves from Next.js at the root to `apps/web`. Automatic publishing is locked on that Netlify site (seen 2026-12-29), so a merge does not go live until someone publishes it there.
+The new app replaced the old one on zention.netlify.app on 2026-12-29, at the owner's choice, before there is an API: it keeps notes on the device only. The old deploy (`598c6d9`) is still in Netlify and can be published again; its data stays in Convex and EdgeStore until the migration. `netlify.toml` holds the build settings. Automatic publishing is locked, so a push to `main` only makes a preview until someone publishes it in Netlify. The API cannot run as part of the static Netlify site, so it keeps its own host (Render today) and is released separately.
 
 ## 11. Data migration (Decided: all data, later)
 
