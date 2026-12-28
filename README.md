@@ -1,7 +1,7 @@
 # Zention
 
 A notes app that works offline, built from independent modules around one small core.
-The direction and the reasons behind it are in [docs/plan.md](docs/plan.md).
+**Where the project stands and what comes next: [docs/README.md](docs/README.md).** The long-term plan is in [docs/plan.md](docs/plan.md).
 
 ## Run it
 

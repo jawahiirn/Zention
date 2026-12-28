@@ -1,0 +1,37 @@
+# Decisions
+
+## What we changed our minds about
+
+Newest first.
+
+| Date | Before | Now | Why |
+|---|---|---|---|
+| 2026-12-29 | The old app stays live until the new one can do everything it did | The new app is live already, without sign-in or old notes | the owner was fine with replacing it |
+| 2026-12-29 | The API is in this repository, built from modules like the app | The API has its own repository and an ordinary structure | the module idea was only meant for the front end, and the API is to be maintained separately |
+| 2026-12-29 | Our own components | shadcn | the owner preferred it |
+| 2026-12-28 | TanStack DB also stores the data and queues changes | It only shows live data. Our own code stores and sends | its storage and queue failed our tests with two tabs open |
+| 2026-12-28 | Next.js | Vite + React | the whole app must open offline, at any address |
+| 2026-12-28 | A new repository for app and backend | The app stays in the zention repository | the owner's choice |
+| 2026-12-28 | Continue the old plan and the unfinished rewrite | Start over with six new goals | the owner's new direction, including freedom from BlockNote's licence limits |
+
+## What holds now
+
+**The product**
+- Six goals: own editor, independent modules, offline, AI with MCP, closer to Notion, user themes. See section 2 of [plan.md](plan.md).
+- All old data will be moved, later.
+
+**The app**
+- Modules build on the core and design packages, and never use each other.
+- The editor is built on Plate.
+- Shared components are shadcn and live only in `packages/design`.
+
+**The API** (the full text is in section 9 of [the contract](api/contract.md))
+- D1: a secure cookie keeps each device signed in, passed through Netlify.
+- D2: the API may store data it does not understand, so new modules need no API change.
+- D3: about a minute's wait for the first sign-in is fine until launch. Then decide about a paid server.
+- D4: Google sign-in only at first.
+- D5: every member sees the whole workspace.
+
+## Still open
+
+See "Questions for the owner" in [next.md](next.md).

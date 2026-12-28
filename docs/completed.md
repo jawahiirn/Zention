@@ -1,0 +1,39 @@
+# Completed
+
+Newest first. What is still to do is in [next.md](next.md).
+
+## 2026-12-29
+
+**The new app went live** at https://zention.netlify.app, replacing the old one.
+- Netlify builds it from `netlify.toml`.
+- Without an API it contacts no server and shows "Saved on this device only". Changes stay queued, to be sent once there is an API.
+- Tried on the live site in a clean, phone-sized browser: write a note, go offline, reload, note still there.
+- Commits `410764d` to `30be27c`.
+
+**The API contract was written and accepted:** [api/contract.md](api/contract.md), with example cases for the sync rules in `api/sync-cases.json`.
+
+**Sign-in cookies were tested** between Netlify and Render, on the computer and on the owner's Android phone. They work, so no domain of our own is needed for sign-in. The test service, site and branch are deleted. Results: section 10 of the contract.
+
+**Components moved to shadcn**, in `packages/design`.
+
+**Fixed:**
+- Text arriving from another device while a note was opening could stay invisible or crash Notes.
+- The Quote button put its text in the block above.
+- Dark mode was nearly black.
+
+## 2026-12-28
+
+**The foundation was built** (milestone 1, commit `bf078c6`):
+- The core: data saved on the device, sync, modules, actions and events.
+- The shell, and the first module, Notes, which also runs alone.
+- Notes has a title, text, headings, quotes and one custom block, "Idea".
+- Text and rows edited on two devices merge. Tested against a small stand-in server, not a real API.
+- A module that crashes leaves the rest working. The build fails if a module reaches into another module.
+
+**A new plan replaced the old one:** [plan.md](plan.md).
+
+**The repository was cleaned up:** old branches were backed up to one file, then deleted.
+
+## Checks at the last code change
+
+35 unit tests and 8 browser tests pass, in Chrome on Windows.

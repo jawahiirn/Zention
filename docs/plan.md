@@ -2,11 +2,11 @@
 
 Written 2026-12-28, updated 2026-12-29 (API kept separate, shadcn). Replaces `D:\Projects\Build\zention-plan\plan.md`.
 
-Lines marked **Decided** come from the owner. Lines marked **Proposed** are recommendations still open to change. Milestone 1 is built; the rest is not.
+Lines marked **Decided** come from the owner. Lines marked **Proposed** are recommendations still open to change. This is the long-term plan. For what is done and what comes next, see [README.md](README.md).
 
 ## 1. Where we start
 
-The live app (`origin/main`, zention.netlify.app) is a small part of Notion:
+The old app (commit `598c6d9`, live until 2026-12-29) is a small part of Notion:
 
 - a BlockNote rich text editor, nested pages, icon, cover, trash and search
 - public sharing through a preview link
@@ -18,7 +18,7 @@ It runs on Convex, Clerk and EdgeStore. The unfinished rewrite (the old `fixing-
 - The new app is built in this repository (`jawahiirn/Zention`), on the branch `new-zention`, created from `main`. **This repository is the frontend.**
 - **The API is a separate project in its own repository**, maintained on its own (3.7).
 - Only what is useful is copied over from the old code.
-- When the first version is ready (milestone 3), `new-zention` is merged into `main` and deployed to zention.netlify.app. Until then `main` stays as the live app.
+- `new-zention` was merged into `main` and put live on 2026-12-29, earlier than first planned ([decisions.md](decisions.md)).
 - Existing data is migrated later, as its own piece of work (section 11).
 
 ## 2. Goals (Decided)
@@ -191,7 +191,7 @@ AI and public sharing need a connection. Everything else should work offline.
 
 ## 6. Editor
 
-Phase 1 matches today's app and basic Notion writing: text, headings, lists, to-do, toggle, quote, callout, code, divider, simple table, image, slash menu, drag handle, markdown shortcuts, page links.
+Phase 1 matches the old app and basic Notion writing: text, headings, lists, to-do, toggle, quote, callout, code, divider, simple table, image, slash menu, drag handle, markdown shortcuts, page links.
 
 **Custom block kit:** a block is one folder with its data shape, editing view, static view (for public pages and export), plain-text form (for search and AI) and offline fallback. Every built-in block uses the same kit, so custom blocks are never second class.
 
@@ -246,7 +246,7 @@ Sizes are relative, not time estimates. Each ends with something you can use or 
 |---|---|---|---|
 | 1 | **Foundation, frontend** (built 2026-12-28): repo, core, shell, design tokens, notes sample module, offline test | M | a module runs alone; a crash leaves the app usable; a forbidden import fails the build; the offline tests pass |
 | 2 | **API, in its own repository:** sync, Google sign-in, permissions per workspace, database migrations | M | nobody can read or write another workspace's data; both projects pass the shared example cases; the offline tests here pass against it |
-| 3 | **Editor and pages**, with public sharing | L | does everything the live app does, on Plate; you can switch to it |
+| 3 | **Editor and pages**, with public sharing | L | does everything the old app did, on Plate |
 | 4 | **Offline and PWA** for real | M | installed on computer and phone; a day of offline notes syncs |
 | 5 | **Themes** | S | a custom primary colour changes every screen, block and public page |
 | 6 | **MCP server** | M | Claude finds, creates and suggests edits to your pages within granted access |
@@ -266,14 +266,11 @@ To plan separately. Known so far:
 - **Content:** BlockNote JSON must be converted to Plate.
 - **Accounts:** match old and new users by verified email. Sign-in is Google only, so check how many old users have no Google account with that address.
 - **Shared links:** old `/preview/<id>` addresses should keep working or redirect.
-- **Do not delete or shut down Convex, Clerk or EdgeStore until the migration is checked.** Between the launch and the migration, old notes are not visible in the new app. Either migrate before launch, or keep the old app reachable at another address.
+- **Do not delete or shut down Convex, Clerk or EdgeStore until the migration is checked.** Between the launch and the migration, old notes are not visible in the new app.
 
 ## 12. Questions for the owner
 
-1. **Custom blocks:** built by you in code, or also created by users inside the app? Proposed: code first.
-2. **Just you and invited people, or open to the public?** This changes the AI budget, limits and security work.
-3. **Which AI provider and what monthly limit?**
-
+Kept in [next.md](next.md).
 
 ## 13. Not verified
 

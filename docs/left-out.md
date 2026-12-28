@@ -1,0 +1,41 @@
+# Left out
+
+What we skipped on purpose, what does not work yet, and what nobody has checked.
+
+## Does not work yet in the live app
+
+| What | Comes with |
+|---|---|
+| Sign-in, and the same notes on every device | milestone 2 |
+| Backup. **Clearing the browser's data deletes the notes** | milestone 2 |
+| Getting a deleted note back. It is kept in the data, but there is no trash screen | milestone 3 |
+| Pages inside pages, icons, covers, images, search | milestone 3 |
+| Lists, to-dos, code, tables and the "/" menu in the editor | milestone 3 |
+| Public sharing. Links from the old app no longer show their notes | milestone 3, and moving old data |
+| A screen for changing the theme. The parts for it exist | milestone 5 |
+| Notes from the old app | moving old data |
+
+## Skipped on purpose
+
+| What | Why |
+|---|---|
+| Passwords | Google sign-in only at first. Passwords need an email service |
+| A guest role | a guest would see the whole workspace, until single pages can be shared |
+| Emails for invitations | the inviter shares a link instead |
+| Deploying each module separately | much more upkeep. To be tried with one module in milestone 9 |
+| TanStack DB's own storage and offline queue | both lost data or stopped working in our tests. We use its live data only |
+| Plate's paid components | their licence forbids sharing them in an open repository |
+
+## Not checked yet
+
+- The app on a real Android phone. Only the cookie test page was tried there.
+- Installing it as an app, and other browsers such as Edge or Safari.
+- Large amounts of notes, 1,000 or more.
+- Live connections on Render over many hours.
+
+More technical ones are in section 13 of [plan.md](plan.md) and section 10 of [the contract](api/contract.md).
+
+## Loose ends
+
+- `tools/cookie-test` is still on the owner's computer and not in Git. It has done its job and can be deleted.
+- Folders named `zention-profile-…` in the Windows Temp folder are left from tests and can be deleted.
