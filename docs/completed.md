@@ -4,6 +4,10 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2026-12-29
 
+**The API was started**, in its own repository: an empty NestJS app that answers `GET /health`, with one test and its own `CLAUDE.md`.
+- On the branch `feat/health-check` in `D:\Projects\Build\nestjs\zention-api`, waiting for the owner's review.
+- Checked with its typecheck, test and build, and by starting the built server and opening `/health`.
+
 **The new app went live** at https://zention.netlify.app, replacing the old one.
 - Netlify builds it from `netlify.toml`.
 - Without an API it contacts no server and shows "Saved on this device only". Changes stay queued, to be sent once there is an API.

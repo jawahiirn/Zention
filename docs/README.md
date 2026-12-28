@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-29
 
-**Where things stand:** the new Zention is live at https://zention.netlify.app. It takes notes and works offline, but it has no sign-in and no sync: notes stay in the browser they were written in. **Next is the API**, in a new repository of its own.
+**Where things stand:** the new Zention is live at https://zention.netlify.app. It takes notes and works offline, but it has no sign-in and no sync: notes stay in the browser they were written in. **The API has been started** in a repository of its own: so far an empty app with a health check.
 
 ## Which document to open
 
@@ -32,7 +32,7 @@ The full rules for agents are in [CLAUDE.md](../CLAUDE.md).
 | What | Where |
 |---|---|
 | Code of the app | this repository, `jawahiirn/Zention`. Each small part gets its own branch from `main` |
-| Code of the API | does not exist yet. The unfinished old backend, to copy useful parts from, is in `D:\Projects\Build\nestjs\Zention` |
+| Code of the API | `D:\Projects\Build\nestjs\zention-api`, only on this computer for now. The unfinished old backend, to copy useful parts from, is in `D:\Projects\Build\nestjs\Zention` |
 | Live site | Netlify, project `zention`. A push to `main` only makes a preview at https://main--zention.netlify.app. To make it live, open that deploy in Netlify and choose "Publish deploy" |
 | Going back to the old app | in Netlify, publish the deploy `main@598c6d9` |
 | Old notes, accounts and images | Convex, Clerk and EdgeStore. **Keep all three running** until the data is moved |

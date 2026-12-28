@@ -6,10 +6,10 @@ In order. **Each line with a box is one part: one branch and one short review.**
 
 In a **new repository**, an ordinary NestJS app. It must not copy the module structure of this one. It follows [the contract](api/contract.md).
 
-**Waiting for the owner:** a yes to creating the repository. Proposed: private, on GitHub.
+The repository is only on the owner's computer for now, in `D:\Projects\Build\nestjs\zention-api`. **Waiting for the owner:** a yes to putting it on GitHub. "Put it online on Render" needs that; the parts before it do not.
 
 **Start**
-- [ ] Empty NestJS app with a health check, one test, and `CLAUDE.md` with the same working rules
+- [x] Empty NestJS app with a health check, one test, and `CLAUDE.md` with the same working rules
 - [ ] Database connection and the first migration
 - [ ] The contract's error format and response headers
 - [ ] Put it online on Render

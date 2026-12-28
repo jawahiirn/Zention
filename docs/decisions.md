@@ -27,6 +27,7 @@ Newest first.
 - Shared components are shadcn and live only in `packages/design`.
 
 **The API** (the full text is in section 9 of [the contract](api/contract.md))
+- Its repository, `zention-api`, stays on the owner's computer until the owner says to put it on GitHub.
 - D1: a secure cookie keeps each device signed in, passed through Netlify.
 - D2: the API may store data it does not understand, so new modules need no API change.
 - D3: about a minute's wait for the first sign-in is fine until launch. Then decide about a paid server.
