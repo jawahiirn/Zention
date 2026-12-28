@@ -5,6 +5,8 @@
 
 [build.environment]
   NODE_VERSION = "24"
+  # The dashboard still assigns the Next.js plugin from the old app. Without this it fails the build.
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
 
 # The app handles its own addresses, so every page address opens the app.
 [[redirects]]
