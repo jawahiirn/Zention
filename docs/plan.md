@@ -1,8 +1,8 @@
 # Zention: plan for the new application
 
-Written 2026-12-28. Replaces `D:\Projects\Build\zention-plan\plan.md`.
+Written 2026-12-28, updated 2026-12-29 (API kept separate, shadcn). Replaces `D:\Projects\Build\zention-plan\plan.md`.
 
-Lines marked **Decided** come from the owner. Lines marked **Proposed** are recommendations still open to change. Nothing here has been built yet.
+Lines marked **Decided** come from the owner. Lines marked **Proposed** are recommendations still open to change. Milestone 1 is built; the rest is not.
 
 ## 1. Where we start
 
@@ -15,7 +15,8 @@ It runs on Convex, Clerk and EdgeStore. The unfinished rewrite (the old `fixing-
 
 ### Where the work happens (Decided)
 
-- The new app is built in this repository (`jawahiirn/Zention`), on the branch `new-zention`, created from `main`. It holds both frontend and backend.
+- The new app is built in this repository (`jawahiirn/Zention`), on the branch `new-zention`, created from `main`. **This repository is the frontend.**
+- **The API is a separate project in its own repository**, maintained on its own (3.7).
 - Only what is useful is copied over from the old code.
 - When the first version is ready (milestone 3), `new-zention` is merged into `main` and deployed to zention.netlify.app. Until then `main` stays as the live app.
 - Existing data is migrated later, as its own piece of work (section 11).
@@ -29,11 +30,13 @@ It runs on Convex, Clerk and EdgeStore. The unfinished rewrite (the old `fixing-
 5. **Closer to Notion**, beyond the editor of today.
 6. **Theming and a design system** users control: primary colour, theme colours and more.
 
-## 3. Architecture (Approved 2026-12-28)
+## 3. Frontend architecture (Approved 2026-12-28)
+
+Sections 3.1 to 3.6 and 3.8 are about the frontend only. The API does not follow this structure.
 
 ### 3.1 The recommendation
 
-**One repository, many modules, one core. Build modules to be separable from day one, but deploy them together until a module has a reason to be separate.**
+**One frontend repository, many modules, one core. Build modules to be separable from day one, but deploy them together until a module has a reason to be separate.**
 
 This gives most of what micro-services promise (isolation, clear ownership, running one part alone) without the cost of operating many services alone.
 
@@ -56,31 +59,25 @@ This gives most of what micro-services promise (isolation, clear ownership, runn
                                      |  (only downwards)
           core: sign-in, data + sync, design system, registry, events
                                      |
-                             HTTPS + WebSocket
+- - - - - - - HTTPS + WebSocket, a written contract - - - - - - -
                                      |
-        apps/api (NestJS: the same modules, the same rules)
-        apps/mcp entry point (same code, can run as its own process)
-                                     |
-                        Postgres  +  file storage
+             the API: separate repository, ordinary NestJS (3.7)
 ```
 
 ### 3.3 Repository layout
 
 ```
-apps/
-  web/          shell (Vite + React)
-  api/          NestJS; hosts the server half of each module
+apps/web/       shell (Vite + React)
 packages/
-  core/         client core
-  core-server/  server core
-  design/       tokens and shared components
-  contracts/    module and action types, shared by web and api
+  core/         client core: data, sync, registry, actions, events
+  design/       design tokens and shadcn components
 modules/
-  editor/   web/  server/  contract.ts  dev/
-  databases/ ...
+  notes/        src/, plus dev/ to run it alone
+tools/
+  sync-server/  stand-in for the API in development and tests; not the real API
 ```
 
-`dev/` holds a tiny host page: core plus this one module with sample data. `pnpm dev --filter editor` runs the editor alone. That is the test of "only needs the core".
+`dev/` holds a tiny host page: core plus this one module. `pnpm dev:notes` runs notes alone. That is the test of "only needs the core".
 
 ### 3.4 What a module is
 
@@ -100,19 +97,17 @@ export default defineModule({
 
 ### 3.5 The rules
 
-1. **A module imports only core, design and contracts.** A lint rule fails the build otherwise.
-2. **A module owns its data.** Server modules do not read each other's tables. They refer to things by id.
+1. **A module imports only core and design.** `pnpm check:boundaries` fails the build otherwise.
+2. **A module owns its data.** It cannot open another module's collections. It refers to things by id.
 3. **Modules meet only through core**, in three ways:
    - **Registry:** databases registers a "table" block; the editor displays it without knowing what a database is.
-   - **Events:** "page deleted" is announced; whoever cares reacts. On the server, events are saved to a table first (an outbox), so a failed listener can retry.
+   - **Events:** "page deleted" is announced; whoever cares reacts.
    - **Actions:** a named operation anyone can request by name. If the module is missing, the caller gets "unavailable", not a crash.
 4. **Every place a module appears has its own error boundary** with a retry, including each block in a page. These catch rendering errors only, so modules must handle their own async errors.
 5. **An unknown or failed block shows a placeholder and its data is kept.**
 6. **Keep core small.** If core breaks, everything breaks. Something goes into core only when two modules need it.
 
-### 3.6 Actions: one definition for buttons, AI and MCP
-
-This is the most valuable piece of the design, because it joins goals 2 and 4.
+### 3.6 Actions: one definition for buttons and in-app AI
 
 ```ts
 defineAction({
@@ -124,16 +119,21 @@ defineAction({
 });
 ```
 
-The same action is used by the interface, by the in-app AI as a tool, and by the MCP server as a tool. Permission checks live in one place. A new module becomes usable by AI as soon as it registers its actions.
+The same action is used by the interface and by the in-app AI as a tool. A new module becomes usable by the in-app AI as soon as it registers its actions. These checks are for convenience only: **the API checks every permission itself.**
 
-### 3.7 Backend
+The MCP server belongs to the API project and defines its own tools there, because it must work with no browser open.
 
-**A modular NestJS application, not separate micro-services.** Same module names and rules as the frontend.
+### 3.7 The API (Decided 2026-12-29: separate)
 
-- Real micro-services would add networking, several deploys and cross-service failures, and on free hosting each service sleeps separately.
-- Because modules own their tables and use events, any one can later be moved to its own service.
-- **First candidates to split out:** AI and MCP (slow, costly, should not slow page saving) and live sync (long-lived connections).
-- A crash of the process takes down all modules in it. Accept this at first; devices keep working offline.
+**An ordinary NestJS application in a new repository of its own, with its own structure, tests, releases and hosting.** It has no module manifests, registry or matching module names, and shares no code with this repository. It is organised by what the server needs, for example auth, workspaces, sync, pages, files and MCP.
+
+What joins the two is a [written contract](api/contract.md) (accepted 2026-12-29), not shared code:
+
+- **Endpoints:** the API publishes an OpenAPI description. This repository generates its typed client from it.
+- **Sync:** the messages and conflict rules are written down, with a file of example cases (edits in, expected result out). Both projects run the same cases in their own tests, so their separate code cannot drift apart unnoticed.
+- **Versions:** offline devices run old frontends for days, so the API keeps accepting the previous contract version.
+
+What is useful for Google sign-in, workspaces, roles and invites is copied over from the old backend repository. Passwords, tokens and the guest role are not. The API may be developed side by side with the frontend, but never inside this workspace. `tools/sync-server` stays here only so the frontend can run and be tested without the API.
 
 ### 3.8 Testing the separate-deploy idea
 
@@ -157,9 +157,10 @@ If not, it returns to the shared deploy with no change to its code boundaries.
 | Page text | Yjs (Proposed) | merges offline edits; Plate supports device storage and Hocuspocus together |
 | Structured data | **TanStack DB** for live data in memory, IndexedDB for storage | see section 5 for why its own storage and queue are not used |
 | Live sync server | Hocuspocus (Proposed) | MIT |
-| Backend | NestJS + Postgres (Proposed) | reuse sign-in, workspaces, roles and invites from the rewrite |
+| Components | **shadcn + Tailwind** (Decided) | the code lives in `packages/design` only; colours come from our tokens |
+| API | NestJS + Postgres, separate repository (Decided) | reuse sign-in, workspaces, roles and invites from the rewrite |
 | Files | Cloudflare R2 (Proposed) | |
-| Public pages | HTML rendered by the API (Proposed) | Plate has a server-safe static renderer; gives fast pages and link previews |
+| Public pages | HTML rendered by a Netlify function in this repository, with data from the API (Proposed) | the blocks' code lives here, so the API need not know about Plate; gives fast pages and link previews |
 | MCP | official TypeScript SDK (Proposed) | |
 
 **Licence rule:** Plate's npm packages checked (`platejs`, yjs, ai, docx-io, dnd, table) are MIT. Plate Plus templates and components are commercial and forbid redistribution: do not copy them into an open source repo.
@@ -198,7 +199,7 @@ Old BlockNote pages need a converter to Plate (section 11).
 
 ## 7. AI and MCP
 
-**Zention as an MCP server (first).** Connect Claude or another MCP client to your workspace: search, read, create pages, add to a page, organise ideas. Tools are the actions of 3.6.
+**Zention as an MCP server (first).** Connect Claude or another MCP client to your workspace: search, read, create pages, add to a page, organise ideas. It is part of the API project.
 
 **AI inside Zention (second).** Write, rewrite, summarise, ask questions across your pages, turn a rough idea into a structured page.
 
@@ -218,10 +219,11 @@ Rules:
 Three layers, so a user changes a few values and everything follows:
 
 1. **Base:** the user's choices: primary colour, neutral tint, background, corner radius, density, fonts.
-2. **Meaning:** `surface`, `text`, `border`, `accent`, `danger`, worked out from base for light and dark.
-3. **Component:** `button-bg`, `sidebar-bg`, `callout-bg`, pointing at layer 2.
+2. **Meaning:** shadcn's names (`background`, `foreground`, `primary`, `muted`, `accent`, `border`, `destructive`), worked out from base for light and dark.
+3. **Components:** shadcn components in `packages/design`, using layer 2 through Tailwind classes such as `bg-primary`.
 
-- Modules may use only layers 2 and 3. A lint rule rejects fixed colours. Without this, theming breaks with each new module.
+- Components are added there with `pnpm dlx shadcn add <name>`, only when a screen needs them. Modules import them and never add their own copies.
+- Modules may use only layers 2 and 3. Tailwind's own colours are removed, and `pnpm check:boundaries` rejects fixed ones. Without this, theming breaks with each new module.
 - Shades are generated from the chosen colour, with a contrast check and warning.
 - Presets, live theme editor, import and export as a file.
 - Themes per user, optionally a workspace default. Fonts also per page.
@@ -243,7 +245,7 @@ Sizes are relative, not time estimates. Each ends with something you can use or 
 | # | Milestone | Size | Done means |
 |---|---|---|---|
 | 1 | **Foundation, frontend** (built 2026-12-28): repo, core, shell, design tokens, notes sample module, offline test | M | a module runs alone; a crash leaves the app usable; a forbidden import fails the build; the offline tests pass |
-| 2 | **Foundation, backend:** NestJS API with the sync rules from `tools/sync-server`, sign-in moved over, permissions per workspace, database migrations | M | nobody can read or write another workspace's data; the same offline tests pass against it |
+| 2 | **API, in its own repository:** sync, Google sign-in, permissions per workspace, database migrations | M | nobody can read or write another workspace's data; both projects pass the shared example cases; the offline tests here pass against it |
 | 3 | **Editor and pages**, with public sharing | L | does everything the live app does, on Plate; you can switch to it |
 | 4 | **Offline and PWA** for real | M | installed on computer and phone; a day of offline notes syncs |
 | 5 | **Themes** | S | a custom primary colour changes every screen, block and public page |
@@ -254,7 +256,7 @@ Sizes are relative, not time estimates. Each ends with something you can use or 
 
 Before milestone 3 goes live, close the backend gaps: turn off `synchronize`, restrict CORS, limit sign-in attempts, hide the API docs, add a licence.
 
-The live app stays up until milestone 3 replaces it. The API cannot run as part of the static Netlify site, so it keeps its own host (Render today). Netlify's build settings must change in the same step as the merge, because the site moves from Next.js at the root to `apps/web`.
+The live app stays up until milestone 3 replaces it. The API cannot run as part of the static Netlify site, so it keeps its own host (Render today) and is released separately. Netlify's build settings must change in the same step as the merge, because the site moves from Next.js at the root to `apps/web`. Automatic publishing is locked on that Netlify site (seen 2026-12-29), so a merge does not go live until someone publishes it there.
 
 ## 11. Data migration (Decided: all data, later)
 
@@ -262,7 +264,7 @@ To plan separately. Known so far:
 
 - **What moves:** pages with their nesting, icon, cover, trash and published state (Convex); accounts (Clerk); images (EdgeStore).
 - **Content:** BlockNote JSON must be converted to Plate.
-- **Accounts:** match old and new users by verified email.
+- **Accounts:** match old and new users by verified email. Sign-in is Google only, so check how many old users have no Google account with that address.
 - **Shared links:** old `/preview/<id>` addresses should keep working or redirect.
 - **Do not delete or shut down Convex, Clerk or EdgeStore until the migration is checked.** Between the launch and the migration, old notes are not visible in the new app. Either migrate before launch, or keep the old app reachable at another address.
 
@@ -271,6 +273,7 @@ To plan separately. Known so far:
 1. **Custom blocks:** built by you in code, or also created by users inside the app? Proposed: code first.
 2. **Just you and invited people, or open to the public?** This changes the AI budget, limits and security work.
 3. **Which AI provider and what monthly limit?**
+
 
 ## 13. Not verified
 

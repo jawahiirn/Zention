@@ -16,14 +16,14 @@ export type Op = {
   at: string;
 };
 
-const RESERVED = new Set(["id", "_at", "__proto__", "constructor", "prototype"]);
+const isReserved = (name: string) => name.startsWith("_") || ["id", "constructor", "prototype"].includes(name);
 
 /** Returns the same object when nothing changed. */
 export function mergeRow(current: Row | undefined, key: string, incoming: { fields: Fields; at: Record<string, string> }): Row {
   let next: Row | undefined;
   for (const [name, value] of Object.entries(incoming.fields)) {
     const stamp = incoming.at[name];
-    if (RESERVED.has(name) || !stamp) continue;
+    if (isReserved(name) || !stamp) continue;
     const seen = (next ?? current)?._at[name];
     if (seen !== undefined && seen >= stamp) continue;
     next ??= current ? { ...current, _at: { ...current._at } } : { id: key, _at: {} };

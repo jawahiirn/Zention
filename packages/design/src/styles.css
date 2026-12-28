@@ -1,3 +1,15 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+/* Where class names are used. One line each: a combined {a,b} pattern found nothing when we tried it. */
+@source "../../../apps";
+@source "../../../packages";
+@source "../../../modules";
+
+@custom-variant dark {
+  &:where([data-mode="dark"] *) { @slot; }
+  @media (prefers-color-scheme: dark) { &:where(:root:not([data-mode="light"]) *) { @slot; } }
+}
+
 /* Layer 1: base. The only values a theme sets. */
 :root {
   --zen-primary: #2f6f5e;
@@ -11,35 +23,63 @@
 :root[data-mode="light"] { color-scheme: light; }
 :root[data-mode="dark"] { color-scheme: dark; }
 
-/* Layer 2: meaning, worked out from layer 1 for light and dark. */
+/* Layer 2: meaning, in shadcn's names, worked out from layer 1 for light and dark. */
 :root {
-  --surface: light-dark(color-mix(in oklab, var(--zen-tint) 3%, white), color-mix(in oklab, var(--zen-tint) 16%, black));
-  --surface-sunken: light-dark(color-mix(in oklab, var(--zen-tint) 9%, white), color-mix(in oklab, var(--zen-tint) 24%, black));
-  --surface-hover: light-dark(color-mix(in oklab, var(--zen-tint) 17%, white), color-mix(in oklab, var(--zen-tint) 36%, black));
-  --border: light-dark(color-mix(in oklab, var(--zen-tint) 26%, white), color-mix(in oklab, var(--zen-tint) 46%, black));
-  --text: light-dark(color-mix(in oklab, var(--zen-tint) 22%, black), color-mix(in oklab, var(--zen-tint) 12%, white));
-  --text-muted: light-dark(color-mix(in oklab, var(--zen-tint) 75%, black), color-mix(in oklab, var(--zen-tint) 50%, white));
-  --accent: light-dark(var(--zen-primary), color-mix(in oklab, var(--zen-primary) 60%, white));
-  --accent-soft: light-dark(color-mix(in oklab, var(--zen-primary) 13%, white), color-mix(in oklab, var(--zen-primary) 36%, black));
-  --on-accent: light-dark(white, black);
-  --danger: light-dark(#a33327, #f0a197);
-  --danger-soft: light-dark(#faebe8, #3f1d18);
-  --space: calc(8px * var(--zen-density));
+  --background: light-dark(color-mix(in oklab, var(--zen-tint) 3%, white), color-mix(in oklab, var(--zen-tint) 36%, black));
+  --foreground: light-dark(color-mix(in oklab, var(--zen-tint) 22%, black), color-mix(in oklab, var(--zen-tint) 12%, white));
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --popover: light-dark(white, color-mix(in oklab, var(--zen-tint) 44%, black));
+  --popover-foreground: var(--foreground);
+  --primary: light-dark(var(--zen-primary), color-mix(in oklab, var(--zen-primary) 60%, white));
+  --primary-foreground: light-dark(white, black);
+  /* secondary marks what is selected; accent is the hover shade */
+  --secondary: light-dark(color-mix(in oklab, var(--zen-primary) 13%, white), color-mix(in oklab, var(--zen-primary) 60%, black));
+  --secondary-foreground: var(--primary);
+  --muted: light-dark(color-mix(in oklab, var(--zen-tint) 9%, white), color-mix(in oklab, var(--zen-tint) 44%, black));
+  --muted-foreground: light-dark(color-mix(in oklab, var(--zen-tint) 75%, black), color-mix(in oklab, var(--zen-tint) 50%, white));
+  --accent: light-dark(color-mix(in oklab, var(--zen-tint) 17%, white), color-mix(in oklab, var(--zen-tint) 56%, black));
+  --accent-foreground: var(--foreground);
+  --destructive: light-dark(#a33327, #f0a197);
+  --destructive-foreground: light-dark(white, black);
+  --border: light-dark(color-mix(in oklab, var(--zen-tint) 26%, white), color-mix(in oklab, var(--zen-tint) 66%, black));
+  --input: var(--border);
+  --ring: var(--primary);
 }
 
-/* Layer 3: components. */
-*, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: var(--surface); color: var(--text); font: 15px/1.5 var(--zen-font); }
-button, input { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Layer 3: what components may use. Tailwind's own colours are removed, so bg-blue-500 does nothing. */
+@theme inline {
+  --color-*: initial;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--zen-radius) * 0.5);
+  --radius-md: calc(var(--zen-radius) * 0.75);
+  --radius-lg: var(--zen-radius);
+  --radius-xl: calc(var(--zen-radius) * 1.5);
+  --font-sans: var(--zen-font);
+  --font-reading: var(--zen-reading-font);
+}
+/* Not inline: components also read var(--spacing) directly. */
+@theme { --spacing: calc(0.25rem * var(--zen-density)); }
 
-.zen-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; padding: 0 calc(var(--space) * 1.5); border: 1px solid var(--border); border-radius: var(--zen-radius); background: var(--surface); cursor: pointer; }
-.zen-button:hover { background: var(--surface-hover); }
-.zen-button[data-kind="primary"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.zen-button[data-kind="primary"]:hover { background: color-mix(in oklab, var(--accent) 88%, var(--text)); }
-.zen-button[data-kind="quiet"] { border-color: transparent; background: transparent; }
-.zen-button[data-kind="quiet"]:hover { background: var(--surface-hover); }
-.zen-muted { color: var(--text-muted); }
-.zen-problem { display: grid; justify-items: start; gap: 6px; margin: var(--space) 0; padding: calc(var(--space) * 2); border: 1px solid var(--danger); border-radius: var(--zen-radius); background: var(--danger-soft); }
-.zen-problem code { color: var(--danger); overflow-wrap: anywhere; }
-.zen-alone { height: 100dvh; }
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background font-sans text-foreground; }
+}

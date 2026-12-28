@@ -10,7 +10,7 @@ export async function runAlone(def: ModuleDef, opts: { apiUrl: string }) {
   createRoot(document.getElementById("root")!).render(
     <BrowserRouter>
       <CoreProvider core={core}>
-        <main className="zen-alone">
+        <main className="h-dvh">
           <Routes>
             <Route path={`/${def.id}/*`} element={<ModulePage id={def.id} />} />
             <Route path="*" element={<Navigate to={`/${def.id}`} replace />} />

@@ -5,7 +5,6 @@ import { BrowserRouter } from "react-router";
 import { registerSW } from "virtual:pwa-register";
 import { modules } from "./modules.ts";
 import { Shell } from "./shell.tsx";
-import "./shell.css";
 
 registerSW({ immediate: true });
 const root = createRoot(document.getElementById("root")!);

@@ -1,8 +1,7 @@
 import { useCollection, useCore } from "@zention/core";
-import { Button } from "@zention/design";
+import { Button, Input, buttonVariants, cn } from "@zention/design";
 import { NavLink, Route, Routes, useNavigate, useParams } from "react-router";
 import { NoteEditor } from "./editor.tsx";
-import "./notes.css";
 
 type Note = { title: string; createdAt: number; deleted: boolean };
 
@@ -19,16 +18,16 @@ export function NotesPage() {
   };
 
   return (
-    <div className="notes">
-      <aside className="notes-list">
-        <Button kind="primary" onClick={() => void create()}>New note</Button>
-        {ready && !notes.length && <p className="zen-muted">Your notes will appear here.</p>}
-        <ul>{notes.map((n) => <li key={n.id}><NavLink to={`/notes/${n.id}`}>{n.title || "Untitled"}</NavLink></li>)}</ul>
+    <div className="grid h-full grid-rows-[auto_1fr] sm:grid-cols-[15rem_1fr] sm:grid-rows-1">
+      <aside className="flex max-h-[30vh] flex-col gap-2 overflow-auto border-b p-4 sm:max-h-none sm:border-r sm:border-b-0">
+        <Button className="shrink-0" onClick={() => void create()}>New note</Button>
+        {ready && !notes.length && <p className="text-muted-foreground">Your notes will appear here.</p>}
+        <ul>{notes.map((n) => <li key={n.id}><NavLink to={`/notes/${n.id}`} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "w-full justify-start aria-[current=page]:bg-secondary aria-[current=page]:text-secondary-foreground")}><span className="truncate">{n.title || "Untitled"}</span></NavLink></li>)}</ul>
       </aside>
-      <section className="notes-page">
+      <section className="overflow-auto p-4 *:mx-auto *:max-w-2xl sm:px-6 sm:py-10">
         <Routes>
           <Route path=":noteId" element={<NotePage />} />
-          <Route path="*" element={<p className="zen-muted">Open a note, or start a new one.</p>} />
+          <Route path="*" element={<p className="text-muted-foreground">Open a note, or start a new one.</p>} />
         </Routes>
       </section>
     </div>
@@ -41,12 +40,12 @@ function NotePage() {
   const { rows, ready, write } = useCollection<Note>("items");
   const note = rows.find((n) => n.id === id);
   if (!ready) return null;
-  if (!note || note.deleted) return <p className="zen-muted">This note is not on this device.</p>;
+  if (!note || note.deleted) return <p className="text-muted-foreground">This note is not on this device.</p>;
   return (
     <article key={id}>
-      <div className="note-head">
-        <input className="note-title" aria-label="Title" placeholder="Untitled" value={note.title ?? ""} onChange={(e) => void write(id, { title: e.target.value })} />
-        <Button kind="quiet" onClick={() => { void write(id, { deleted: true }); navigate("/notes"); }}>Delete</Button>
+      <div className="flex items-center gap-2">
+        <Input className="h-auto flex-1 rounded-none border-0 bg-transparent p-0 font-reading text-3xl font-semibold shadow-none focus-visible:ring-0 md:text-3xl dark:bg-transparent" aria-label="Title" placeholder="Untitled" value={note.title ?? ""} onChange={(e) => void write(id, { title: e.target.value })} />
+        <Button variant="ghost" onClick={() => { void write(id, { deleted: true }); navigate("/notes"); }}>Delete</Button>
       </div>
       <NoteEditor id={id} />
     </article>

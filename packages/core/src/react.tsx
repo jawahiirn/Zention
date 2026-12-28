@@ -1,4 +1,5 @@
 import { useLiveQuery } from "@tanstack/react-db";
+import { Alert, AlertDescription, AlertTitle, Button } from "@zention/design";
 import { Component, createContext, useContext, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { Core } from "./core.ts";
 import type { OpenDoc } from "./data/docs.ts";
@@ -55,12 +56,14 @@ export class Boundary extends Component<BoundaryProps, { error: Error | null }> 
 }
 
 export const Problem = ({ title, detail, retry }: { title: string; detail?: string; retry?: () => void }) => (
-  <div className="zen-problem" role="alert" contentEditable={false}>
-    <strong>{title}</strong>
-    <span>Everything else still works, and nothing you wrote was removed.</span>
-    {detail && <code>{detail}</code>}
-    {retry && <button type="button" className="zen-button" onClick={retry}>Try again</button>}
-  </div>
+  <Alert variant="destructive" className="m-4 w-auto" contentEditable={false}>
+    <AlertTitle className="line-clamp-none">{title}</AlertTitle>
+    <AlertDescription>
+      <p>Everything else still works, and nothing you wrote was removed.</p>
+      {detail && <code className="wrap-anywhere">{detail}</code>}
+      {retry && <Button type="button" variant="outline" size="sm" className="text-foreground" onClick={retry}>Try again</Button>}
+    </AlertDescription>
+  </Alert>
 );
 
 /** Shows one module's page, whatever state that module is in. */
@@ -68,7 +71,7 @@ export function ModulePage({ id }: { id: string }) {
   const core = useCore();
   const state = useModules().find((m) => m.id === id);
   if (!state) return <Problem title="There is no such part of the app" />;
-  if (state.status === "loading") return <p className="zen-muted">Loading {state.title}…</p>;
+  if (state.status === "loading") return <p className="m-4 text-muted-foreground">Loading {state.title}…</p>;
   if (state.status === "failed") return <Problem title={`${state.title} could not start`} detail={state.error} retry={() => void core.load(id)} />;
   const { Page, title } = state.def;
   if (!Page) return <Problem title={`${title} has no page`} />;

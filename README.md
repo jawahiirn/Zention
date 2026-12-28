@@ -21,9 +21,11 @@ The service worker, which opens the app offline, exists only in a build: `pnpm b
 |---|---|
 | `apps/web` | the shell: navigation and the list of modules |
 | `packages/core` | data, sync, the module registry, actions and events |
-| `packages/design` | design tokens, themes, shared components |
+| `packages/design` | design tokens, themes, shadcn components |
 | `modules/*` | features; each depends only on core and design |
-| `tools/sync-server` | development sync server. **It has no sign-in; never put it online** |
+| `tools/sync-server` | stand-in for the API in development and tests. **It has no sign-in; never put it online** |
+
+This repository is the frontend only. The API is a separate project.
 
 ## Checks
 
@@ -38,4 +40,15 @@ pnpm test:e2e          # offline and multi-device tests in Chrome
 1. Create `modules/<id>` that depends only on `@zention/core` and `@zention/design`, with `src/index.ts` exporting `defineModule({...})`.
 2. Add one line to `apps/web/src/modules.ts`.
 
-Block and action names start with the module's id, for example `notes.idea`. Colours come from design tokens.
+Block and action names start with the module's id, for example `notes.idea`. Use theme colours only, such as `bg-primary`; the build rejects fixed ones.
+
+## Add a shared component
+
+Components come from [shadcn](https://ui.shadcn.com) and live only in `packages/design`:
+
+```
+cd packages/design
+pnpm dlx shadcn add dialog
+```
+
+Then export it from `src/index.ts`. Replace any `text-white` with a theme colour, as the fixed ones are removed.

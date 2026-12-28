@@ -41,11 +41,15 @@ export const createPlugins = (blocks: BlockDef[], doc: Pick<OpenDoc, "ydoc">) =>
   YjsPlugin.configure({ options: { ydoc: doc.ydoc, providers: [deviceProvider(doc.ydoc)], cursors: null } }),
 ];
 
+const TEXT = "min-h-[50vh] font-reading text-[1.0625rem] leading-relaxed outline-none [&_blockquote]:my-2 [&_blockquote]:border-l-3 [&_blockquote]:border-primary [&_blockquote]:pl-4 [&_h1]:mt-6 [&_h1]:text-2xl [&_h1]:font-semibold [&_h2]:mt-5 [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:mt-4 [&_h3]:text-lg [&_h3]:font-semibold";
+
 function Editor({ doc, blocks }: { doc: OpenDoc; blocks: BlockDef[] }) {
   const [ready, setReady] = useState(false);
   const plugins = useMemo(() => createPlugins(blocks, doc), [blocks, doc]);
   const editor = usePlateEditor({ plugins, skipInitialization: true }, [plugins]);
 
+  // The editor must be on the page before it is connected. Otherwise text arriving from another
+  // device in between is missed: it stays invisible, or crashes the editor on its next redraw.
   useEffect(() => {
     let current = true;
     // The core already connected the document, so Plate must not open its own connections.
@@ -53,19 +57,20 @@ function Editor({ doc, blocks }: { doc: OpenDoc; blocks: BlockDef[] }) {
     return () => { current = false; editor.getApi(YjsPlugin).yjs.destroy(); setReady(false); };
   }, [editor, doc.id]);
 
-  if (!ready) return null;
   const insert = (type: string, data?: Record<string, unknown>) => {
-    editor.tf.insertNodes({ type, ...(data && { data }), children: [{ text: "" }] }, { select: true });
+    // Plate keeps paragraphs inside a quote. Bare text there gets rebuilt, which loses the cursor.
+    const children = type === "blockquote" ? [{ type: "p", children: [{ text: "" }] }] : [{ text: "" }];
+    editor.tf.insertNodes({ type, ...(data && { data }), children }, { select: true });
     editor.tf.focus();
   };
   return (
     <Plate editor={editor}>
-      <div className="note-tools" role="toolbar" aria-label="Insert" onMouseDown={(e) => e.preventDefault() /* keep typing in the text */}>
-        <Button kind="quiet" onClick={() => insert("h2")}>Heading</Button>
-        <Button kind="quiet" onClick={() => insert("blockquote")}>Quote</Button>
-        {blocks.map((b) => <Button key={b.type} kind="quiet" onClick={() => insert(b.type, b.initial)}>{b.label}</Button>)}
+      <div className="my-2 -ml-3 flex flex-wrap" role="toolbar" aria-label="Insert" inert={!ready} onMouseDown={(e) => e.preventDefault() /* keep typing in the text */}>
+        <Button variant="ghost" size="sm" onClick={() => insert("h2")}>Heading</Button>
+        <Button variant="ghost" size="sm" onClick={() => insert("blockquote")}>Quote</Button>
+        {blocks.map((b) => <Button key={b.type} variant="ghost" size="sm" onClick={() => insert(b.type, b.initial)}>{b.label}</Button>)}
       </div>
-      <PlateContent className="note-text" aria-label="Note text" placeholder="Start writing" renderElement={(props) => <UnknownBlock {...(props as unknown as PlateElementProps)} />} />
+      <PlateContent readOnly={!ready} className={TEXT} aria-label="Note text" placeholder="Start writing" renderElement={(props) => <UnknownBlock {...(props as unknown as PlateElementProps)} />} />
     </Plate>
   );
 }
@@ -76,8 +81,8 @@ const BUILT_IN = new Set(["p", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote",
 export function UnknownBlock(props: PlateElementProps) {
   if (BUILT_IN.has(props.element.type)) return <PlateElement {...props} />;
   return (
-    <PlateElement {...props} className="unknown-block">
-      <small contentEditable={false}>This block needs a part of the app that is not available. It is kept as it is.</small>
+    <PlateElement {...props} className="my-2 rounded-lg border border-dashed p-2">
+      <small className="block text-muted-foreground" contentEditable={false}>This block needs a part of the app that is not available. It is kept as it is.</small>
       {props.children}
     </PlateElement>
   );

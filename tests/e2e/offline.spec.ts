@@ -174,12 +174,26 @@ test("the notes module runs with only the core", async ({ page }) => {
   await newNote(page, "Alone");
   await text(page).click();
   await page.keyboard.type("Works by itself");
+  await page.getByRole("button", { name: "Heading" }).click();
+  await page.keyboard.type("A heading");
+  await page.getByRole("button", { name: "Quote" }).click();
+  await page.keyboard.type("A quote");
+  await expect(text(page).locator("h2")).toHaveText("A heading");
+  await expect(text(page).locator("blockquote")).toHaveText("A quote");
   await expect(page.getByRole("navigation")).toHaveCount(0);
   await page.waitForTimeout(300); // text reaches the disk a moment after each key
   await page.reload();
   await expect(title(page)).toHaveValue("Alone");
   await expect(text(page)).toContainText("Works by itself");
   expect(errors).toEqual([]);
+});
+
+test("a theme colour reaches the shared components", async ({ page }) => {
+  await start(page);
+  const button = page.getByRole("button", { name: "New note" });
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.evaluate(() => document.documentElement.style.setProperty("--zen-primary", "rgb(120, 40, 160)"));
+  await expect(button).toHaveCSS("background-color", "rgb(120, 40, 160)");
 });
 
 test("opening more tabs while changes pour in does not stop syncing", async ({ browser }) => {
