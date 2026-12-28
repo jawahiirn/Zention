@@ -6,6 +6,7 @@ Newest first.
 
 | Date | Before | Now | Why |
 |---|---|---|---|
+| 2026-12-29 | One long-lived cookie keeps a device signed in | Short-lived JWT access tokens plus a refresh token for each device | the owner's choice. It also suits a mobile app later, and devices do not sign each other out |
 | 2026-12-29 | Large pieces of work on one branch, `new-zention`, pushed straight to `main` | Tiny parts, each on its own branch, reviewed by the owner before merging | so that every review is quick |
 | 2026-12-29 | The old app stays live until the new one can do everything it did | The new app is live already, without sign-in or old notes | the owner was fine with replacing it |
 | 2026-12-29 | The API is in this repository, built from modules like the app | The API has its own repository and an ordinary structure | the module idea was only meant for the front end, and the API is to be maintained separately |
@@ -28,7 +29,7 @@ Newest first.
 
 **The API** (the full text is in section 9 of [the contract](api/contract.md))
 - Its repository, `zention-api`, stays on the owner's computer until the owner says to put it on GitHub.
-- D1: a secure cookie keeps each device signed in, passed through Netlify.
+- D1: each device has its own session, with a short-lived JWT and a refresh token. On the web they are in secure cookies, passed through Netlify. People can see their sessions and end them. Details: section 2 of the contract.
 - D2: the API may store data it does not understand, so new modules need no API change.
 - D3: about a minute's wait for the first sign-in is fine until launch. Then decide about a paid server.
 - D4: Google sign-in only at first.

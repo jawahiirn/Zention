@@ -1,6 +1,6 @@
 # Zention API contract, version 1
 
-Drafted 2026-12-29. Decisions D1 to D5 accepted by the owner the same day (section 9). Nothing here is built in the API yet.
+Drafted 2026-12-29. Decisions D1 to D5 accepted by the owner the same day (section 9); D1 changed later that day to short-lived tokens. Nothing here is built in the API yet.
 
 This is the only thing the frontend and the API share. It says what is sent and what comes back, never how either side is built. When the API exists, it publishes the same endpoints as an OpenAPI file with each release, and the frontend generates its client from that file. `sync-cases.json` beside this file holds worked examples of the sync rules, which both projects run in their own tests.
 
@@ -20,6 +20,7 @@ This is the only thing the frontend and the API share. It says what is sent and 
 | Status | Code | What the device does |
 |---|---|---|
 | 400 | `invalid_request` | a bug: report it, do not retry |
+| 401 | `token_expired` | renew once and repeat the request; see 2 |
 | 401 | `signed_out` | ask to sign in. **Never delete unsent changes** |
 | 403 | `not_allowed` | show it |
 | 403 | `not_a_member` | stop syncing that workspace; see 3 |
@@ -36,21 +37,37 @@ A workspace you do not belong to answers `not_a_member` whether or not it exists
 
 ## 2. Signing in
 
-**Google is the only way to sign in (D4), and each device gets its own cookie (D1).** The old backend returns two tokens and keeps one refresh token per person, so signing in on a phone signs out the laptop.
+**Google is the only way to sign in (D4). Each device stays signed in on its own, with two tokens (D1).** Signing in on one device never signs out another.
 
-- Signing in sets a cookie `zention_session` (`HttpOnly`, `Secure`, `SameSite=Lax`, 90 days, renewed by use). Page scripts cannot read it, so a script injected into a page cannot steal it.
-- Each device has its own session, and can be signed out from another device.
-- Netlify forwards `/api/*` on the app's own address to the API, so the cookie belongs to the same site. Without this, browsers may block it as a third-party cookie.
-- Requests that change anything must have an `Origin` that is the app's own address.
+| Token | Lives | What it is for |
+|---|---|---|
+| Access token, a JWT | 10 minutes | sent with every request. It holds only the person's id, the session's id and when it ends. Roles are looked up on the server, so a changed role counts at once |
+| Refresh token, a long random text | 90 days, starting again at each use | gets a new pair. The API stores only its hash |
+
+**Renewing.** When a request answers `token_expired`, the device calls `/v1/auth/refresh` once and repeats the request. One tab does this at a time. No answer from the server counts as offline, never as signed out.
+
+**A refresh token is replaced each time it is used.** The replaced one keeps working until its successor is first used, so an answer lost on the way signs nobody out. If it is used after that, it was probably copied: that session ends, and the other devices stay signed in.
+
+**Where the tokens are kept:**
+
+- **Web:** both in cookies the page's scripts cannot read (`HttpOnly`, `Secure`, `SameSite=Lax`), never in an answer's body. `zention_access` is sent to `/api`, `zention_refresh` only to `/api/v1/auth`. Netlify forwards `/api/*` on the app's own address to the API, so browsers do not treat them as third-party cookies.
+- **Mobile app, when there is one:** the tokens come in the answer's body, are kept in the phone's secure storage, and the access token is sent as `Authorization: Bearer`. Built only when the mobile app is started.
+- Requests signed in by cookie that change anything must have an `Origin` that is the app's own address.
+
+**Sessions.** One session is one signed-in device. People can see their sessions and end any of them. An ended session cannot renew or get a ticket (5), so it stops within 10 minutes, and its live connections close within a minute. Its unsent changes stay on that device.
 
 | Endpoint | Body | Answer |
 |---|---|---|
-| `POST /v1/auth/google` | `idToken` | 200 `{ user }`; the first time, it also creates the account |
-| `POST /v1/auth/sign-out` | | 204 |
+| `POST /v1/auth/google` | `idToken` | 200 `{ user }`; starts a session. The first time, it also creates the account |
+| `POST /v1/auth/refresh` | | 204, with new cookies |
+| `POST /v1/auth/sign-out` | | 204; ends this session |
 | `GET /v1/me` | | 200 `{ user, workspaces: [{ workspace, role }] }` |
-| `GET /v1/me/sessions` | | 200 `{ sessions: [{ id, device, lastUsedAt, current }] }` |
-| `DELETE /v1/me/sessions/{id}` | | 204 |
+| `GET /v1/me/sessions` | | 200 `{ sessions: [{ id, device, createdAt, lastUsedAt, current }] }` |
+| `DELETE /v1/me/sessions/{id}` | | 204; ends that session |
+| `DELETE /v1/me/sessions` | | 204; ends all sessions except this one |
 | `POST /v1/auth/socket-ticket` | | 200 `{ ticket, expiresAt }`, for live text (5) |
+
+`device` is a name such as "Chrome on Windows". `lastUsedAt` is the last renewal, so it can be about 10 minutes behind.
 
 `user` is `{ id, email, name }`.
 
@@ -208,17 +225,17 @@ Text is a Yjs document, synced with Hocuspocus over a WebSocket at `/v1/text`. E
 
 ## 7. Later additions, not in version 1
 
-Files (upload directly to storage with a short-lived link), publishing a page, search, MCP with its own sign-in, AI. All of them only add to this contract.
+Files (upload directly to storage with a short-lived link), publishing a page, search, MCP with its own sign-in, AI, tokens for a mobile app (2). All of them only add to this contract.
 
 ## 8. What changes in the frontend
 
-The frontend works today against `tools/sync-server`, which is simpler than this. To follow the contract it needs: workspaces in every address and in local storage, one pull for all collections, a result per op, the clock rules of 4.3, permanent deletes, tickets and `_changes`. The stand-in server gets the same endpoints, so the tests keep working without the API. The row format, stamps and merge rule stay as they are.
+The frontend works today against `tools/sync-server`, which is simpler than this. To follow the contract it needs: workspaces in every address and in local storage, one pull for all collections, a result per op, the clock rules of 4.3, permanent deletes, tickets and `_changes`, renewing the tokens, and a settings screen for sessions. The stand-in server gets the same endpoints, so the tests keep working without the API. The row format, stamps and merge rule stay as they are.
 
 ## 9. Decisions (accepted by the owner 2026-12-29)
 
 | | Decision |
 |---|---|
-| D1 | People stay signed in with a secure cookie per device, through Netlify. Tested and works (section 10) |
+| D1 | Short-lived JWT access tokens, with a refresh token for each device. On the web both are in secure cookies, through Netlify. People can see and end their sessions. The owner chose this strategy; the lifetimes and details in section 2 are proposed |
 | D2 | The API may store collections it does not understand |
 | D3 | A wait of about a minute for the first sign-in after a quiet period is fine until launch. Decide on a paid server then |
 | D4 | Google sign-in only at first |
@@ -237,6 +254,7 @@ The frontend works today against `tools/sync-server`, which is simpler than this
 
 **Not verified:**
 
+- Cookies limited to `/api` and `/api/v1/auth` through Netlify. The test used cookies for the whole site.
 - WebSockets and messages without content (`_changes`) on Render over long periods.
 - That Hocuspocus can report "stored" and not only "received". Its client reports received; the API may need to send its own message.
 

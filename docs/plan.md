@@ -134,7 +134,7 @@ What joins the two is a [written contract](api/contract.md) (accepted 2026-12-29
 - **Sync:** the messages and conflict rules are written down, with a file of example cases (edits in, expected result out). Both projects run the same cases in their own tests, so their separate code cannot drift apart unnoticed.
 - **Versions:** offline devices run old frontends for days, so the API keeps accepting the previous contract version.
 
-What is useful for Google sign-in, workspaces, roles and invites is copied over from the old backend repository. Passwords, tokens and the guest role are not. The API may be developed side by side with the frontend, but never inside this workspace. `tools/sync-server` stays here only so the frontend can run and be tested without the API.
+What is useful for Google sign-in, workspaces, roles and invites is copied over from the old backend repository. Passwords, the token code and the guest role are not. The API may be developed side by side with the frontend, but never inside this workspace. `tools/sync-server` stays here only so the frontend can run and be tested without the API.
 
 ### 3.8 Testing the separate-deploy idea
 

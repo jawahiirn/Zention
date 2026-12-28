@@ -1,5 +1,7 @@
 # Zention: start here
 
+These documents are the project's **brain**. In any session, say **"check brain"** and Claude reads them before answering. Say **"add to the brain"** with whatever is on your mind, and Claude sorts it into the right document.
+
 Last updated: 2026-12-29
 
 **Where things stand:** the new Zention is live at https://zention.netlify.app. It takes notes and works offline, but it has no sign-in and no sync: notes stay in the browser they were written in. **The API has been started** in a repository of its own: so far an empty app with a health check.

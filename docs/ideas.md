@@ -15,7 +15,12 @@ What it should do:
 Why:
 ```
 
-*(nothing yet)*
+### A mobile app
+Date: 2026-12-29
+What it should do: Zention as an app on the phone, using the same account and notes. Signing in there must not sign out the other devices.
+Why: the owner wants to build one later.
+Already prepared for: each device gets its own session, and people can see and end their sessions (section 2 of [the contract](api/contract.md)).
+To decide when it starts: Android, iPhone or both; and whether the installed web app (milestone 4) is enough, or a separate app is needed.
 
 ## Being discussed
 

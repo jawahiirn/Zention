@@ -15,10 +15,13 @@ The repository is only on the owner's computer for now, in `D:\Projects\Build\ne
 - [ ] Put it online on Render
 
 **Sign-in**
-- [ ] Tables for people and devices
+- [ ] Tables for people and sessions (one session is one signed-in device)
 - [ ] Check a Google sign-in and create the account
-- [ ] The cookie: stay signed in, `GET /v1/me`, sign out
-- [ ] List devices and sign one out
+- [ ] The access token: a JWT for 10 minutes, and `GET /v1/me`
+- [ ] The refresh token: one per device, replaced at each use, a lost answer signs nobody out
+- [ ] End a session when an old refresh token comes back
+- [ ] The two web cookies, and signing out
+- [ ] List sessions, end one, or end all the others
 - [ ] Limit sign-in attempts, and accept changes only from our own site
 
 **Workspaces**
@@ -44,13 +47,15 @@ The repository is only on the owner's computer for now, in `D:\Projects\Build\ne
 
 **Done when** nobody can read or write another workspace's data, both projects pass the same sync cases, and this app's offline tests pass against the real API.
 
-Useful parts of the old backend: Google sign-in, workspaces, roles, invitations. Not its passwords, tokens or guest role.
+Useful parts of the old backend: Google sign-in, workspaces, roles, invitations. Not its passwords, guest role or token code: that keeps one refresh token per person, so signing in on a phone signs out the laptop.
 
 ## Then: connect this app to it
 
 The list is in section 8 of [the contract](api/contract.md). These are still too big, and are to be split into tiny parts when we get here:
 
 - Sign-in screen that says "Starting the server" while Render wakes up
+- Renewing the tokens without the person noticing, one tab at a time
+- Settings screen: see where you are signed in, and sign out one device or all the others
 - Workspaces in addresses and in the data on the device
 - The final sync messages, clock rules and permanent delete
 - Decide what happens to notes written on a device before sign-in. **This is new:** the app went live before the API, and the contract does not cover it

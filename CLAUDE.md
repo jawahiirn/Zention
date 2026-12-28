@@ -1,6 +1,19 @@
 # Zention
 
-**At the start of a session, read `docs/README.md` and `docs/next.md`.** They say where the project stands and what comes next. Open the others when needed: `docs/completed.md`, `docs/left-out.md`, `docs/decisions.md`, `docs/ideas.md`, `docs/plan.md`, `docs/api/contract.md`.
+## The brain
+
+**"The brain" means the documents in `docs/` of this repository** (on the owner's computer: `D:\Projects\Build\nextjs\zention\docs`). It is the shared memory of all sessions, for this app and for the API.
+
+**At the start of a session, read `docs/README.md` and `docs/next.md`.**
+
+**When the owner says "check brain"**, or anything like it ("check the brain", "look in the docs"), do this at once, before answering or asking:
+
+1. Read `docs/README.md`, `docs/next.md`, `docs/decisions.md` and `docs/ideas.md` again, even if you read them earlier. Another session may have changed them.
+2. Run `git fetch` and `git branch -a --no-merged main`. If a branch waiting for review changes `docs/`, read its version too and say which branch it is.
+3. Open the others if the question needs them: `docs/completed.md`, `docs/left-out.md`, `docs/plan.md`, `docs/api/contract.md`.
+4. Answer the question from them. With no question, say in a few lines where things stand, what is next, and what waits for the owner.
+
+If the brain and the code disagree, trust the code, say so, and correct the brain.
 
 ## Work in tiny parts
 
@@ -15,19 +28,35 @@ The owner reviews all code and wants each review to be quick. This applies to ev
 
 Finish with a short note to the owner: the link to compare the branch with `main`, what it does in one or two sentences, the number of changed lines, which file to read first, how it was checked, and anything they should decide.
 
-## Keep the documents true
+## Updating the brain
 
-Update them in the same branch as the work, without being asked. Change only the lines about your part, so branches do not clash:
+**Do it without being asked** when work is finished or something is decided, in the same branch as the work. "Update the brain" or "add to the brain" means: sort what the owner said with this table, on a branch of its own.
 
-| When | Do |
+| What it is | Where it goes |
 |---|---|
-| a part is finished | tick it in `next.md` and add it to `completed.md`, with the date and how it was checked |
-| something is skipped, or found broken or untested | add it to `left-out.md`; remove it once solved |
-| a decision is made or changed | add it to `decisions.md`; a change also gets a row with the reason, and `plan.md` or the contract is corrected |
-| the owner mentions an idea | add it to `ideas.md`. Do not build it before they say so |
-| the overall state changes | update the top of `docs/README.md` and its date |
+| a wish for later, or something not yet agreed ("one day", "I want to build a …") | `ideas.md`. Do not build it, and do not add it to `next.md`, before the owner says so |
+| a choice about how something is built or behaves ("use …", "I want sign-in to …") | `decisions.md`. Then correct what it changes: `plan.md`, the contract, the parts in `next.md` |
+| a change to an earlier decision | also a row under "What we changed our minds about", with the reason |
+| agreed work | `next.md`, as tiny parts, in the order they must be built |
+| a finished part | tick it in `next.md`, and add it to `completed.md` with the date and how it was checked |
+| something skipped, broken or untested | `left-out.md`. Remove it once solved |
+| how the app and the API talk to each other | `api/contract.md`. Only the owner decides changes to it |
+| a new overall state, address or place | the top of `docs/README.md`, and its date |
+| how agents should work | this file |
 
-Each fact has one home; link to it from elsewhere. Write short, plain sentences: the owner reads these. Never write secrets, email addresses or people's private data in them.
+**How to decide:**
+
+- One message often holds several points. Sort each one by itself.
+- One point can touch several documents. Example: "short-lived tokens" is a decision, changes the contract, and replaces parts in `next.md`.
+- An idea can already matter to current work. Example: a mobile app is an idea, but "do not sign out my other devices" shapes the sign-in being built now. Put the idea in `ideas.md` and the requirement in `next.md`.
+- Search the brain first. Change the existing entry; do not add a second one. Each fact has one home; link to it from elsewhere.
+- If it goes against an earlier decision, say so. The owner's newest word wins, and the change gets its row.
+- Not sure if it is an idea or a decision? Put it in `ideas.md` and say so.
+- Mark what the owner decided apart from what you propose.
+
+Afterwards, tell the owner in a line or two what went where.
+
+**Writing:** short, plain sentences, since the owner reads these. Change only the lines about your part, so branches do not clash. Never write secrets, email addresses or people's private data.
 
 ## Rules of the project
 
