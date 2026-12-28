@@ -13,6 +13,8 @@ pnpm dev          # the whole app on http://localhost:5180, plus the sync server
 pnpm dev:notes    # the notes module alone on http://localhost:5181 (keep a sync server running to sync)
 ```
 
+A build made without `VITE_API_URL` contacts no server and keeps everything on the device. That is what is online until the API exists.
+
 The service worker, which opens the app offline, exists only in a build: `pnpm build`, then `pnpm --filter @zention/web preview`.
 
 ## Where things are

@@ -8,10 +8,10 @@ export type OpenDoc = { id: string; ydoc: Y.Doc; ready: Promise<void>; release: 
 const FROM_TAB = Symbol("other-tab");
 
 /** Page text. Saved on the device first, merged with the server and other tabs whenever possible. */
-export function createDocs(opts: { dbName: string; wsUrl: string; local: LocalDb; onDirty: () => void }) {
-  const socket = new HocuspocusProviderWebsocket({ url: opts.wsUrl, delay: 500, minDelay: 500, maxDelay: 3000 });
-  socket.on("maxAttemptsFailed", ({ error }: { error: unknown }) => console.error("Live connection gave up", error));
-  type Entry = OpenDoc & { users: number; provider: HocuspocusProvider; close: () => void };
+export function createDocs(opts: { dbName: string; wsUrl: string | null; local: LocalDb; onDirty: () => void }) {
+  const socket = opts.wsUrl === null ? null : new HocuspocusProviderWebsocket({ url: opts.wsUrl, delay: 500, minDelay: 500, maxDelay: 3000 });
+  socket?.on("maxAttemptsFailed", ({ error }: { error: unknown }) => console.error("Live connection gave up", error));
+  type Entry = OpenDoc & { users: number; provider: HocuspocusProvider | null; close: () => void };
   const open = new Map<string, Entry>();
 
   function acquire(id: string): Entry {
@@ -20,12 +20,12 @@ export function createDocs(opts: { dbName: string; wsUrl: string; local: LocalDb
 
     const ydoc = new Y.Doc();
     const disk = new IndexeddbPersistence(`${opts.dbName}:doc:${id}`, ydoc);
-    const provider = new HocuspocusProvider({ name: id, document: ydoc, websocketProvider: socket, awareness: null });
-    provider.attach();
+    const provider = socket && new HocuspocusProvider({ name: id, document: ydoc, websocketProvider: socket, awareness: null });
+    provider?.attach();
     const tabs = new BroadcastChannel(`${opts.dbName}:doc:${id}`);
     tabs.onmessage = (e) => Y.applyUpdate(ydoc, e.data as Uint8Array, FROM_TAB);
     ydoc.on("update", (update: Uint8Array, origin: unknown) => {
-      if (origin === disk || origin === provider || origin === FROM_TAB) return;
+      if (origin === disk || (provider && origin === provider) || origin === FROM_TAB) return;
       tabs.postMessage(update);
       markDirty();
     });
@@ -46,7 +46,7 @@ export function createDocs(opts: { dbName: string; wsUrl: string; local: LocalDb
         // Wait a little so React remounts and quick navigation reuse the open document.
         setTimeout(() => { if (entry.users === 0 && open.get(id) === entry) { open.delete(id); entry.close(); } }, 1000);
       },
-      close: () => { tabs.close(); provider.destroy(); void disk.destroy(); ydoc.destroy(); },
+      close: () => { tabs.close(); provider?.destroy(); void disk.destroy(); ydoc.destroy(); },
     };
     open.set(id, entry);
     return entry;
@@ -60,7 +60,7 @@ export function createDocs(opts: { dbName: string; wsUrl: string; local: LocalDb
       const doc = acquire(id);
       try {
         await doc.ready;
-        const done = await until(() => doc.provider.isSynced && !doc.provider.hasUnsyncedChanges, 5000);
+        const done = await until(() => !!doc.provider?.isSynced && !doc.provider.hasUnsyncedChanges, 5000);
         if (done) await opts.local.clearDocDirty(id, token);
       } finally { doc.release(); }
     }
@@ -69,7 +69,7 @@ export function createDocs(opts: { dbName: string; wsUrl: string; local: LocalDb
   return {
     open: (id: string): OpenDoc => acquire(id),
     flush,
-    close: () => { for (const e of open.values()) e.close(); open.clear(); socket.destroy(); },
+    close: () => { for (const e of open.values()) e.close(); open.clear(); socket?.destroy(); },
   };
 }
 

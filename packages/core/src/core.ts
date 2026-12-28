@@ -11,7 +11,7 @@ export type ActionResult<T = unknown> = { ok: true; value: T } | { ok: false; re
 export type Core = ReturnType<typeof createCore>;
 
 /** Opens the device's data and starts the core. Modules load in the background, each on its own. */
-export async function startCore(opts: { name: string; apiUrl: string; modules: ModuleSource[] }) {
+export async function startCore(opts: { name: string; apiUrl: string | null; modules: ModuleSource[] }) {
   const core = createCore(await openData(opts), opts.modules);
   core.loadAll();
   return core;

@@ -34,7 +34,7 @@ function Navigation() {
 }
 
 function Status() {
-  const { online, waiting, error } = useSyncStatus();
-  const text = error ? "Sync problem, will retry" : !online ? `Offline${waiting ? `, ${waiting} to send` : ""}` : waiting ? `Sending ${waiting}` : "All changes synced";
+  const { deviceOnly, online, waiting, error } = useSyncStatus();
+  const text = deviceOnly ? "Saved on this device only" : error ? "Sync problem, will retry" : !online ? `Offline${waiting ? `, ${waiting} to send` : ""}` : waiting ? `Sending ${waiting}` : "All changes synced";
   return <span className={cn("ml-auto text-sm text-muted-foreground", error && "text-destructive")} role="status" title={error ?? undefined}>{text}</span>;
 }

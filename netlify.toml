@@ -1,0 +1,13 @@
+# How Netlify builds and serves apps/web. These settings win over the ones in Netlify's dashboard.
+[build]
+  command = "pnpm build"
+  publish = "apps/web/dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# The app handles its own addresses, so every page address opens the app.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

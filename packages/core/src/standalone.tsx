@@ -5,7 +5,7 @@ import type { ModuleDef } from "./module.ts";
 import { CoreProvider, ModulePage } from "./react.tsx";
 
 /** Runs one module with nothing but the core around it. */
-export async function runAlone(def: ModuleDef, opts: { apiUrl: string }) {
+export async function runAlone(def: ModuleDef, opts: { apiUrl: string | null }) {
   const core = await startCore({ ...opts, name: `zention-alone-${def.id}`, modules: [{ id: def.id, title: def.title, load: async () => ({ default: def }) }] });
   createRoot(document.getElementById("root")!).render(
     <BrowserRouter>

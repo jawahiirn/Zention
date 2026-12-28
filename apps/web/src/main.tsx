@@ -9,7 +9,10 @@ import { Shell } from "./shell.tsx";
 registerSW({ immediate: true });
 const root = createRoot(document.getElementById("root")!);
 
-startCore({ name: "zention", apiUrl: import.meta.env.VITE_API_URL ?? "http://localhost:5190", modules }).then(
+// A build with no API address keeps everything on the device. It must never fall back to localhost.
+const apiUrl: string | null = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:5190" : null);
+
+startCore({ name: "zention", apiUrl, modules }).then(
   (core) => root.render(<BrowserRouter><Shell core={core} /></BrowserRouter>),
   (error) => {
     console.error(error);

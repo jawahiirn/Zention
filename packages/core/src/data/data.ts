@@ -4,7 +4,8 @@ import { openLocalDb } from "./local-db.ts";
 import { applyOp, applyRow, createClock, type Fields, type Op, type Row } from "./merge.ts";
 
 export type CollectionDef = { name: string };
-export type SyncStatus = { online: boolean; waiting: number; error: string | null };
+/** `deviceOnly`: this build has no server, so nothing leaves the device. */
+export type SyncStatus = { deviceOnly: boolean; online: boolean; waiting: number; error: string | null };
 export type Rows = Collection<Row, string> & NonSingleResult;
 
 export type DataStore = {
@@ -16,14 +17,15 @@ export type Data = Awaited<ReturnType<typeof openData>>;
 
 type Entry = DataStore & { name: string; show: (changes: ((get: (id: string) => Row | undefined) => Row)[]) => void };
 
-export async function openData(opts: { name: string; apiUrl: string }) {
+/** Without an `apiUrl` nothing is contacted. Changes stay queued, ready for when there is a server. */
+export async function openData(opts: { name: string; apiUrl: string | null }) {
   const local = await openLocalDb(opts.name);
   const stamp = createClock(crypto.randomUUID().slice(0, 8));
   const channel = new BroadcastChannel(`${opts.name}:sync`);
   const stop = new AbortController();
   const entries = new Map<string, Entry>();
 
-  let status: SyncStatus = { online: false, waiting: 0, error: null };
+  let status: SyncStatus = { deviceOnly: opts.apiUrl === null, online: false, waiting: 0, error: null };
   const listeners = new Set<() => void>();
   const setStatus = (next: Partial<SyncStatus>) => {
     const merged = { ...status, ...next };
@@ -33,7 +35,7 @@ export async function openData(opts: { name: string; apiUrl: string }) {
   };
   const share = (next: Partial<SyncStatus>) => { setStatus(next); channel.postMessage({ status: next }); };
 
-  const docs = createDocs({ dbName: opts.name, wsUrl: opts.apiUrl.replace(/^http/, "ws"), local, onDirty: () => poke() });
+  const docs = createDocs({ dbName: opts.name, wsUrl: opts.apiUrl?.replace(/^http/, "ws") ?? null, local, onDirty: () => poke() });
 
   function collection({ name }: CollectionDef): DataStore {
     const existing = entries.get(name);
@@ -156,7 +158,7 @@ export async function openData(opts: { name: string; apiUrl: string }) {
   document.addEventListener("visibilitychange", onWake);
   const timer = setInterval(() => { if (isSyncTab) void run(); }, 3000);
 
-  void navigator.locks.request(`${opts.name}:sync`, { signal: stop.signal }, async () => {
+  if (opts.apiUrl !== null) void navigator.locks.request(`${opts.name}:sync`, { signal: stop.signal }, async () => {
     isSyncTab = true;
     void run();
     await new Promise((r) => stop.signal.addEventListener("abort", r, { once: true }));
