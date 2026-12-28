@@ -1,127 +1,41 @@
-# 🧪 ZENTION
+# Zention
 
+A notes app that works offline, built from independent modules around one small core.
+The direction and the reasons behind it are in [docs/plan.md](docs/plan.md).
 
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)  
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)  
-![ShadCN UI](https://img.shields.io/badge/ShadCN_UI-111827?style=for-the-badge&logo=tailwindcss&logoColor=white)  
-![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)  
-![Convex](https://img.shields.io/badge/Convex-2F80ED?style=for-the-badge&logo=vercel&logoColor=white)  
-![Clerk](https://img.shields.io/badge/Clerk-3B49DF?style=for-the-badge&logo=clerk&logoColor=white)
+## Run it
 
----
-## ✨ Features
+Needs Node 24 and pnpm.
 
-### Authentication
-
-- Google, GitHub, and email/password sign-in
-- Persistent session management with secure authentication
-
-### Content Management
-
-- Intuitive, collapsible & resizable sidebar
-- Quick document search, delete, archive, and trash management
-- Dark, light, and system color modes
-
-### Document
-
-- Customizable icons and covers
-- Title support with an advanced rich-text editor
-- Publish documents with real-time collaborative updates
-
----
-
-## 🚀 Overview
-
-**ZENTION** is a modern, full-stack web application built with the [Next.js App Router](https://nextjs.org/docs/app).
-
-It features:
-
-- ⚡ **Convex** — Real-time backend logic and reactive database  
-- 🛡 **Clerk** — Authentication & session management  
-- 🎨 **Tailwind CSS + ShadCN UI** — Beautiful, reusable components  
-- 🔐 **TypeScript** — Robust type safety and enhanced developer experience  
-
-> _Designed for speed, scale, and joyful development._
-
----
-
-## 🧱 Tech Stack
-
-<p align="left">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" width="40" alt="Next.js" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" width="40" alt="TypeScript" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-plain.svg" width="40" alt="Tailwind CSS" />
-  <img src="https://raw.githubusercontent.com/shadcn/ui/main/apps/www/public/favicon.ico" width="40" alt="ShadCN UI" />
-  <img src="https://avatars.githubusercontent.com/u/101835560?s=200&v=4" width="40" alt="Convex" />
-  <img src="https://avatars.githubusercontent.com/u/103019437?s=200&v=4" width="40" alt="Clerk" />
-</p>
-
----
-
-## 📂 Folder Structure
-
-```txt
-.
-├── app/                 # App Router pages & layouts
-│   ├── (main)/          # Authenticated routes
-│   ├── (marketing)/     # Landing page
-│   ├── (public)/        # Public document pages
-│   ├── api/             # EdgeStore upload APIs
-│   ├── providers/       # Global context providers
-│   ├── error.tsx        # Global error boundary page
-│   └── layout.tsx       # Root app layout
-│
-├── components/          # Shared reusable components
-│   ├── ui/              # Wrapped ShadCN UI components
-│   ├── layout/          # Navbar, sidebar, page shell
-│   ├── auth/            # Clerk UI components
-│   └── ...              # Other custom components
-│
-├── lib/                 # Utility functions and libraries
-│   ├── edgestore.ts     # EdgeStore setup for uploads
-│   └── utils.ts         # General utility helpers
-│
-├── convex/              # Convex backend logic
-│   ├── schema.ts        # Data models and validation
-│   ├── documents.ts     # Document operations
-│   └── auth.ts          # Server-side auth guards
-│
-├── store/               # Zustand global state store
-├── middleware.ts        # Clerk middleware for route protection
-├── public/              # Static files
-├── .env.local           # Environment variables
-└── README.md            # This file
+```
+pnpm install
+pnpm dev          # the whole app on http://localhost:5180, plus the sync server
+pnpm dev:notes    # the notes module alone on http://localhost:5181 (keep a sync server running to sync)
 ```
 
----
+The service worker, which opens the app offline, exists only in a build: `pnpm build`, then `pnpm --filter @zention/web preview`.
 
-## 🛠 Getting Started
+## Where things are
 
-### 1. Install dependencies
+| Folder | What it holds |
+|---|---|
+| `apps/web` | the shell: navigation and the list of modules |
+| `packages/core` | data, sync, the module registry, actions and events |
+| `packages/design` | design tokens, themes, shared components |
+| `modules/*` | features; each depends only on core and design |
+| `tools/sync-server` | development sync server. **It has no sign-in; never put it online** |
 
-```bash
-npm install
+## Checks
+
+```
+pnpm build             # module boundaries, types, then the build
+pnpm test              # unit tests
+pnpm test:e2e          # offline and multi-device tests in Chrome
 ```
 
-### 2. Start development server
+## Add a module
 
-```bash
-npm run dev
-```
-### 3. Start backend / convex server ( 
-```bash
-npx convex dev
-```
-_start developement and convex server in separate terminals_
----
+1. Create `modules/<id>` that depends only on `@zention/core` and `@zention/design`, with `src/index.ts` exporting `defineModule({...})`.
+2. Add one line to `apps/web/src/modules.ts`.
 
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to fork, submit pull requests, or open issues. Let’s build something awesome together.
-
----
-
-## 📜 License
-
-Distributed under the MIT License. See `LICENSE` for details.
----
+Block and action names start with the module's id, for example `notes.idea`. Colours come from design tokens.
