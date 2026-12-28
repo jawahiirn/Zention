@@ -19,11 +19,19 @@ Two longer ones hold the detail:
 - [plan.md](plan.md): goals, architecture, all milestones
 - [api/contract.md](api/contract.md): what the app and the API say to each other
 
+## How work gets done
+
+1. An agent takes **one tiny part** from [next.md](next.md) and works on its own branch.
+2. It pushes the branch and tells you what to look at. Aim: under 200 changed lines.
+3. You review it, then merge it or ask for changes. Only you decide what goes into `main`.
+
+The full rules for agents are in [CLAUDE.md](../CLAUDE.md).
+
 ## Good to know
 
 | What | Where |
 |---|---|
-| Code of the app | this repository, `jawahiirn/Zention`. `main` and `new-zention` are kept the same; work happens on `new-zention` |
+| Code of the app | this repository, `jawahiirn/Zention`. Each small part gets its own branch from `main` |
 | Code of the API | does not exist yet. The unfinished old backend, to copy useful parts from, is in `D:\Projects\Build\nestjs\Zention` |
 | Live site | Netlify, project `zention`. A push to `main` only makes a preview at https://main--zention.netlify.app. To make it live, open that deploy in Netlify and choose "Publish deploy" |
 | Going back to the old app | in Netlify, publish the deploy `main@598c6d9` |

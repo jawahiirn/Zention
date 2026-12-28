@@ -37,5 +37,4 @@ More technical ones are in section 13 of [plan.md](plan.md) and section 10 of [t
 
 ## Loose ends
 
-- `tools/cookie-test` is still on the owner's computer and not in Git. It has done its job and can be deleted.
 - Folders named `zention-profile-…` in the Windows Temp folder are left from tests and can be deleted.

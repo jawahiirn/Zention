@@ -1,6 +1,6 @@
 # Next
 
-In order. When something is finished, move it to [completed.md](completed.md).
+In order. **Each line with a box is one part: one branch and one short review.** A part that turns out too big is split here first. Finished parts are ticked and described in [completed.md](completed.md).
 
 ## Now: the API (milestone 2)
 
@@ -8,12 +8,39 @@ In a **new repository**, an ordinary NestJS app. It must not copy the module str
 
 **Waiting for the owner:** a yes to creating the repository. Proposed: private, on GitHub.
 
-- [ ] Create the repository, with database migrations from the first day
-- [ ] Google sign-in, with one cookie per device
-- [ ] Workspaces, members and invitations
-- [ ] Sync for rows, passing the cases in `api/sync-cases.json`
-- [ ] Sync for page text
+**Start**
+- [ ] Empty NestJS app with a health check, one test, and `CLAUDE.md` with the same working rules
+- [ ] Database connection and the first migration
+- [ ] The contract's error format and response headers
 - [ ] Put it online on Render
+
+**Sign-in**
+- [ ] Tables for people and devices
+- [ ] Check a Google sign-in and create the account
+- [ ] The cookie: stay signed in, `GET /v1/me`, sign out
+- [ ] List devices and sign one out
+- [ ] Limit sign-in attempts, and accept changes only from our own site
+
+**Workspaces**
+- [ ] Create, rename and list workspaces
+- [ ] Members and roles
+- [ ] Leaving and removing members
+- [ ] Sending and withdrawing invitations
+- [ ] Accepting and declining invitations
+- [ ] Deleting a workspace, with 30 days to undo
+
+**Sync for rows**
+- [ ] The merge rule alone, passing `api/sync-cases.json`
+- [ ] Receiving changes from a device
+- [ ] Sending changes to a device, in a safe order
+- [ ] Refusals and limits
+- [ ] Permanent delete
+
+**Sync for page text**
+- [ ] Tickets for the live connection
+- [ ] Open and save one document, with access checks
+- [ ] Tell devices when rows change
+- [ ] Close documents when someone is removed
 
 **Done when** nobody can read or write another workspace's data, both projects pass the same sync cases, and this app's offline tests pass against the real API.
 
@@ -21,15 +48,17 @@ Useful parts of the old backend: Google sign-in, workspaces, roles, invitations.
 
 ## Then: connect this app to it
 
-The list is in section 8 of [the contract](api/contract.md). In short:
+The list is in section 8 of [the contract](api/contract.md). These are still too big, and are to be split into tiny parts when we get here:
 
-- [ ] Sign-in screen that says "Starting the server" while Render wakes up
-- [ ] Workspaces in addresses and in the data on the device
-- [ ] The final sync messages, clock rules and permanent delete
-- [ ] Decide what happens to notes written on a device before sign-in. **This is new:** the app went live before the API, and the contract does not cover it
-- [ ] Forward `/api/*` to the API in `netlify.toml`, above the rule for `/*`
+- Sign-in screen that says "Starting the server" while Render wakes up
+- Workspaces in addresses and in the data on the device
+- The final sync messages, clock rules and permanent delete
+- Decide what happens to notes written on a device before sign-in. **This is new:** the app went live before the API, and the contract does not cover it
+- Forward `/api/*` to the API in `netlify.toml`, above the rule for `/*`
 
 ## After that
+
+Each is split into tiny parts when its turn comes.
 
 | Milestone | In short |
 |---|---|

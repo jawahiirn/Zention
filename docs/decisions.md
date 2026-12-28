@@ -6,6 +6,7 @@ Newest first.
 
 | Date | Before | Now | Why |
 |---|---|---|---|
+| 2026-12-29 | Large pieces of work on one branch, `new-zention`, pushed straight to `main` | Tiny parts, each on its own branch, reviewed by the owner before merging | so that every review is quick |
 | 2026-12-29 | The old app stays live until the new one can do everything it did | The new app is live already, without sign-in or old notes | the owner was fine with replacing it |
 | 2026-12-29 | The API is in this repository, built from modules like the app | The API has its own repository and an ordinary structure | the module idea was only meant for the front end, and the API is to be maintained separately |
 | 2026-12-29 | Our own components | shadcn | the owner preferred it |
@@ -31,6 +32,9 @@ Newest first.
 - D3: about a minute's wait for the first sign-in is fine until launch. Then decide about a paid server.
 - D4: Google sign-in only at first.
 - D5: every member sees the whole workspace.
+
+**How we work**
+- One tiny part per branch, pushed for review. The rules are in [CLAUDE.md](../CLAUDE.md).
 
 ## Still open
 
