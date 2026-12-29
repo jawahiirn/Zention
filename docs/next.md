@@ -31,8 +31,8 @@ On the owner's computer it is in `D:\Projects\Build\nestjs\zention-api`. **Waiti
 - [x] Sending and withdrawing invitations
 - [x] Accepting and declining invitations
 - [x] Deleting a workspace. Nothing in it is erased
-- [ ] Undoing that within 30 days. **Waiting for the owner:** the contract has no address for it yet. Proposed: `GET /v1/me/deleted-workspaces`, and `POST /v1/workspaces/{ws}/restore` for owners
-- [ ] Erasing a workspace 30 days after it was deleted. Only after undoing works
+- [x] Undoing that within 30 days
+- [ ] Erasing a workspace 30 days after it was deleted
 
 **Sync for rows**
 - [ ] The merge rule alone, passing `api/sync-cases.json`

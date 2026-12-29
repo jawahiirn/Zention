@@ -39,7 +39,6 @@ More technical ones are in section 13 of [plan.md](plan.md) and section 10 of [t
 
 ## Loose ends
 
-- A deleted workspace can only be brought back by hand, in the API's database. See [next.md](next.md).
-- The contract does not say what some workspace answers look like, so the API chose. Creating and renaming answer `{ workspace }`. An invitation is `{ id, email, role, invitedBy, expiresAt }`, with `workspace` added for the invited person. Accepting answers `{ workspace, role }`. To be written into the contract if the owner agrees.
+- Workspaces deleted more than 30 days ago can no longer be restored, but they are not erased yet. See [next.md](next.md).
 - The API does not look at the header `X-Zention-Contract` yet, and never answers `app_too_old`. Needed before there is a second version of the contract.
 - Folders named `zention-profile-…` in the Windows Temp folder are left from tests and can be deleted.

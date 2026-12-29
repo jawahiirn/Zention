@@ -5,11 +5,11 @@ Newest first. What is still to do is in [next.md](next.md).
 ## 2026-12-29
 
 **Workspaces were built in the API**, as section 3 of [the contract](api/contract.md) describes them:
-- Creating, renaming, listing and deleting workspaces.
+- Creating, renaming, listing and deleting workspaces. Owners can bring a deleted one back for 30 days.
 - Members, their roles, leaving and removing. A workspace always keeps an owner, even when two leave at the same moment.
 - Inviting, withdrawing, accepting and declining. An invited person is not a member until they accept.
 - Each part had its own branch, merged into the API's `main`.
-- Checked with 71 tests against a real Postgres, 30 of them new, and by starting the built server on an existing database.
+- Checked with 75 tests against a real Postgres, 34 of them new, and by starting the built server on an existing database.
 
 **Sign-in was built in the API**, as section 2 of [the contract](api/contract.md) describes it:
 - Google sign-in, a 10-minute access token, and a refresh token for each device that is replaced at each use.

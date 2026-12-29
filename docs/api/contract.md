@@ -1,6 +1,6 @@
 # Zention API contract, version 1
 
-Drafted 2026-12-29. Decisions D1 to D5 accepted by the owner the same day (section 9); D1 changed later that day to short-lived tokens. Built in the API so far: sections 1 to 3, without the ticket for live text and without undoing a deleted workspace.
+Drafted 2026-12-29. Decisions D1 to D5 accepted by the owner the same day (section 9); D1 changed later that day to short-lived tokens. Built in the API so far: sections 1 to 3, without the ticket for live text and without erasing workspaces after 30 days.
 
 This is the only thing the frontend and the API share. It says what is sent and what comes back, never how either side is built. When the API exists, it publishes the same endpoints as an OpenAPI file with each release, and the frontend generates its client from that file. `sync-cases.json` beside this file holds worked examples of the sync rules, which both projects run in their own tests.
 
@@ -83,19 +83,24 @@ Passwords can be added later without breaking this contract. They need an email 
 
 | Endpoint | Who | Notes |
 |---|---|---|
-| `POST /v1/workspaces` | anyone signed in | the creator becomes `OWNER` |
-| `PATCH /v1/workspaces/{ws}` | owner, admin | name, icon, iconColor |
-| `DELETE /v1/workspaces/{ws}` | owner | body `{ name }` must match; recoverable for 30 days |
+| `POST /v1/workspaces` | anyone signed in | name, icon, iconColor; 201 `{ workspace }`. The creator becomes `OWNER` |
+| `PATCH /v1/workspaces/{ws}` | owner, admin | name, icon, iconColor; answers `{ workspace }` |
+| `DELETE /v1/workspaces/{ws}` | owner | body `{ name }` must match, otherwise `conflict`; 204. Recoverable for 30 days |
+| `GET /v1/me/deleted-workspaces` | you | the ones you own and can still bring back: `[{ workspace, deletedAt, restoreUntil }]` |
+| `POST /v1/workspaces/{ws}/restore` | owner | 200 `{ workspace }`. After 30 days: `not_found` |
 | `GET /v1/workspaces/{ws}/members` | members | `[{ id, user, role, joinedAt }]` |
-| `PATCH /v1/workspaces/{ws}/members/{id}` | owner, admin | `{ role }` |
-| `DELETE /v1/workspaces/{ws}/members/{id}` | owner, admin, or yourself to leave | |
+| `PATCH /v1/workspaces/{ws}/members/{id}` | owner, admin | `{ role }`; answers with the member |
+| `DELETE /v1/workspaces/{ws}/members/{id}` | owner, admin, or yourself to leave | 204 |
 | `GET /v1/workspaces/{ws}/invitations` | owner, admin | open ones |
-| `POST /v1/workspaces/{ws}/invitations` | members | `{ email, role }`; answers with the invitation |
-| `DELETE /v1/workspaces/{ws}/invitations/{id}` | inviter, owner, admin | withdraws it |
-| `GET /v1/me/invitations` | you | open ones sent to your address |
-| `POST /v1/me/invitations/{id}/accept` | the invited person | |
-| `POST /v1/me/invitations/{id}/decline` | the invited person | |
+| `POST /v1/workspaces/{ws}/invitations` | members | `{ email, role }`; 201 with the invitation |
+| `DELETE /v1/workspaces/{ws}/invitations/{id}` | inviter, owner, admin | withdraws it; 204 |
+| `GET /v1/me/invitations` | you | open ones sent to your address, each with its `workspace` |
+| `POST /v1/me/invitations/{id}/accept` | the invited person | 200 `{ workspace, role }` |
+| `POST /v1/me/invitations/{id}/decline` | the invited person | 204 |
 
+An invitation is `{ id, email, role, invitedBy, expiresAt }`, where `invitedBy` is a `user`.
+
+- **A deleted workspace** answers `not_a_member` to everyone until it is restored. Nothing in it is erased before the 30 days are over.
 - Nobody can give, invite to, change or remove a role higher than their own.
 - A workspace always keeps at least one owner.
 - An invited person is **not** a member, and is not listed as one, until they accept.
