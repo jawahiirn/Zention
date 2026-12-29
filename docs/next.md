@@ -4,9 +4,9 @@ In order. **Each line with a box is one part: one branch and one short review.**
 
 ## Now: the API (milestone 2)
 
-In a **new repository**, an ordinary NestJS app. It must not copy the module structure of this one. It follows [the contract](api/contract.md).
+In its own repository, `jawahiirn/Zention-NestJs`, an ordinary NestJS app. It must not copy the module structure of this one. It follows [the contract](api/contract.md).
 
-The repository is only on the owner's computer for now, in `D:\Projects\Build\nestjs\zention-api`. **Waiting for the owner:** a yes to putting it on GitHub. "Put it online on Render" needs that; the other parts do not.
+On the owner's computer it is in `D:\Projects\Build\nestjs\zention-api`. **Waiting for the owner:** a yes to putting it online on Render.
 
 **Start**
 - [x] Empty NestJS app with a health check, one test, and `CLAUDE.md` with the same working rules

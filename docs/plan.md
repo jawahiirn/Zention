@@ -126,7 +126,7 @@ The MCP server belongs to the API project and defines its own tools there, becau
 
 ### 3.7 The API (Decided 2026-12-29: separate)
 
-**An ordinary NestJS application in a new repository of its own, with its own structure, tests, releases and hosting.** It has no module manifests, registry or matching module names, and shares no code with this repository. It is organised by what the server needs, for example auth, workspaces, sync, pages, files and MCP.
+**An ordinary NestJS application in a repository of its own (`Zention-NestJs`), with its own structure, tests, releases and hosting.** It has no module manifests, registry or matching module names, and shares no code with this repository. It is organised by what the server needs, for example auth, workspaces, sync, pages, files and MCP.
 
 What joins the two is a [written contract](api/contract.md) (accepted 2026-12-29), not shared code:
 

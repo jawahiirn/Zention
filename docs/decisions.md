@@ -6,6 +6,8 @@ Newest first.
 
 | Date | Before | Now | Why |
 |---|---|---|---|
+| 2026-12-29 | The API gets a new repository | It replaces the old backend in `Zention-NestJs`. The old code is kept on the branch `old-backend` | the owner already had that repository, and one is enough |
+| 2026-12-29 | The old backend's clean architecture: layers, commands and ports, in its sign-in code | One folder for each subject, with a controller, a service and an entity | less code for each change. Swapping the database is not expected |
 | 2026-12-29 | One long-lived cookie keeps a device signed in | Short-lived JWT access tokens plus a refresh token for each device | the owner's choice. It also suits a mobile app later, and devices do not sign each other out |
 | 2026-12-29 | Large pieces of work on one branch, `new-zention`, pushed straight to `main` | Tiny parts, each on its own branch, reviewed by the owner before merging | so that every review is quick |
 | 2026-12-29 | The old app stays live until the new one can do everything it did | The new app is live already, without sign-in or old notes | the owner was fine with replacing it |
@@ -28,7 +30,8 @@ Newest first.
 - Shared components are shadcn and live only in `packages/design`.
 
 **The API** (the full text is in section 9 of [the contract](api/contract.md))
-- Its repository, `zention-api`, stays on the owner's computer until the owner says to put it on GitHub.
+- Its code is on GitHub in `jawahiirn/Zention-NestJs`, which is public.
+- Only what may be swapped gets a boundary, such as Google's keys. Complicated rules, such as merging, are plain functions without NestJS or the database.
 - The database library is TypeORM, as in the old backend. Tables change only through migrations, which run when the server starts. *(Chosen by Claude)*
 - Tests and development use a Postgres that is installed with the project, so Docker is not needed. *(Chosen by Claude)*
 - D1: each device has its own session, with a short-lived JWT and a refresh token. On the web they are in secure cookies, passed through Netlify. People can see their sessions and end them. Details: section 2 of the contract.
