@@ -4,6 +4,8 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2026-12-29
 
+**The merge rule was built in the API**, as a plain function (section 4.3 of [the contract](api/contract.md)). Nothing uses it yet. Checked with the 12 shared merge cases, in every order and repeated.
+
 **Workspaces were built in the API**, as section 3 of [the contract](api/contract.md) describes them:
 - Creating, renaming, listing and deleting workspaces. Owners can bring a deleted one back for 30 days.
 - Members, their roles, leaving and removing. A workspace always keeps an owner, even when two leave at the same moment.
