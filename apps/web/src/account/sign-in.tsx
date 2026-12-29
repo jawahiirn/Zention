@@ -36,7 +36,8 @@ export function SignIn({ account, clientId, isNew }: { account: Account; clientI
 
   return (
     <div className="grid min-h-11 place-items-center">
-      {step.at === "button" && <div ref={button} />}
+      {/* Google's frame is made for a light page. Without this, dark mode paints a white box behind it. */}
+      {step.at === "button" && <div ref={button} className="scheme-light" />}
       {step.at === "waiting" && <p role="alert">{step.slow ? "Starting the server. This can take a minute…" : "Signing in…"}</p>}
       {step.at === "failed" && <div role="alert" className="grid justify-items-center gap-2"><p className="text-destructive">{step.message}</p><Button variant="outline" onClick={() => setStep({ at: "button" })}>Try again</Button></div>}
     </div>
