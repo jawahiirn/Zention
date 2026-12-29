@@ -28,7 +28,7 @@ What we skipped on purpose, what does not work yet, and what nobody has checked.
 
 ## Not checked yet
 
-- Signing in to the API with a real Google account. The tests use their own keys in place of Google's. It needs Zention's Google client id in the API's `.env`, and a sign-in screen.
+- Signing in with a real Google account. The tests use their own keys in place of Google's. It needs Zention's Google client id in the API's `.env` and in `apps/web/.env.local`.
 - The sign-in limit behind Netlify and Render. The API must be told how many proxies stand before it (`PROXIES`), and that number has to be found out there. Wrong, everyone shares one limit or people can avoid it.
 - The app on a real Android phone. Only the cookie test page was tried there.
 - Installing it as an app, and other browsers such as Edge or Safari.

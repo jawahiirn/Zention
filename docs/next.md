@@ -23,6 +23,7 @@ On the owner's computer it is in `D:\Projects\Build\nestjs\zention-api`. **Waiti
 - [x] The two web cookies, and signing out
 - [x] List sessions, end one, or end all the others
 - [x] Limit sign-in attempts, and accept changes only from our own site
+- [x] Signing in again on one device replaces its session, so no device is listed twice
 
 **Workspaces**
 - [x] Create, rename and list workspaces
@@ -59,9 +60,10 @@ Useful parts of the old backend: Google sign-in, workspaces, roles, invitations.
 
 The list is in section 8 of [the contract](api/contract.md). These are still too big, and are to be split into tiny parts when we get here:
 
-- Sign-in screen that says "Starting the server" while Render wakes up
-- Renewing the tokens without the person noticing, one tab at a time
-- Settings screen: see where you are signed in, and sign out one device or all the others
+- [x] Renewing the tokens without the person noticing, one tab at a time (`feat/account-client`)
+- [x] Sign-in screen that says "Starting the server" while Render wakes up (`feat/sign-in-screen`)
+- [x] See where you are signed in, and sign out one device or all the others (`feat/devices-screen`)
+- [ ] **Waiting for the owner:** the Google client id, then one sign-in with a real Google account
 - Workspaces in addresses and in the data on the device
 - The final sync messages, clock rules and permanent delete
 - Decide what happens to notes written on a device before sign-in. **This is new:** the app went live before the API, and the contract does not cover it
