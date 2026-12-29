@@ -34,7 +34,7 @@ The full rules for agents are in [CLAUDE.md](../CLAUDE.md).
 | What | Where |
 |---|---|
 | Code of the app | this repository, `jawahiirn/Zention`. Each small part gets its own branch from `main` |
-| Code of the API | `D:\Projects\Build\nestjs\zention-api`, only on this computer for now. The unfinished old backend, to copy useful parts from, is in `D:\Projects\Build\nestjs\Zention` |
+| Code of the API | the public repository `jawahiirn/Zention-NestJs`, on this computer in `D:\Projects\Build\nestjs\zention-api`. The unfinished old backend, to copy useful parts from, is its branch `old-backend` |
 | Live site | Netlify, project `zention`. A push to `main` only makes a preview at https://main--zention.netlify.app. To make it live, open that deploy in Netlify and choose "Publish deploy" |
 | Going back to the old app | in Netlify, publish the deploy `main@598c6d9` |
 | Old notes, accounts and images | Convex, Clerk and EdgeStore. **Keep all three running** until the data is moved |
