@@ -35,7 +35,7 @@ On the owner's computer it is in `D:\Projects\Build\nestjs\zention-api`. **Waiti
 - [ ] Erasing a workspace 30 days after it was deleted
 
 **Sync for rows**
-- [ ] The merge rule alone, passing `api/sync-cases.json`
+- [x] The merge rule alone, passing `api/sync-cases.json`
 - [ ] Receiving changes from a device
 - [ ] Sending changes to a device, in a safe order
 - [ ] Refusals and limits
@@ -50,6 +50,10 @@ On the owner's computer it is in `D:\Projects\Build\nestjs\zention-api`. **Waiti
 **Done when** nobody can read or write another workspace's data, both projects pass the same sync cases, and this app's offline tests pass against the real API.
 
 Useful parts of the old backend: Google sign-in, workspaces, roles, invitations. Not its passwords, guest role or token code: that keeps one refresh token per person, so signing in on a phone signs out the laptop.
+
+## Small fixes in this app
+
+- [ ] `packages/core/src/data/merge.ts` drops a field named like something every object has, such as `toString`, when the row already exists. The contract allows such names, and the API keeps them
 
 ## Then: connect this app to it
 
