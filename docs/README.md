@@ -4,7 +4,7 @@ These documents are the project's **brain**. In any session, say **"check brain"
 
 Last updated: 2026-12-29
 
-**Where things stand:** the new Zention is live at https://zention.netlify.app. It takes notes and works offline, but it has no sign-in and no sync: notes stay in the browser they were written in. **The API has been started** in a repository of its own: sign-in and workspaces work there, but it is not online and the app does not use it yet. It can receive changes to rows; next is sending them to devices.
+**Where things stand:** the new Zention is live at https://zention.netlify.app. It takes notes and works offline, but it has no sign-in and no sync: notes stay in the browser they were written in. **The API has been started** in a repository of its own: sign-in and workspaces work there. It is online at https://zention-api.onrender.com, but the live app does not use it yet. It can receive changes to rows; next is sending them to devices.
 
 ## Which document to open
 
@@ -35,6 +35,8 @@ The full rules for agents are in [CLAUDE.md](../CLAUDE.md).
 |---|---|
 | Code of the app | this repository, `jawahiirn/Zention`. Each small part gets its own branch from `main` |
 | Code of the API | the public repository `jawahiirn/Zention-NestJs`, on this computer in `D:\Projects\Build\nestjs\zention-api`. The unfinished old backend, to copy useful parts from, is its branch `old-backend` |
+| The API online | Render, free service `zention-api`. Its settings, such as the Google client id and the number of proxies, are under "Environment" there. **A push to `main` of the API goes live by itself.** The service `zention` beside it is the old backend |
+| The API's database | Neon, free project `zention-api`. The other projects there are not used by the new API |
 | Live site | Netlify, project `zention`. A push to `main` only makes a preview at https://main--zention.netlify.app. To make it live, open that deploy in Netlify and choose "Publish deploy" |
 | Going back to the old app | in Netlify, publish the deploy `main@598c6d9` |
 | Old notes, accounts and images | Convex, Clerk and EdgeStore. **Keep all three running** until the data is moved |

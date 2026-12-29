@@ -43,7 +43,7 @@ Newest first.
 - D3: about a minute's wait for the first sign-in is fine until launch. Then decide about a paid server.
 - D4: Google sign-in only at first.
 - D5: every member sees the whole workspace.
-- The API runs on Render and its database on Neon, both on their free plans and in Singapore. Render's own free database is deleted after 30 days. *(The owner's choice, 2026-12-29)*
+- The API runs on Render as a new service, beside the old backend's, and its database on Neon, both on their free plans and in Singapore. Render's own free database is deleted after 30 days. *(The owner's choice, 2026-12-29)*
 
 **How we work**
 - One tiny part per branch, pushed for review. The rules are in [CLAUDE.md](../CLAUDE.md).
