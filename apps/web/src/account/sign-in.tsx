@@ -9,17 +9,18 @@ const PAUSE_MS = 3_000;
 
 type Step = { at: "button" } | { at: "waiting"; slow: boolean } | { at: "failed"; message: string };
 
-export function SignIn({ account, clientId }: { account: Account; clientId: string }) {
+/** Google's button, and what happens after it is pressed. */
+export function SignIn({ account, clientId, isNew }: { account: Account; clientId: string; isNew: boolean }) {
   const button = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState<Step>({ at: "button" });
 
   useEffect(() => {
     if (step.at !== "button") return;
     let left = false;
-    showGoogleButton(button.current!, clientId, (token) => void signIn(token))
+    showGoogleButton(button.current!, clientId, isNew, (token) => void signIn(token))
       .catch((e: Error) => { if (!left) setStep({ at: "failed", message: `${e.message} Signing in needs a connection.` }); });
     return () => { left = true; };
-  }, [step.at, clientId]);
+  }, [step.at, clientId, isNew]);
 
   async function signIn(token: string) {
     const start = Date.now();
@@ -34,12 +35,10 @@ export function SignIn({ account, clientId }: { account: Account; clientId: stri
   }
 
   return (
-    <section className="grid gap-4">
-      <h1 className="text-xl font-semibold">Sign in</h1>
-      <p className="text-muted-foreground">Your notes stay on this device for now. Having them on all your devices comes later.</p>
-      {step.at === "button" && <div ref={button} className="min-h-11" />}
+    <div className="grid min-h-11 place-items-center">
+      {step.at === "button" && <div ref={button} />}
       {step.at === "waiting" && <p role="alert">{step.slow ? "Starting the server. This can take a minute…" : "Signing in…"}</p>}
-      {step.at === "failed" && <div role="alert" className="grid justify-items-start gap-2"><p className="text-destructive">{step.message}</p><Button variant="outline" onClick={() => setStep({ at: "button" })}>Try again</Button></div>}
-    </section>
+      {step.at === "failed" && <div role="alert" className="grid justify-items-center gap-2"><p className="text-destructive">{step.message}</p><Button variant="outline" onClick={() => setStep({ at: "button" })}>Try again</Button></div>}
+    </div>
   );
 }

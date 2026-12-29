@@ -41,7 +41,7 @@ Newest first.
 - D1: each device has its own session, with a short-lived JWT and a refresh token. On the web they are in secure cookies, passed through Netlify. People can see their sessions and end them. Details: section 2 of the contract.
 - D2: the API may store data it does not understand, so new modules need no API change.
 - D3: about a minute's wait for the first sign-in is fine until launch. Then decide about a paid server.
-- D4: Google sign-in only at first.
+- D4: Google sign-in only at first. Logging in and signing up have their own pages, `/login` and `/signup`, with the same Google button.
 - D5: every member sees the whole workspace.
 
 **How we work**

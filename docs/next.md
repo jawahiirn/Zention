@@ -63,6 +63,8 @@ The list is in section 8 of [the contract](api/contract.md). These are still too
 - [x] Renewing the tokens without the person noticing, one tab at a time (`feat/account-client`)
 - [x] Sign-in screen that says "Starting the server" while Render wakes up (`feat/sign-in-screen`)
 - [x] See where you are signed in, and sign out one device or all the others (`feat/devices-screen`)
+- [x] Pages of their own for logging in and signing up, `/login` and `/signup` (`feat/login-pages`)
+- [ ] A marketing page at `/`, as the old app had. People who are signed in or have notes on the device go straight to their notes. **Waiting for the owner:** its details
 - [ ] **Waiting for the owner:** the Google client id, then one sign-in with a real Google account
 - Workspaces in addresses and in the data on the device
 - The final sync messages, clock rules and permanent delete

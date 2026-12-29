@@ -39,6 +39,7 @@ More technical ones are in section 13 of [plan.md](plan.md) and section 10 of [t
 
 ## Loose ends
 
+- The old app's marketing page. It is in Git under the tag `release-1.1`, in `src/app/(marketing)`. See [next.md](next.md).
 - The API has its own copy of `api/sync-cases.json`, in its `test` folder. When the cases change here, that copy must be replaced by hand.
 - Of the 7 `server` cases in that file, 3 do not run yet: the ones for `clock_ahead`, `gone` and `would_loop`. They belong to parts that are not built.
 - The API takes at most 100 KB per request, not the 1 MB of the contract. More is refused as `too_large`. Comes with "Refusals and limits".
