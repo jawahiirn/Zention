@@ -6,13 +6,14 @@ In order. **Each line with a box is one part: one branch and one short review.**
 
 In its own repository, `jawahiirn/Zention-NestJs`, an ordinary NestJS app. It must not copy the module structure of this one. It follows [the contract](api/contract.md).
 
-On the owner's computer it is in `D:\Projects\Build\nestjs\zention-api`. **Waiting for the owner:** a yes to putting it online on Render.
+On the owner's computer it is in `D:\Projects\Build\nestjs\zention-api`. **Waiting for the owner:** whether the existing Render service `zention` becomes the new API, or a new service is made.
 
 **Start**
 - [x] Empty NestJS app with a health check, one test, and `CLAUDE.md` with the same working rules
 - [x] Database connection and the first migration
 - [x] The contract's error format and response headers
-- [ ] Put it online on Render
+- [ ] Put it online: the server on Render, the database on Neon, both free and in Singapore
+- [ ] Our own backup of the online database, before real notes are stored there. Neon's free plan goes back only 6 hours
 
 **Sign-in**
 - [x] Tables for people and sessions (one session is one signed-in device)
