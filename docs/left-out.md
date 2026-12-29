@@ -40,7 +40,8 @@ More technical ones are in section 13 of [plan.md](plan.md) and section 10 of [t
 ## Loose ends
 
 - The API has its own copy of `api/sync-cases.json`, in its `test` folder. When the cases change here, that copy must be replaced by hand.
-- The 7 `server` cases in that file run nowhere yet. They belong to the parts for receiving changes and refusals.
+- Of the 7 `server` cases in that file, 3 do not run yet: the ones for `clock_ahead`, `gone` and `would_loop`. They belong to parts that are not built.
+- The API takes at most 100 KB per request, not the 1 MB of the contract. More is refused as `too_large`. Comes with "Refusals and limits".
 - Workspaces deleted more than 30 days ago can no longer be restored, but they are not erased yet. See [next.md](next.md).
 - The API does not look at the header `X-Zention-Contract` yet, and never answers `app_too_old`. Needed before there is a second version of the contract.
 - Folders named `zention-profile-…` in the Windows Temp folder are left from tests and can be deleted.

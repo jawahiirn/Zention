@@ -36,6 +36,8 @@ Newest first.
 - Tests and development use a Postgres that is installed with the project, so Docker is not needed. *(Chosen by Claude)*
 - When someone is removed, the open invitations they sent end too, so they cannot come back through one of their own. When someone leaves by themselves, the invitations stay. *(Chosen by Claude)*
 - Only owners see deleted workspaces and can bring them back.
+- Changes to one workspace are saved one after the other, and each changed row gets the next number. Devices will ask for what came after a number. *(Chosen by Claude)*
+- Rows are stored as the exact text that was sent, so no character is refused. The database cannot search inside them quickly; search will need its own table. *(Chosen by Claude)*
 - D1: each device has its own session, with a short-lived JWT and a refresh token. On the web they are in secure cookies, passed through Netlify. People can see their sessions and end them. Details: section 2 of the contract.
 - D2: the API may store data it does not understand, so new modules need no API change.
 - D3: about a minute's wait for the first sign-in is fine until launch. Then decide about a paid server.

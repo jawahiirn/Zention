@@ -36,9 +36,9 @@ On the owner's computer it is in `D:\Projects\Build\nestjs\zention-api`. **Waiti
 
 **Sync for rows**
 - [x] The merge rule alone, passing `api/sync-cases.json`
-- [ ] Receiving changes from a device
+- [x] Receiving changes from a device
 - [ ] Sending changes to a device, in a safe order
-- [ ] Refusals and limits
+- [ ] Refusals and limits: `clock_ahead`, 200 ops and 1 MB per request, 64 KB per op. Bad names and stamps are refused already
 - [ ] Permanent delete
 
 **Sync for page text**

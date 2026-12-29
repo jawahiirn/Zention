@@ -4,6 +4,11 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2026-12-29
 
+**The API receives changes to rows** at `POST /v1/workspaces/{ws}/sync/push` (section 4.1 of [the contract](api/contract.md)).
+- Changes from many devices at once wait for each other, so none is lost. Bad names and stamps are refused as `invalid`.
+- The database for tests and development now stores every character. On Windows it could not store emoji.
+- Checked with 102 tests against a real Postgres, among them 4 of the 7 shared server cases.
+
 **The merge rule was built in the API**, as a plain function (section 4.3 of [the contract](api/contract.md)). Nothing uses it yet. Checked with the 12 shared merge cases, in every order and repeated.
 
 **Workspaces were built in the API**, as section 3 of [the contract](api/contract.md) describes them:
