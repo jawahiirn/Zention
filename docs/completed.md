@@ -4,6 +4,11 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2026-12-31
 
+**The new design's text sizes** (`feat/design-text-sizes`).
+- Page titles are 40px on a wide screen and 30px on a phone, headings 28, 22 and 18, writing 17 on 28, buttons 14 with a mouse and 16 for touch, dates and save messages 13.
+- They replace Tailwind's sizes of the same names, so components get them without new class names.
+- Checked with the build, 47 unit tests and 8 browser tests, and by measuring in Chrome. Not tried on a touch screen.
+
 **The two fonts** are in the app (`feat/design-fonts`).
 - Bricolage Grotesque for titles and headings, Instrument Sans for everything else. A theme can change either.
 - The app carries the files (two packages from Fontsource, SIL Open Font License), and stores them for offline use.

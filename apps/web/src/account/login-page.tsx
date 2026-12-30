@@ -12,7 +12,7 @@ export function LoginPage({ account, clientId, isNew = false }: AccountSetup & {
       <div className="grid w-full max-w-sm justify-items-center gap-6 rounded-lg border bg-card p-8 text-center text-card-foreground">
         <Link to="/" className="flex items-center gap-2 text-lg font-semibold"><img src="/icon.svg" alt="" className="size-8 rounded-md" />Zention</Link>
         <div className="grid gap-2">
-          <h1 className="text-2xl font-semibold">{isNew ? "Create your account" : "Welcome back"}</h1>
+          <h1 className="text-2xl">{isNew ? "Create your account" : "Welcome back"}</h1>
           <p className="text-muted-foreground">{isNew ? "Use your Google account. There is no new password to remember." : "Log in with the Google account you signed up with."}</p>
         </div>
         <SignIn key={String(isNew)} account={account} clientId={clientId} isNew={isNew} />

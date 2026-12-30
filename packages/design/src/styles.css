@@ -91,13 +91,30 @@
   --font-reading: var(--zen-reading-font);
   --font-display: var(--zen-display-font);
 }
+/* The design's text sizes, under Tailwind's own names, so that components and class merging know them.
+   xs: dates and hints, sm: rows and buttons, lg to 2xl: headings, 3xl and 4xl: page titles. */
+@theme {
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
+  --text-lg--line-height: 1.625rem;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 2.125rem;
+  --text-2xl--letter-spacing: -0.01em;
+  --text-3xl--line-height: 2.125rem;
+  --text-3xl--letter-spacing: -0.015em;
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 2.75rem;
+  --text-4xl--letter-spacing: -0.02em;
+}
 /* Not inline: components also read var(--spacing) directly. */
 @theme { --spacing: calc(0.25rem * var(--zen-density)); }
 
 @layer base {
   * { @apply border-border outline-ring/50; }
   body { @apply bg-background font-sans text-foreground; }
-  h1, h2, h3 { @apply font-display; }
+  h1, h2, h3 { @apply font-display; font-weight: 650; }
 }
 
 /* Keyboard focus: a line in background inside a line in foreground, so it shows on every colour.
