@@ -2,6 +2,7 @@ import type { Account, User } from "@zention/core";
 import { Button, buttonVariants, cn } from "@zention/design";
 import { useState, useSyncExternalStore } from "react";
 import { NavLink } from "react-router";
+import { Devices } from "./devices.tsx";
 import { SignIn } from "./sign-in.tsx";
 
 export type AccountSetup = { account: Account; clientId: string };
@@ -15,7 +16,7 @@ export function AccountLink({ account }: { account: Account }) {
 
 export function AccountPage({ account, clientId }: AccountSetup) {
   const user = useUser(account);
-  return <div className="mx-auto grid max-w-lg gap-8 p-6">{user ? <SignedIn account={account} user={user} /> : <SignIn account={account} clientId={clientId} />}</div>;
+  return <div className="mx-auto grid max-w-lg gap-8 p-6">{user ? <><SignedIn account={account} user={user} /><Devices key={user.id} account={account} /></> : <SignIn account={account} clientId={clientId} />}</div>;
 }
 
 function SignedIn({ account, user }: { account: Account; user: User }) {

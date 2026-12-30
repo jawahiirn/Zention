@@ -4,6 +4,11 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2026-12-29
 
+**The app has sign-in**, hidden until `VITE_GOOGLE_CLIENT_ID` is set (see `apps/web/.env.example`). It does not sync notes yet.
+- Sign in with Google, sign out, see your devices, and sign out one or all the others.
+- Expired tokens are renewed unnoticed. If the server does not answer, everyone stays signed in.
+- Checked with 8 unit tests, and by a script using two separate Chrome profiles, against the real API and a real database. The script is not kept in the repository. Only Google was replaced by a stand-in.
+
 **The API receives changes to rows** at `POST /v1/workspaces/{ws}/sync/push` (section 4.1 of [the contract](api/contract.md)).
 - Changes from many devices at once wait for each other, so none is lost. Bad names and stamps are refused as `invalid`.
 - The database for tests and development now stores every character. On Windows it could not store emoji.
