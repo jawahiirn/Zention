@@ -8,6 +8,13 @@
   # The dashboard still assigns the Next.js plugin from the old app. Without this it fails the build.
   NETLIFY_NEXT_PLUGIN_SKIP = "true"
 
+# The API, under the app's own address, so that its sign-in cookies belong to the app.
+# This must stay above the rule for "/*": Netlify uses the first rule that fits.
+[[redirects]]
+  from = "/api/*"
+  to = "https://zention-api.onrender.com/:splat"
+  status = 200
+
 # The app handles its own addresses, so every page address opens the app.
 [[redirects]]
   from = "/*"
