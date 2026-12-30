@@ -6,6 +6,7 @@ Newest first.
 
 | Date | Before | Now | Why |
 |---|---|---|---|
+| 2026-12-31 | Sign-in is part of the core, and its screens are in the shell | Authentication is a module of its own | the owner's choice |
 | 2026-12-30 | The API, the new design and the new features side by side | In the app, the design comes first. Only "a copy you hold" goes in between, right after the design's base | so that no screen is built and reviewed twice, while notes are protected early. *(Chosen by Claude, at the owner's request)* |
 | 2026-12-30 | The first look: a few colours and four components, and on a phone the desktop screen, stacked | The new design system, for desktop and phone | the owner's choice. The app had no design idea of its own |
 | 2026-12-29 | The API gets a new repository | It replaces the old backend in `Zention-NestJs`. The old code is kept on the branch `old-backend` | the owner already had that repository, and one is enough |
@@ -28,6 +29,7 @@ Newest first.
 
 **The app**
 - Modules build on the core and design packages, and never use each other.
+- Authentication is a module of its own, named `auth`. What the core keeps for it is named `session`. *(The owner's choice, 2026-12-31. Not built yet)*
 - The editor is built on Plate.
 - Shared components are shadcn and live only in `packages/design`.
 - Four new features are agreed: a copy of the notes that people keep themselves, all ideas in one place, why an idea moved, and a cover that grows. The copy comes first.
