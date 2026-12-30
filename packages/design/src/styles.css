@@ -25,25 +25,31 @@
 
 /* Layer 2: meaning, in shadcn's names, worked out from layer 1 for light and dark. */
 :root {
-  --background: light-dark(color-mix(in oklab, var(--zen-tint) 3%, white), color-mix(in oklab, var(--zen-tint) 36%, black));
-  --foreground: light-dark(color-mix(in oklab, var(--zen-tint) 22%, black), color-mix(in oklab, var(--zen-tint) 12%, white));
+  /* background is the sheet someone writes on; sidebar is the ground behind it */
+  --background: light-dark(color-mix(in oklab, var(--zen-tint) 2%, white), color-mix(in oklab, var(--zen-tint) 40%, black));
+  --sidebar: light-dark(color-mix(in oklab, var(--zen-primary) 13%, white), color-mix(in oklab, var(--zen-tint) 28%, black));
+  --foreground: light-dark(color-mix(in oklab, var(--zen-tint) 34%, black), color-mix(in oklab, var(--zen-tint) 12%, white));
   --card: var(--background);
   --card-foreground: var(--foreground);
-  --popover: light-dark(white, color-mix(in oklab, var(--zen-tint) 44%, black));
+  --popover: light-dark(white, color-mix(in oklab, var(--zen-tint) 50%, black));
   --popover-foreground: var(--foreground);
-  --primary: light-dark(var(--zen-primary), color-mix(in oklab, var(--zen-primary) 60%, white));
-  --primary-foreground: light-dark(white, black);
+  --primary: light-dark(var(--zen-primary), color-mix(in oklab, var(--zen-primary) 55%, white));
+  --primary-foreground: light-dark(white, color-mix(in oklab, var(--zen-tint) 24%, black));
   /* secondary marks what is selected; accent is the hover shade */
-  --secondary: light-dark(color-mix(in oklab, var(--zen-primary) 13%, white), color-mix(in oklab, var(--zen-primary) 60%, black));
-  --secondary-foreground: var(--primary);
-  --muted: light-dark(color-mix(in oklab, var(--zen-tint) 9%, white), color-mix(in oklab, var(--zen-tint) 44%, black));
-  --muted-foreground: light-dark(color-mix(in oklab, var(--zen-tint) 75%, black), color-mix(in oklab, var(--zen-tint) 50%, white));
-  --accent: light-dark(color-mix(in oklab, var(--zen-tint) 17%, white), color-mix(in oklab, var(--zen-tint) 56%, black));
+  --secondary: light-dark(color-mix(in oklab, var(--zen-primary) 15%, white), color-mix(in oklab, var(--zen-primary) 62%, black));
+  --secondary-foreground: light-dark(color-mix(in oklab, var(--zen-primary) 88%, black), color-mix(in oklab, var(--zen-primary) 38%, white));
+  --muted: light-dark(color-mix(in oklab, var(--zen-primary) 6%, white), color-mix(in oklab, var(--zen-tint) 46%, black));
+  --muted-foreground: light-dark(color-mix(in oklab, var(--zen-tint) 78%, black), color-mix(in oklab, var(--zen-tint) 48%, white));
+  --accent: light-dark(color-mix(in oklab, var(--zen-primary) 20%, white), color-mix(in oklab, var(--zen-tint) 56%, black));
   --accent-foreground: var(--foreground);
   --destructive: light-dark(#a33327, #f0a197);
-  --destructive-foreground: light-dark(white, black);
-  --border: light-dark(color-mix(in oklab, var(--zen-tint) 26%, white), color-mix(in oklab, var(--zen-tint) 66%, black));
-  --input: var(--border);
+  --destructive-foreground: light-dark(white, color-mix(in oklab, var(--zen-tint) 24%, black));
+  /* border is decoration; input is the edge of a control, strong enough to see */
+  --border: light-dark(color-mix(in oklab, var(--zen-tint) 26%, white), color-mix(in oklab, var(--zen-tint) 60%, black));
+  --input: light-dark(color-mix(in oklab, var(--zen-tint) 88%, white), color-mix(in oklab, var(--zen-tint) 96%, white));
+  /* marked text, and the second identity colour. marigold is never used for text */
+  --highlight: light-dark(#f5dcb2, #5c4715);
+  --marigold: #e5a92f;
   --ring: var(--primary);
 }
 
@@ -51,6 +57,7 @@
 @theme inline {
   --color-*: initial;
   --color-background: var(--background);
+  --color-sidebar: var(--sidebar);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -69,6 +76,8 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-highlight: var(--highlight);
+  --color-marigold: var(--marigold);
   --radius-sm: calc(var(--zen-radius) * 0.5);
   --radius-md: calc(var(--zen-radius) * 0.75);
   --radius-lg: var(--zen-radius);
