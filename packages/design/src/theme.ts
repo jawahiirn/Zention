@@ -1,4 +1,4 @@
-const KEYS = ["primary", "tint", "radius", "density", "font", "reading-font"] as const;
+const KEYS = ["primary", "tint", "radius", "density", "font", "reading-font", "display-font"] as const;
 export type Theme = Partial<Record<(typeof KEYS)[number], string>>;
 
 /** Applies a theme to the whole app. Anything left out goes back to the default. */

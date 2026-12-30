@@ -1,5 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+/* The two fonts come with the app, so they work offline. Both are under the SIL Open Font License. */
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/instrument-sans";
 /* Where class names are used. One line each: a combined {a,b} pattern found nothing when we tried it. */
 @source "../../../apps";
 @source "../../../packages";
@@ -16,8 +19,9 @@
   --zen-tint: #6b7a75;
   --zen-radius: 12px;
   --zen-density: 1;
-  --zen-font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
-  --zen-reading-font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --zen-font: "Instrument Sans Variable", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --zen-reading-font: "Instrument Sans Variable", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --zen-display-font: "Bricolage Grotesque Variable", "Segoe UI Variable Display", system-ui, sans-serif;
   color-scheme: light dark;
 }
 :root[data-mode="light"] { color-scheme: light; }
@@ -85,6 +89,7 @@
   --radius-xl: calc(var(--zen-radius) * 5 / 3);
   --font-sans: var(--zen-font);
   --font-reading: var(--zen-reading-font);
+  --font-display: var(--zen-display-font);
 }
 /* Not inline: components also read var(--spacing) directly. */
 @theme { --spacing: calc(0.25rem * var(--zen-density)); }
@@ -92,6 +97,7 @@
 @layer base {
   * { @apply border-border outline-ring/50; }
   body { @apply bg-background font-sans text-foreground; }
+  h1, h2, h3 { @apply font-display; }
 }
 
 /* Keyboard focus: a line in background inside a line in foreground, so it shows on every colour.
