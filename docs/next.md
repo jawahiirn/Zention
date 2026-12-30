@@ -57,7 +57,40 @@ Useful parts of the old backend: Google sign-in, workspaces, roles, invitations.
 
 - [ ] `packages/core/src/data/merge.ts` drops a field named like something every object has, such as `toString`, when the row already exists. The contract allows such names, and the API keeps them
 
-## Then: connect this app to it
+## Also now: move to the new design
+
+The owner decided this on 2026-12-30. It is work in this app only, so it can go on beside the API. What the design is, with its links: section 8 of [plan.md](plan.md). The order is Claude's proposal.
+
+**The base**
+- [ ] Colours: a greener ground and text, a stronger edge for inputs, and the new names `sidebar`, `highlight` and `marigold`
+- [ ] Corners, and a keyboard focus that shows on every colour
+- [ ] The two fonts, carried by the app so they work offline
+- [ ] Text sizes for titles, headings, writing and buttons
+- [ ] Buttons and inputs: 48px high for touch
+
+**The disc**
+- [ ] The disc itself, in `packages/design`
+- [ ] The disc in the Idea block, for its four stages
+- [ ] The disc beside "Saved on this device only" and the other save messages
+
+**The layout**
+- [ ] Desktop: the sidebar on the ground, and the sheet beside it. First explain to the owner how the shell's sidebar gets the list of notes from the Notes module, since the shell must not know about notes
+- [ ] The sidebar folds away between 768 and 1024px
+- [ ] Phone: the Pages screen, and a note that fills the screen
+- [ ] Phone: the bar at the bottom
+
+**The screens**
+- [ ] Login and sign up, with a picture and a few words beside the form
+- [ ] Signed in: Settings and Account in place of the Log in and Sign up buttons
+- [ ] The Account screen
+- [ ] The Settings screen
+- [ ] "Undo" after deleting a note
+
+**With milestone 3**, because the features do not exist yet: covers and their drawings, the "/" menu, the phone's format bar, search, and the page menu.
+
+**Done when** every screen the app has today matches the design in light and dark, on a phone and on a desktop, and changing the primary colour still changes all of them.
+
+## Then: connect this app to the API
 
 The list is in section 8 of [the contract](api/contract.md). These are still too big, and are to be split into tiny parts when we get here:
 

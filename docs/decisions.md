@@ -6,6 +6,7 @@ Newest first.
 
 | Date | Before | Now | Why |
 |---|---|---|---|
+| 2026-12-30 | The first look: a few colours and four components, and on a phone the desktop screen, stacked | The new design system, for desktop and phone | the owner's choice. The app had no design idea of its own |
 | 2026-12-29 | The API gets a new repository | It replaces the old backend in `Zention-NestJs`. The old code is kept on the branch `old-backend` | the owner already had that repository, and one is enough |
 | 2026-12-29 | The old backend's clean architecture: layers, commands and ports, in its sign-in code | One folder for each subject, with a controller, a service and an entity | less code for each change. Swapping the database is not expected |
 | 2026-12-29 | One long-lived cookie keeps a device signed in | Short-lived JWT access tokens plus a refresh token for each device | the owner's choice. It also suits a mobile app later, and devices do not sign each other out |
@@ -28,6 +29,7 @@ Newest first.
 - Modules build on the core and design packages, and never use each other.
 - The editor is built on Plate.
 - Shared components are shadcn and live only in `packages/design`.
+- The whole app moves to the new design system, in tiny parts. What it is: section 8 of [plan.md](plan.md). The parts: [next.md](next.md).
 
 **The API** (the full text is in section 9 of [the contract](api/contract.md))
 - Its code is on GitHub in `jawahiirn/Zention-NestJs`, which is public.

@@ -230,6 +230,22 @@ Three layers, so a user changes a few values and everything follows:
 - Themes per user, optionally a workspace default. Fonts also per page.
 - The public page uses the author's theme, which makes sharing more distinctive than Notion.
 
+### The design (Decided 2026-12-30)
+
+- **The rules**, with every colour, size and component: [Zention design system](https://claude.ai/artifact/Uf6wb8dQdpfrQEB3BTPvuW). Read it before changing how anything looks.
+- **The screens**, 14 for desktop and 13 for the phone: [Zention screens](https://claude.ai/artifact/661H7zxMqNtUPFoHPg8oJz). Four of its ideas, under "New features to decide on", are **not** agreed; see [ideas.md](ideas.md).
+- Both links open only for the owner and for Claude sessions connected to the owner's account. If you cannot open them, ask; do not guess.
+
+In short:
+
+- **The page is a sheet on a quiet green ground.** Navigation is on the ground, writing is on the sheet. So few lines, boxes and shadows are needed.
+- **A disc that fills up shows how far something is:** an idea, or saving. It is never decoration.
+- **A phone is not a small desktop.** Under 768px a bar at the bottom replaces the sidebar, and one thing shows at a time. Nothing you tap is smaller than 44px.
+- **Fonts:** Bricolage Grotesque for titles, Instrument Sans for the rest. The app carries both, so they work offline.
+- The three layers above stay. Users can still change the theme, so components use the names, never fixed colours.
+
+Not drawn yet: Trash, "Move to", a search that finds nothing, a sync problem, and tablets.
+
 ## 9. Growing towards Notion
 
 | Order | Features |
