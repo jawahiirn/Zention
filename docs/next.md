@@ -70,7 +70,7 @@ The list is in section 8 of [the contract](api/contract.md). These are still too
 - Workspaces in addresses and in the data on the device
 - The final sync messages, clock rules and permanent delete
 - Decide what happens to notes written on a device before sign-in. **This is new:** the app went live before the API, and the contract does not cover it
-- Forward `/api/*` to the API in `netlify.toml`, above the rule for `/*`
+- [x] Forward `/api/*` to the API in `netlify.toml`, above the rule for `/*` (`feat/api-forwarding`)
 
 ## After that
 

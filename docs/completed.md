@@ -49,6 +49,8 @@ Newest first. What is still to do is in [next.md](next.md).
 
 **Components moved to shadcn**, in `packages/design`.
 
+**Netlify passes `/api` on to the API** (2026-12-30). Checked on this computer with Netlify's own local server and the real API online: answers, refusals and both sign-in cookies come through unchanged, and the app's pages still open. Not yet checked on the live site.
+
 **Fixed:**
 - Text arriving from another device while a note was opening could stay invisible or crash Notes.
 - The Quote button put its text in the block above.
