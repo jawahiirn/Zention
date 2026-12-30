@@ -36,3 +36,17 @@ test("without a server, notes are kept on the device and nothing else is contact
   expect(elsewhere).toEqual([]);
   expect(errors).toEqual([]);
 });
+
+test.describe("on a touch screen", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 800 } });
+
+  test("buttons are 48px high", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "New note" }).tap();
+    await page.getByRole("button", { name: "Idea" }).tap();
+    for (const name of ["New note", "Delete", "Idea", /^Stage:/]) {
+      const box = await page.getByRole("button", { name, exact: true }).boundingBox();
+      expect(box!.height, String(name)).toBeGreaterThanOrEqual(48);
+    }
+  });
+});

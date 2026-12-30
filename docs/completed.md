@@ -4,6 +4,11 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2026-12-31
 
+**Buttons and inputs are 48px high on touch screens** (`feat/design-touch-sizes`).
+- On any screen you touch, a phone or a tablet. With a mouse they stay as they were. The idea's stage button too.
+- Google's sign-in button is Google's own and stays 40px.
+- Checked with the build, 47 unit tests and 9 browser tests, one of them as a phone. Not tried on a real phone.
+
 **The new design's text sizes** (`feat/design-text-sizes`).
 - Page titles are 40px on a wide screen and 30px on a phone, headings 28, 22 and 18, writing 17 on 28, buttons 14 with a mouse and 16 for touch, dates and save messages 13.
 - They replace Tailwind's sizes of the same names, so components get them without new class names.
@@ -100,4 +105,4 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## Checks at the last code change
 
-47 unit tests and 8 browser tests pass, in Chrome on Windows.
+47 unit tests and 9 browser tests pass, in Chrome on Windows.
