@@ -14,7 +14,7 @@
 :root {
   --zen-primary: #2f6f5e;
   --zen-tint: #6b7a75;
-  --zen-radius: 8px;
+  --zen-radius: 12px;
   --zen-density: 1;
   --zen-font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   --zen-reading-font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
@@ -78,10 +78,11 @@
   --color-ring: var(--ring);
   --color-highlight: var(--highlight);
   --color-marigold: var(--marigold);
-  --radius-sm: calc(var(--zen-radius) * 0.5);
-  --radius-md: calc(var(--zen-radius) * 0.75);
+  /* corners grow with the thing: checkbox, button, block or menu, sheet. Discs use rounded-full */
+  --radius-sm: calc(var(--zen-radius) / 3);
+  --radius-md: calc(var(--zen-radius) * 2 / 3);
   --radius-lg: var(--zen-radius);
-  --radius-xl: calc(var(--zen-radius) * 1.5);
+  --radius-xl: calc(var(--zen-radius) * 5 / 3);
   --font-sans: var(--zen-font);
   --font-reading: var(--zen-reading-font);
 }
@@ -91,4 +92,12 @@
 @layer base {
   * { @apply border-border outline-ring/50; }
   body { @apply bg-background font-sans text-foreground; }
+}
+
+/* Keyboard focus: a line in background inside a line in foreground, so it shows on every colour.
+   Not in a layer, so no component class can hide it. Writing fields (data-writing, and the editor)
+   show the caret only. */
+:focus-visible:not([contenteditable="true"], [data-writing]) {
+  outline: 2px solid var(--background);
+  box-shadow: 0 0 0 4px var(--foreground);
 }
