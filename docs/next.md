@@ -1,8 +1,23 @@
 # Next
 
-In order. **Each line with a box is one part: one branch and one short review.** A part that turns out too big is split here first. Finished parts are ticked and described in [completed.md](completed.md).
+**Each line with a box is one part: one branch and one short review.** A part that turns out too big is split here first. Finished parts are ticked and described in [completed.md](completed.md).
 
-## Now: the API (milestone 2)
+## The order
+
+**The design comes first in this app.** Take the first unticked part of the first step that is not finished. The parts themselves are in the sections below.
+
+1. **The base of the new design:** colours, corners, fonts, sizes. Every screen uses these
+2. **A copy you hold**, the first of the four new features. It cannot wait for the whole design: clearing the browser still deletes the notes
+3. **The rest of the new design:** the disc, the layout, the screens
+4. **All ideas in one place**, then **why an idea moved**
+5. **Connect this app to the API**, so notes sync
+6. **Milestone 3**, with covers, and then **a cover that grows**
+
+**The API** can go on beside steps 1 to 4, in its own repository: it has no screens. It must be finished before the syncing in step 5. The small fix in this app can be done at any time.
+
+Why: nearly every feature adds screens. Built in the old look, they would be built and reviewed twice.
+
+## The API (milestone 2)
 
 In its own repository, `jawahiirn/Zention-NestJs`, an ordinary NestJS app. It must not copy the module structure of this one. It follows [the contract](api/contract.md).
 
@@ -57,7 +72,7 @@ Useful parts of the old backend: Google sign-in, workspaces, roles, invitations.
 
 - [ ] `packages/core/src/data/merge.ts` drops a field named like something every object has, such as `toString`, when the row already exists. The contract allows such names, and the API keeps them
 
-## Also now: move to the new design
+## Move to the new design (steps 1 and 3)
 
 The owner decided this on 2026-12-30. It is work in this app only, so it can go on beside the API. What the design is, with its links: section 8 of [plan.md](plan.md). The order is Claude's proposal.
 
@@ -91,11 +106,11 @@ The owner decided this on 2026-12-30. It is work in this app only, so it can go 
 
 **Done when** every screen the app has today matches the design in light and dark, on a phone and on a desktop, and changing the primary colour still changes all of them.
 
-## Also now: the four new features
+## The four new features (steps 2, 4 and 6)
 
-The owner agreed to all four on 2026-12-30, the copy first. They are drawn in the [screens](https://claude.ai/artifact/661H7zxMqNtUPFoHPg8oJz). They are work in this app only. The order of the parts is Claude's proposal.
+The owner agreed to all four on 2026-12-30, the copy first among them. They are drawn in the [screens](https://claude.ai/artifact/661H7zxMqNtUPFoHPg8oJz). They are work in this app only. The order of the parts is Claude's proposal.
 
-**1. A copy you hold.** It needs neither the API nor the new design, so it can start now.
+**1. A copy you hold.** It needs only the base of the new design, not the API.
 - [ ] Make one file with all notes, in `packages/core`. It says which version of the format it is, and holds nothing about sign-in
 - [ ] A Settings page with "Your notes": save a copy, and the date of the last one. If the new Settings screen is not there yet, a plain page
 - [ ] Read a copy and list what would come back, without changing anything. A damaged file, another program's file or a newer format is refused
@@ -127,7 +142,7 @@ Risk: an idea's data is saved as one piece, so if two devices move the same idea
 
 **Done when** a person can empty the browser and get every note back from their file, and the other three work offline.
 
-## Then: connect this app to the API
+## Connect this app to the API (step 5)
 
 The list is in section 8 of [the contract](api/contract.md). These are still too big, and are to be split into tiny parts when we get here:
 

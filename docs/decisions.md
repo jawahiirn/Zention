@@ -6,6 +6,7 @@ Newest first.
 
 | Date | Before | Now | Why |
 |---|---|---|---|
+| 2026-12-30 | The API, the new design and the new features side by side | In the app, the design comes first. Only "a copy you hold" goes in between, right after the design's base | so that no screen is built and reviewed twice, while notes are protected early. *(Chosen by Claude, at the owner's request)* |
 | 2026-12-30 | The first look: a few colours and four components, and on a phone the desktop screen, stacked | The new design system, for desktop and phone | the owner's choice. The app had no design idea of its own |
 | 2026-12-29 | The API gets a new repository | It replaces the old backend in `Zention-NestJs`. The old code is kept on the branch `old-backend` | the owner already had that repository, and one is enough |
 | 2026-12-29 | The old backend's clean architecture: layers, commands and ports, in its sign-in code | One folder for each subject, with a controller, a service and an entity | less code for each change. Swapping the database is not expected |
@@ -31,7 +32,7 @@ Newest first.
 - Shared components are shadcn and live only in `packages/design`.
 - Four new features are agreed: a copy of the notes that people keep themselves, all ideas in one place, why an idea moved, and a cover that grows. The copy comes first.
 - Everything that can be pressed shows it when the mouse is over it, and a second choice such as Cancel looks like a button.
-- The whole app moves to the new design system, in tiny parts. What it is: section 8 of [plan.md](plan.md). The parts: [next.md](next.md).
+- The whole app moves to the new design system, in tiny parts. What it is: section 8 of [plan.md](plan.md). The parts and the order: [next.md](next.md).
 
 **The API** (the full text is in section 9 of [the contract](api/contract.md))
 - Its code is on GitHub in `jawahiirn/Zention-NestJs`, which is public.

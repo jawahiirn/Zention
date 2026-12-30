@@ -271,6 +271,8 @@ Sizes are relative, not time estimates. Each ends with something you can use or 
 | 8 | **Databases** | L | a tracker with 1,000 rows is smooth offline |
 | 9 | **More Notion features**, and the separate-deploy test of 3.8 | L | picked from section 9 |
 
+**The move to the new design (section 8) and the four new features are not in this table.** In the app they come before the rest of the work, the design first. The order is at the top of [next.md](next.md).
+
 Before milestone 3 goes live, close the backend gaps: turn off `synchronize`, restrict CORS, limit sign-in attempts, hide the API docs, add a licence.
 
 The new app replaced the old one on zention.netlify.app on 2026-12-29, at the owner's choice, before there is an API: it keeps notes on the device only. The old deploy (`598c6d9`) is still in Netlify and can be published again; its data stays in Convex and EdgeStore until the migration. `netlify.toml` holds the build settings. Automatic publishing is locked, so a push to `main` only makes a preview until someone publishes it in Netlify. The API cannot run as part of the static Netlify site, so it keeps its own host (Render today) and is released separately.
