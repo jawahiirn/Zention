@@ -67,6 +67,7 @@ The list is in section 8 of [the contract](api/contract.md). These are still too
 - [x] Pages of their own for logging in and signing up, `/login` and `/signup` (`feat/login-pages`)
 - [ ] A marketing page at `/`, as the old app had. People who are signed in or have notes on the device go straight to their notes. **Waiting for the owner:** its details
 - [x] The Google client id, and one sign-in with a real Google account
+- [ ] Say when a new version of the app is ready, with a button to load it
 - [ ] Publish the Google project, which is in "Testing" now, before other people sign up
 - Workspaces in addresses and in the data on the device
 - The final sync messages, clock rules and permanent delete

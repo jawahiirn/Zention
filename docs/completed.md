@@ -45,13 +45,15 @@ Newest first. What is still to do is in [next.md](next.md).
 
 **The API contract was written and accepted:** [api/contract.md](api/contract.md), with example cases for the sync rules in `api/sync-cases.json`.
 
-**The API is online** at https://zention-api.onrender.com, on Render's free plan, with its database on Neon. Checked from outside: it answers, made its tables, refuses false sign-ins, and refuses changes that do not come from our own site. A real sign-in online is not tested yet: the live app does not pass requests on to it.
+**The API is online** at https://zention-api.onrender.com, on Render's free plan, with its database on Neon. Checked from outside: it answers, made its tables, refuses false sign-ins, and refuses changes that do not come from our own site.
 
 **Sign-in cookies were tested** between Netlify and Render, on the computer and on the owner's Android phone. They work, so no domain of our own is needed for sign-in. The test service, site and branch are deleted. Results: section 10 of the contract.
 
 **Components moved to shadcn**, in `packages/design`.
 
-**Netlify passes `/api` on to the API** (2026-12-30). Checked on this computer with Netlify's own local server and the real API online: answers, refusals and both sign-in cookies come through unchanged, and the app's pages still open. Not yet checked on the live site.
+**Netlify passes `/api` on to the API** (2026-12-30). Checked on this computer with Netlify's own local server and the real API online: answers, refusals and both sign-in cookies come through unchanged, and the app's pages still open. It works on the live site too.
+
+**Sign-in is live** (2026-12-30). The owner signed in with Google at https://zention.netlify.app, and the API lists that one device.
 
 **Fixed:**
 - Text arriving from another device while a note was opening could stay invisible or crash Notes.
