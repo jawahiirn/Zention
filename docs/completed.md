@@ -4,6 +4,10 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2026-12-31
 
+**Everything that can be pressed shows it** (`feat/design-hover`). This finishes the base of the new design.
+- Under the mouse, or a finger, filled buttons get darker and the others get the `accent` background. A button that opened a menu will keep it; the app has no menus yet.
+- Checked with the build, 47 unit tests and 9 browser tests, and by hovering in a test browser.
+
 **Buttons and inputs are 48px high on touch screens** (`feat/design-touch-sizes`).
 - On any screen you touch, a phone or a tablet. With a mouse they stay as they were. The idea's stage button too.
 - Google's sign-in button is Google's own and stays 40px.
