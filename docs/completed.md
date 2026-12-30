@@ -4,6 +4,11 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2026-12-30
 
+**The new design's corners and keyboard focus** (`feat/design-corners-focus`).
+- Corners are 4 for small marks, 8 for buttons, inputs and rows, 12 for blocks and menus, 20 for the sheet. All follow the theme's corner radius. Badges are no longer fully round.
+- Keyboard focus is two lines, one in `background` and one in `foreground`, on everything that can be focused. The title and the note's text show the caret only.
+- Checked with the build, 47 unit tests and 8 browser tests, and by keyboard in Chrome in light and dark.
+
 **The new design's colours** are in the app (`feat/design-colours`).
 - A greener ground and text, a stronger edge for inputs and outline buttons, and the new names `sidebar`, `highlight` and `marigold`, in light and dark.
 - They are still worked out from the primary colour and the tint, so changing either still changes them. `highlight` and `marigold` are fixed.
