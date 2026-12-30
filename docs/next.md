@@ -94,7 +94,7 @@ The owner decided this on 2026-12-30. It is work in this app only, so it can go 
 - [x] The two fonts, carried by the app so they work offline
 - [x] Text sizes for titles, headings, writing and buttons
 - [x] Buttons and inputs: 48px high for touch
-- [ ] A background under the mouse on everything that can be pressed. A button keeps it while its menu is open
+- [x] A background under the mouse on everything that can be pressed. A button keeps it while its menu is open
 
 **The disc**
 - [ ] The disc itself, in `packages/design`

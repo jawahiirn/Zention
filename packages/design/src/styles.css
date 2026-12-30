@@ -111,6 +111,9 @@
 /* Not inline: components also read var(--spacing) directly. */
 @theme { --spacing: calc(0.25rem * var(--zen-density)); }
 
+/* A filled button gets darker under the mouse and under a finger. Others take the accent background. */
+@utility shade { background-image: linear-gradient(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.18)); }
+
 @layer base {
   * { @apply border-border outline-ring/50; }
   body { @apply bg-background font-sans text-foreground; }
