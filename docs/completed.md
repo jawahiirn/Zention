@@ -2,6 +2,14 @@
 
 Newest first. What is still to do is in [next.md](next.md).
 
+## 2026-12-30
+
+**The new design's colours** are in the app (`feat/design-colours`).
+- A greener ground and text, a stronger edge for inputs and outline buttons, and the new names `sidebar`, `highlight` and `marigold`, in light and dark.
+- They are still worked out from the primary colour and the tint, so changing either still changes them. `highlight` and `marigold` are fixed.
+- No screen uses the three new names yet. The ground shows when the layout part puts the sidebar on it.
+- Checked with the build, 47 unit tests and 8 browser tests, and in Chrome: the default theme gives the design's values in light and dark.
+
 ## 2026-12-29
 
 **The app has sign-in**, hidden until `VITE_GOOGLE_CLIENT_ID` is set (see `apps/web/.env.example`). It does not sync notes yet.
@@ -75,4 +83,4 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## Checks at the last code change
 
-35 unit tests and 8 browser tests pass, in Chrome on Windows.
+47 unit tests and 8 browser tests pass, in Chrome on Windows.

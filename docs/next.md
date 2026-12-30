@@ -77,7 +77,7 @@ Useful parts of the old backend: Google sign-in, workspaces, roles, invitations.
 The owner decided this on 2026-12-30. It is work in this app only, so it can go on beside the API. What the design is, with its links: section 8 of [plan.md](plan.md). The order is Claude's proposal.
 
 **The base**
-- [ ] Colours: a greener ground and text, a stronger edge for inputs, and the new names `sidebar`, `highlight` and `marigold`
+- [x] Colours: a greener ground and text, a stronger edge for inputs, and the new names `sidebar`, `highlight` and `marigold`
 - [ ] Corners, and a keyboard focus that shows on every colour
 - [ ] The two fonts, carried by the app so they work offline
 - [ ] Text sizes for titles, headings, writing and buttons
