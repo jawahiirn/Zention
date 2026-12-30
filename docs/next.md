@@ -68,6 +68,14 @@ On the owner's computer it is in `D:\Projects\Build\nestjs\zention-api`. It is o
 
 Useful parts of the old backend: Google sign-in, workspaces, roles, invitations. Not its passwords, guest role or token code: that keeps one refresh token per person, so signing in on a phone signs out the laptop.
 
+## Authentication as its own module
+
+The owner decided this on 2026-12-31. Today the screens are in `apps/web/src/account`, and the token client is `packages/core/src/account.ts`. The parts are Claude's proposal, for this app only.
+
+- [ ] Explain the architecture to the owner properly, and agree how this is done. The owner has not had the chance to understand it in detail. Nothing below starts before this
+- [ ] Let a module add its own addresses (`/login`, `/signup`, `/account`) and something in the navigation. Today it gets one page under `/<its name>`
+- [ ] Move the sign-in screens into `modules/auth`. The token client stays in the core, because syncing needs it too
+
 ## Small fixes in this app
 
 - [ ] `packages/core/src/data/merge.ts` drops a field named like something every object has, such as `toString`, when the row already exists. The contract allows such names, and the API keeps them

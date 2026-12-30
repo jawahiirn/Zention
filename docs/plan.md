@@ -65,6 +65,8 @@ This gives most of what micro-services promise (isolation, clear ownership, runn
              the API: separate repository, ordinary NestJS (3.7)
 ```
 
+**Changed 2026-12-31:** authentication is to be a module of its own, not part of the core. How: [next.md](next.md).
+
 ### 3.3 Repository layout
 
 ```
