@@ -1,13 +1,15 @@
 import { CoreProvider, ModulePage, useModules, useSyncStatus, type Core } from "@zention/core";
 import { buttonVariants, cn } from "@zention/design";
 import { NavLink, Navigate, Route, Routes, useParams } from "react-router";
+import { AccountLink, AccountPage, type AccountSetup } from "./account/account-page.tsx";
 
-export const Shell = ({ core }: { core: Core }) => (
+export const Shell = ({ core, signIn }: { core: Core; signIn: AccountSetup | null }) => (
   <CoreProvider core={core}>
     <div className="grid h-dvh grid-rows-[auto_1fr]">
-      <Navigation />
+      <Navigation signIn={signIn} />
       <main className="min-h-0">
         <Routes>
+          {signIn && <Route path="/account" element={<AccountPage {...signIn} />} />}
           <Route path="/:moduleId/*" element={<CurrentModule />} />
           <Route path="/" element={<Navigate to="/notes" replace />} />
         </Routes>
@@ -18,7 +20,7 @@ export const Shell = ({ core }: { core: Core }) => (
 
 const CurrentModule = () => <ModulePage id={useParams().moduleId!} />;
 
-function Navigation() {
+function Navigation({ signIn }: { signIn: AccountSetup | null }) {
   const modules = useModules();
   return (
     <nav className="flex items-center gap-2 border-b bg-muted px-4 py-2" aria-label="Main">
@@ -29,6 +31,7 @@ function Navigation() {
         </NavLink>
       ))}
       <Status />
+      {signIn && <AccountLink account={signIn.account} />}
     </nav>
   );
 }
