@@ -24,7 +24,12 @@ To decide when it starts: Android, iPhone or both; and whether the installed web
 
 ## Being discussed
 
-*(nothing yet)*
+### Ready-made colour themes
+Date: 2026-12-30
+What it should do: choose a whole look with one click, in light or dark. The owner asked for distinct, fun colours, like Discord or burgundy.
+Drawn: Pine, Burgundy, Indigo night, Tangerine, Bubblegum, Ocean, Grape and Sunny, on the Settings screens of [Zention screens](https://claude.ai/artifact/661H7zxMqNtUPFoHPg8oJz). Their colours are in the [design system](https://claude.ai/artifact/Uf6wb8dQdpfrQEB3BTPvuW).
+To know: a theme today sets one main colour and one tint. These also colour the ground behind the sheet, with light or dark text on it, so the theme layers need one more value.
+To decide: which ones to keep, and whether they come before milestone 5, where themes are planned now.
 
 ## Turned down
 

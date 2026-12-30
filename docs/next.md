@@ -1,8 +1,23 @@
 # Next
 
-In order. **Each line with a box is one part: one branch and one short review.** A part that turns out too big is split here first. Finished parts are ticked and described in [completed.md](completed.md).
+**Each line with a box is one part: one branch and one short review.** A part that turns out too big is split here first. Finished parts are ticked and described in [completed.md](completed.md).
 
-## Now: the API (milestone 2)
+## The order
+
+**The design comes first in this app.** Take the first unticked part of the first step that is not finished. The parts themselves are in the sections below.
+
+1. **The base of the new design:** colours, corners, fonts, sizes. Every screen uses these
+2. **A copy you hold**, the first of the four new features. It cannot wait for the whole design: clearing the browser still deletes the notes
+3. **The rest of the new design:** the disc, the layout, the screens
+4. **All ideas in one place**, then **why an idea moved**
+5. **Connect this app to the API**, so notes sync
+6. **Milestone 3**, with covers, and then **a cover that grows**
+
+**The API** can go on beside steps 1 to 4, in its own repository: it has no screens. It must be finished before the syncing in step 5. The small fix in this app can be done at any time.
+
+Why: nearly every feature adds screens. Built in the old look, they would be built and reviewed twice.
+
+## The API (milestone 2)
 
 In its own repository, `jawahiirn/Zention-NestJs`, an ordinary NestJS app. It must not copy the module structure of this one. It follows [the contract](api/contract.md).
 
@@ -57,7 +72,77 @@ Useful parts of the old backend: Google sign-in, workspaces, roles, invitations.
 
 - [ ] `packages/core/src/data/merge.ts` drops a field named like something every object has, such as `toString`, when the row already exists. The contract allows such names, and the API keeps them
 
-## Then: connect this app to it
+## Move to the new design (steps 1 and 3)
+
+The owner decided this on 2026-12-30. It is work in this app only, so it can go on beside the API. What the design is, with its links: section 8 of [plan.md](plan.md). The order is Claude's proposal.
+
+**The base**
+- [ ] Colours: a greener ground and text, a stronger edge for inputs, and the new names `sidebar`, `highlight` and `marigold`
+- [ ] Corners, and a keyboard focus that shows on every colour
+- [ ] The two fonts, carried by the app so they work offline
+- [ ] Text sizes for titles, headings, writing and buttons
+- [ ] Buttons and inputs: 48px high for touch
+- [ ] A background under the mouse on everything that can be pressed. A button keeps it while its menu is open
+
+**The disc**
+- [ ] The disc itself, in `packages/design`
+- [ ] The disc in the Idea block, for its four stages
+- [ ] The disc beside "Saved on this device only" and the other save messages
+
+**The layout**
+- [ ] Desktop: the sidebar on the ground, and the sheet beside it. First explain to the owner how the shell's sidebar gets the list of notes from the Notes module, since the shell must not know about notes
+- [ ] The sidebar folds away between 768 and 1024px
+- [ ] Phone: the Pages screen, and a note that fills the screen
+- [ ] Phone: the bar at the bottom
+
+**The screens**
+- [ ] Login and sign up, with a picture and a few words beside the form
+- [ ] Signed in: Settings and Account in place of the Log in and Sign up buttons
+- [ ] The Account screen
+- [ ] The Settings screen
+- [ ] "Undo" after deleting a note
+
+**With milestone 3**, because the features do not exist yet: covers and their drawings, the "/" menu, the phone's format bar, search, and the page menu.
+
+**Done when** every screen the app has today matches the design in light and dark, on a phone and on a desktop, and changing the primary colour still changes all of them.
+
+## The four new features (steps 2, 4 and 6)
+
+The owner agreed to all four on 2026-12-30, the copy first among them. They are drawn in the [screens](https://claude.ai/artifact/661H7zxMqNtUPFoHPg8oJz). They are work in this app only. The order of the parts is Claude's proposal.
+
+**1. A copy you hold.** It needs only the base of the new design, not the API.
+- [ ] Make one file with all notes, in `packages/core`. It says which version of the format it is, and holds nothing about sign-in
+- [ ] A Settings page with "Your notes": save a copy, and the date of the last one. If the new Settings screen is not there yet, a plain page
+- [ ] Read a copy and list what would come back, without changing anything. A damaged file, another program's file or a newer format is refused
+- [ ] Bring back what is missing. Tested by emptying the browser and restoring, and by restoring twice
+- [ ] The "Open a copy" window: the list, Cancel, and the button that brings the notes back
+
+What it cannot do: a copy joins with what is there, and the newest change wins. So it brings back notes that are gone from the device, but not a note in the trash, nor words deleted from a note that still exists. The file is not encrypted, so the page must say that anyone who has it can read it.
+
+**2. All ideas in one place**
+- [ ] Choose any stage from a menu. Today an idea only steps forward
+- [ ] Give each idea an id that never changes. A pasted idea gets a new one
+- [ ] Keep a list of ideas for each page, updated shortly after writing stops
+- [ ] Fill that list once for the notes that already exist
+- [ ] The Ideas page: read the list by stage, and open an idea's page
+- [ ] Try out changing a stage in a page that is not open, and write down whether it is safe
+- [ ] Change the stage on the Ideas page, if it is
+
+**3. Why an idea moved.** After the first two parts of feature 2.
+- [ ] One optional line, "What changed?", when the stage changes
+- [ ] The history of those lines on the idea
+- [ ] The latest line on the Ideas page
+
+Risk: an idea's data is saved as one piece, so if two devices move the same idea offline, one line can be lost. Decide in the first part whether each line gets a place of its own.
+
+**4. A cover that grows.** After the covers of milestone 3, and the list of ideas from feature 2.
+- [ ] One drawn scene that grows in three steps, in light and dark
+- [ ] The step follows the stages of the page's ideas
+- [ ] More scenes
+
+**Done when** a person can empty the browser and get every note back from their file, and the other three work offline.
+
+## Connect this app to the API (step 5)
 
 The list is in section 8 of [the contract](api/contract.md). These are still too big, and are to be split into tiny parts when we get here:
 

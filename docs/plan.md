@@ -230,6 +230,22 @@ Three layers, so a user changes a few values and everything follows:
 - Themes per user, optionally a workspace default. Fonts also per page.
 - The public page uses the author's theme, which makes sharing more distinctive than Notion.
 
+### The design (Decided 2026-12-30)
+
+- **The rules**, with every colour, size and component: [Zention design system](https://claude.ai/artifact/Uf6wb8dQdpfrQEB3BTPvuW). Read it before changing how anything looks.
+- **The screens**, 16 for desktop and 15 for the phone: [Zention screens](https://claude.ai/artifact/661H7zxMqNtUPFoHPg8oJz). Its four new features are agreed, and their parts are in [next.md](next.md). Its colour themes are still an idea; see [ideas.md](ideas.md).
+- Both links open only for the owner and for Claude sessions connected to the owner's account. If you cannot open them, ask; do not guess.
+
+In short:
+
+- **The page is a sheet on a quiet green ground.** Navigation is on the ground, writing is on the sheet. So few lines, boxes and shadows are needed.
+- **A disc that fills up shows how far something is:** an idea, or saving. It is never decoration.
+- **A phone is not a small desktop.** Under 768px a bar at the bottom replaces the sidebar, and one thing shows at a time. Nothing you tap is smaller than 44px.
+- **Fonts:** Bricolage Grotesque for titles, Instrument Sans for the rest. The app carries both, so they work offline.
+- The three layers above stay. Users can still change the theme, so components use the names, never fixed colours.
+
+Not drawn yet: Trash, "Move to", a search that finds nothing, a sync problem, and tablets.
+
 ## 9. Growing towards Notion
 
 | Order | Features |
@@ -254,6 +270,8 @@ Sizes are relative, not time estimates. Each ends with something you can use or 
 | 7 | **AI in the app** | M | suggestions, summaries and questions, with a spending cap |
 | 8 | **Databases** | L | a tracker with 1,000 rows is smooth offline |
 | 9 | **More Notion features**, and the separate-deploy test of 3.8 | L | picked from section 9 |
+
+**The move to the new design (section 8) and the four new features are not in this table.** In the app they come before the rest of the work, the design first. The order is at the top of [next.md](next.md).
 
 Before milestone 3 goes live, close the backend gaps: turn off `synchronize`, restrict CORS, limit sign-in attempts, hide the API docs, add a licence.
 
