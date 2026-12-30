@@ -96,7 +96,7 @@ The owner decided this on 2026-12-30. It is work in this app only, so it can go 
 - [ ] Phone: the bar at the bottom
 
 **The screens**
-- [ ] Login and sign up, with a picture and a few words beside the form
+- [ ] Login and sign up, with a picture or video and a few words beside the form, not plain shapes
 - [ ] Signed in: Settings and Account in place of the Log in and Sign up buttons
 - [ ] The Account screen
 - [ ] The Settings screen
