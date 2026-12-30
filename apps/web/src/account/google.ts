@@ -18,8 +18,8 @@ function load(): Promise<GoogleId> {
 }
 
 /** Puts Google's button in `parent`. `onToken` gets the proof of who signed in. */
-export async function showGoogleButton(parent: HTMLElement, clientId: string, onToken: (idToken: string) => void) {
+export async function showGoogleButton(parent: HTMLElement, clientId: string, isNew: boolean, onToken: (idToken: string) => void) {
   const google = await load();
   google.initialize({ client_id: clientId, callback: ({ credential }) => onToken(credential) });
-  google.renderButton(parent, { theme: "outline", size: "large", text: "continue_with" });
+  google.renderButton(parent, { theme: "outline", size: "large", text: isNew ? "signup_with" : "signin_with" });
 }

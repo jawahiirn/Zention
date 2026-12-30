@@ -2,20 +2,30 @@ import { CoreProvider, ModulePage, useModules, useSyncStatus, type Core } from "
 import { buttonVariants, cn } from "@zention/design";
 import { NavLink, Navigate, Route, Routes, useParams } from "react-router";
 import { AccountLink, AccountPage, type AccountSetup } from "./account/account-page.tsx";
+import { LoginPage } from "./account/login-page.tsx";
 
 export const Shell = ({ core, signIn }: { core: Core; signIn: AccountSetup | null }) => (
   <CoreProvider core={core}>
-    <div className="grid h-dvh grid-rows-[auto_1fr]">
-      <Navigation signIn={signIn} />
-      <main className="min-h-0">
-        <Routes>
-          {signIn && <Route path="/account" element={<AccountPage {...signIn} />} />}
-          <Route path="/:moduleId/*" element={<CurrentModule />} />
-          <Route path="/" element={<Navigate to="/notes" replace />} />
-        </Routes>
-      </main>
-    </div>
+    <Routes>
+      {signIn && <Route path="/login" element={<LoginPage {...signIn} />} />}
+      {signIn && <Route path="/signup" element={<LoginPage {...signIn} isNew />} />}
+      <Route path="*" element={<Workspace signIn={signIn} />} />
+    </Routes>
   </CoreProvider>
+);
+
+/** Everything with the navigation around it. */
+const Workspace = ({ signIn }: { signIn: AccountSetup | null }) => (
+  <div className="grid h-dvh grid-rows-[auto_1fr]">
+    <Navigation signIn={signIn} />
+    <main className="min-h-0">
+      <Routes>
+        {signIn && <Route path="/account" element={<AccountPage account={signIn.account} />} />}
+        <Route path="/:moduleId/*" element={<CurrentModule />} />
+        <Route path="/" element={<Navigate to="/notes" replace />} />
+      </Routes>
+    </main>
+  </div>
 );
 
 const CurrentModule = () => <ModulePage id={useParams().moduleId!} />;

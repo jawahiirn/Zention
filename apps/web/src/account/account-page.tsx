@@ -1,22 +1,23 @@
 import type { Account, User } from "@zention/core";
 import { Button, buttonVariants, cn } from "@zention/design";
 import { useState, useSyncExternalStore } from "react";
-import { NavLink } from "react-router";
+import { Navigate, NavLink } from "react-router";
 import { Devices } from "./devices.tsx";
-import { SignIn } from "./sign-in.tsx";
 
 export type AccountSetup = { account: Account; clientId: string };
 
-const useUser = (account: Account) => useSyncExternalStore(account.subscribe, account.user);
+export const useUser = (account: Account) => useSyncExternalStore(account.subscribe, account.user);
 
 export function AccountLink({ account }: { account: Account }) {
   const user = useUser(account);
-  return <NavLink to="/account" className={cn(buttonVariants({ variant: "outline", size: "sm" }))}>{user ? user.name : "Sign in"}</NavLink>;
+  if (user) return <NavLink to="/account" className={cn(buttonVariants({ variant: "outline", size: "sm" }))}>{user.name}</NavLink>;
+  return <><NavLink to="/login" className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}>Log in</NavLink><NavLink to="/signup" className={cn(buttonVariants({ size: "sm" }))}>Sign up</NavLink></>;
 }
 
-export function AccountPage({ account, clientId }: AccountSetup) {
+export function AccountPage({ account }: { account: Account }) {
   const user = useUser(account);
-  return <div className="mx-auto grid max-w-lg gap-8 p-6">{user ? <><SignedIn account={account} user={user} /><Devices key={user.id} account={account} /></> : <SignIn account={account} clientId={clientId} />}</div>;
+  if (!user) return <Navigate to="/login" replace />;
+  return <div className="mx-auto grid max-w-lg gap-8 p-6"><SignedIn account={account} user={user} /><Devices key={user.id} account={account} /></div>;
 }
 
 function SignedIn({ account, user }: { account: Account; user: User }) {
