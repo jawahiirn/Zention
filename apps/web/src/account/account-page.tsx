@@ -25,7 +25,7 @@ function SignedIn({ account, user }: { account: Account; user: User }) {
   const signOut = () => { setProblem(null); account.signOut().catch((e: Error) => setProblem(`You are still signed in. ${e.message}`)); };
   return (
     <section className="grid justify-items-start gap-2">
-      <h1 className="text-xl font-semibold">{user.name}</h1>
+      <h1 className="text-2xl">{user.name}</h1>
       <p className="text-muted-foreground">{user.email}</p>
       <Button variant="outline" onClick={signOut}>Sign out</Button>
       <p className="text-sm text-muted-foreground">Signs out this device only. Your notes stay on it.</p>

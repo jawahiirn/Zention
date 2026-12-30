@@ -28,14 +28,14 @@ export function Devices({ account }: { account: Account }) {
 
   return (
     <section className="grid gap-3">
-      <h2 className="font-semibold">Where you are signed in</h2>
+      <h2 className="text-lg">Where you are signed in</h2>
       {!devices && !problem && <p className="text-muted-foreground">Loading…</p>}
       <ul className="grid gap-2">
         {devices?.map((d) => (
           <li key={d.id} className="flex items-center gap-3 rounded-md border p-3">
             <div className="mr-auto">
               <p>{d.device} {d.current && <Badge variant="secondary">This device</Badge>}</p>
-              <p className="text-sm text-muted-foreground">Last used {new Date(d.lastUsedAt).toLocaleString()}</p>
+              <p className="text-xs text-muted-foreground">Last used {new Date(d.lastUsedAt).toLocaleString()}</p>
             </div>
             {!d.current && <Button variant="outline" size="sm" disabled={busy} aria-label={`Sign out ${d.device}`} onClick={() => void run(() => account.signOutDevice(d.id))}>Sign out</Button>}
           </li>

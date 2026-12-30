@@ -92,7 +92,7 @@ The owner decided this on 2026-12-30. It is work in this app only, so it can go 
 - [x] Colours: a greener ground and text, a stronger edge for inputs, and the new names `sidebar`, `highlight` and `marigold`
 - [x] Corners, and a keyboard focus that shows on every colour
 - [x] The two fonts, carried by the app so they work offline
-- [ ] Text sizes for titles, headings, writing and buttons
+- [x] Text sizes for titles, headings, writing and buttons
 - [ ] Buttons and inputs: 48px high for touch
 - [ ] A background under the mouse on everything that can be pressed. A button keeps it while its menu is open
 

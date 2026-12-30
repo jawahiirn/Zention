@@ -41,7 +41,7 @@ export const createPlugins = (blocks: BlockDef[], doc: Pick<OpenDoc, "ydoc">) =>
   YjsPlugin.configure({ options: { ydoc: doc.ydoc, providers: [deviceProvider(doc.ydoc)], cursors: null } }),
 ];
 
-const TEXT = "min-h-[50vh] font-reading text-[1.0625rem] leading-relaxed outline-none [&_blockquote]:my-2 [&_blockquote]:border-l-3 [&_blockquote]:border-primary [&_blockquote]:pl-4 [&_h1]:mt-6 [&_h1]:text-2xl [&_h1]:font-semibold [&_h2]:mt-5 [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:mt-4 [&_h3]:text-lg [&_h3]:font-semibold";
+const TEXT = "min-h-[50vh] font-reading text-[1.0625rem] leading-7 outline-none [&_blockquote]:my-2 [&_blockquote]:border-l-3 [&_blockquote]:border-primary [&_blockquote]:pl-4 [&_h1]:mt-6 [&_h1]:text-2xl [&_h2]:mt-5 [&_h2]:text-xl [&_h3]:mt-4 [&_h3]:text-lg";
 
 function Editor({ doc, blocks }: { doc: OpenDoc; blocks: BlockDef[] }) {
   const [ready, setReady] = useState(false);
