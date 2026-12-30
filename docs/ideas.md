@@ -24,14 +24,12 @@ To decide when it starts: Android, iPhone or both; and whether the installed web
 
 ## Being discussed
 
-### Four features to choose from
+### Ready-made colour themes
 Date: 2026-12-30
-Claude's proposals, drawn under "New features to decide on" in the [screens](https://claude.ai/artifact/661H7zxMqNtUPFoHPg8oJz). **Not agreed.** None needs an account or syncing.
-- **A copy you hold:** save all notes as a file, and see what comes back before restoring it. Until syncing exists, clearing the browser's data deletes the notes (see [left-out.md](left-out.md)). Risk: joining an old copy can bring back deleted text.
-- **All ideas in one place:** the ideas from every page, grouped by stage. Each idea first needs a fixed id of its own.
-- **Why an idea moved:** one optional line when its stage changes, kept as a short history. Risk: if two devices move the same idea offline, one line could be lost.
-- **A cover that grows:** the drawing fills out as the page's ideas get done. Needs covers first.
-To decide: which ones, and in what order. Claude suggests the copy first.
+What it should do: choose a whole look with one click, in light or dark. The owner asked for distinct, fun colours, like Discord or burgundy.
+Drawn: Pine, Burgundy, Indigo night, Tangerine, Bubblegum, Ocean, Grape and Sunny, on the Settings screens of [Zention screens](https://claude.ai/artifact/661H7zxMqNtUPFoHPg8oJz). Their colours are in the [design system](https://claude.ai/artifact/Uf6wb8dQdpfrQEB3BTPvuW).
+To know: a theme today sets one main colour and one tint. These also colour the ground behind the sheet, with light or dark text on it, so the theme layers need one more value.
+To decide: which ones to keep, and whether they come before milestone 5, where themes are planned now.
 
 ## Turned down
 

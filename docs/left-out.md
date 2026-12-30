@@ -7,7 +7,7 @@ What we skipped on purpose, what does not work yet, and what nobody has checked.
 | What | Comes with |
 |---|---|
 | Sign-in, and the same notes on every device | milestone 2 |
-| Backup. **Clearing the browser's data deletes the notes** | milestone 2 |
+| Backup. **Clearing the browser's data deletes the notes** | "A copy you hold" in [next.md](next.md), then syncing |
 | Getting a deleted note back. It is kept in the data, but there is no trash screen | milestone 3 |
 | Pages inside pages, icons, covers, images, search | milestone 3 |
 | Lists, to-dos, code, tables and the "/" menu in the editor | milestone 3 |

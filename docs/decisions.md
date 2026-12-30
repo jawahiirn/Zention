@@ -29,6 +29,8 @@ Newest first.
 - Modules build on the core and design packages, and never use each other.
 - The editor is built on Plate.
 - Shared components are shadcn and live only in `packages/design`.
+- Four new features are agreed: a copy of the notes that people keep themselves, all ideas in one place, why an idea moved, and a cover that grows. The copy comes first.
+- Everything that can be pressed shows it when the mouse is over it, and a second choice such as Cancel looks like a button.
 - The whole app moves to the new design system, in tiny parts. What it is: section 8 of [plan.md](plan.md). The parts: [next.md](next.md).
 
 **The API** (the full text is in section 9 of [the contract](api/contract.md))

@@ -67,6 +67,7 @@ The owner decided this on 2026-12-30. It is work in this app only, so it can go 
 - [ ] The two fonts, carried by the app so they work offline
 - [ ] Text sizes for titles, headings, writing and buttons
 - [ ] Buttons and inputs: 48px high for touch
+- [ ] A background under the mouse on everything that can be pressed. A button keeps it while its menu is open
 
 **The disc**
 - [ ] The disc itself, in `packages/design`
@@ -89,6 +90,42 @@ The owner decided this on 2026-12-30. It is work in this app only, so it can go 
 **With milestone 3**, because the features do not exist yet: covers and their drawings, the "/" menu, the phone's format bar, search, and the page menu.
 
 **Done when** every screen the app has today matches the design in light and dark, on a phone and on a desktop, and changing the primary colour still changes all of them.
+
+## Also now: the four new features
+
+The owner agreed to all four on 2026-12-30, the copy first. They are drawn in the [screens](https://claude.ai/artifact/661H7zxMqNtUPFoHPg8oJz). They are work in this app only. The order of the parts is Claude's proposal.
+
+**1. A copy you hold.** It needs neither the API nor the new design, so it can start now.
+- [ ] Make one file with all notes, in `packages/core`. It says which version of the format it is, and holds nothing about sign-in
+- [ ] A Settings page with "Your notes": save a copy, and the date of the last one. If the new Settings screen is not there yet, a plain page
+- [ ] Read a copy and list what would come back, without changing anything. A damaged file, another program's file or a newer format is refused
+- [ ] Bring back what is missing. Tested by emptying the browser and restoring, and by restoring twice
+- [ ] The "Open a copy" window: the list, Cancel, and the button that brings the notes back
+
+What it cannot do: a copy joins with what is there, and the newest change wins. So it brings back notes that are gone from the device, but not a note in the trash, nor words deleted from a note that still exists. The file is not encrypted, so the page must say that anyone who has it can read it.
+
+**2. All ideas in one place**
+- [ ] Choose any stage from a menu. Today an idea only steps forward
+- [ ] Give each idea an id that never changes. A pasted idea gets a new one
+- [ ] Keep a list of ideas for each page, updated shortly after writing stops
+- [ ] Fill that list once for the notes that already exist
+- [ ] The Ideas page: read the list by stage, and open an idea's page
+- [ ] Try out changing a stage in a page that is not open, and write down whether it is safe
+- [ ] Change the stage on the Ideas page, if it is
+
+**3. Why an idea moved.** After the first two parts of feature 2.
+- [ ] One optional line, "What changed?", when the stage changes
+- [ ] The history of those lines on the idea
+- [ ] The latest line on the Ideas page
+
+Risk: an idea's data is saved as one piece, so if two devices move the same idea offline, one line can be lost. Decide in the first part whether each line gets a place of its own.
+
+**4. A cover that grows.** After the covers of milestone 3, and the list of ideas from feature 2.
+- [ ] One drawn scene that grows in three steps, in light and dark
+- [ ] The step follows the stages of the page's ideas
+- [ ] More scenes
+
+**Done when** a person can empty the browser and get every note back from their file, and the other three work offline.
 
 ## Then: connect this app to the API
 
