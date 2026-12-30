@@ -4,7 +4,7 @@ These documents are the project's **brain**. In any session, say **"check brain"
 
 Last updated: 2026-12-30
 
-**Where things stand:** the new Zention is live at https://zention.netlify.app. It takes notes and works offline, but it has no sync: notes stay in the browser they were written in. Its sign-in is built, but hidden on the live site until the Google client id is set in Netlify. **The API** has a repository of its own and is online at https://zention-api.onrender.com. Sign-in and workspaces work there; the app uses it only for sign-in. It can receive changes to rows; next is sending them to devices.
+**Where things stand:** the new Zention is live at https://zention.netlify.app. It takes notes and works offline, but it has no sync: notes stay in the browser they were written in. Its sign-in is built, and shows on the preview of `main`. The live site gets it when that is published. **The API** has a repository of its own and is online at https://zention-api.onrender.com. Sign-in and workspaces work there; the app uses it only for sign-in. It can receive changes to rows; next is sending them to devices.
 
 ## Which document to open
 
@@ -38,6 +38,7 @@ The full rules for agents are in [CLAUDE.md](../CLAUDE.md).
 | The API online | Render, free service `zention-api`. Its settings, such as the Google client id and the number of proxies, are under "Environment" there. **A push to `main` of the API goes live by itself.** The service `zention` beside it is the old backend |
 | The API's database | Neon, free project `zention-api`. The other projects there are not used by the new API |
 | Live site | Netlify, project `zention`. A push to `main` only makes a preview at https://main--zention.netlify.app. To make it live, open that deploy in Netlify and choose "Publish deploy" |
+| Building `main` again in Netlify | open the newest `main` deploy, then Options, "Retry with latest branch commit". "Trigger deploy" fails: it looks for the old branch `develop` |
 | Going back to the old app | in Netlify, publish the deploy `main@598c6d9` |
 | Old notes, accounts and images | Convex, Clerk and EdgeStore. **Keep all three running** until the data is moved |
 | Old Git branches | one backup file, `D:\Projects\Build\zention-old-branches.bundle` |
