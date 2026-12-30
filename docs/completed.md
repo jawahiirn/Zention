@@ -2,6 +2,13 @@
 
 Newest first. What is still to do is in [next.md](next.md).
 
+## 2026-12-31
+
+**The two fonts** are in the app (`feat/design-fonts`).
+- Bricolage Grotesque for titles and headings, Instrument Sans for everything else. A theme can change either.
+- The app carries the files (two packages from Fontsource, SIL Open Font License), and stores them for offline use.
+- Checked with the build, 47 unit tests and 8 browser tests. In Chrome, both fonts still loaded after the server was shut down.
+
 ## 2026-12-30
 
 **The new design's corners and keyboard focus** (`feat/design-corners-focus`).

@@ -170,6 +170,12 @@ importers:
 
   packages/design:
     dependencies:
+      '@fontsource-variable/bricolage-grotesque':
+        specifier: ^6.0.3
+        version: 6.0.3
+      '@fontsource-variable/instrument-sans':
+        specifier: ^6.0.1
+        version: 6.0.1
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -727,6 +733,12 @@ packages:
 
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
+
+  '@fontsource-variable/bricolage-grotesque@6.0.3':
+    resolution: {integrity: sha512-vaPBb1TRsju5c9G6yrDN/ALR3qn3TTZYCl7SqBS0Z8kxi4Fok8N8UQWs6kPwExitAiYR+T6Mjz7RzxmQ2nUntg==}
+
+  '@fontsource-variable/instrument-sans@6.0.1':
+    resolution: {integrity: sha512-ocgEPLQhB7DOhRef2dcpiYK53HbBRkQHb7FAEpQFsJYyzqiFUzeKQoynfO0wMUUlgY9iRV3blS8AzhKXQWXacA==}
 
   '@hocuspocus/common@4.11.0':
     resolution: {integrity: sha512-4EsNF/YR3LUgkKMM1EmLxnfg6HfOB7FFornYAQ2Yk6VYUiUSs5/+ee17eW2qfvaTN6nEbITDqJTlE8OThdjRiQ==}
@@ -4494,6 +4506,10 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
 
   '@floating-ui/utils@0.2.13': {}
+
+  '@fontsource-variable/bricolage-grotesque@6.0.3': {}
+
+  '@fontsource-variable/instrument-sans@6.0.1': {}
 
   '@hocuspocus/common@4.11.0':
     dependencies:

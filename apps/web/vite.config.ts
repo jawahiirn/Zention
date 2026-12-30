@@ -15,7 +15,7 @@ export default defineConfig({
         name: "Zention", short_name: "Zention", display: "standalone", start_url: "/", theme_color: "#2f6f5e", background_color: "#ffffff",
         icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }],
       },
-      workbox: { globPatterns: ["**/*.{js,css,html,svg}"], clientsClaim: true, navigateFallback: "/index.html" },
+      workbox: { globPatterns: ["**/*.{js,css,html,svg,woff2}"], clientsClaim: true, navigateFallback: "/index.html" },
     }),
   ],
 });

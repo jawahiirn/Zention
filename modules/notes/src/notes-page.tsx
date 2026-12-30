@@ -44,7 +44,7 @@ function NotePage() {
   return (
     <article key={id}>
       <div className="flex items-center gap-2">
-        <Input className="h-auto flex-1 rounded-none border-0 bg-transparent p-0 font-reading text-3xl font-semibold shadow-none md:text-3xl dark:bg-transparent" data-writing aria-label="Title" placeholder="Untitled" value={note.title ?? ""} onChange={(e) => void write(id, { title: e.target.value })} />
+        <Input className="h-auto flex-1 rounded-none border-0 bg-transparent p-0 font-display text-3xl font-semibold shadow-none md:text-3xl dark:bg-transparent" data-writing aria-label="Title" placeholder="Untitled" value={note.title ?? ""} onChange={(e) => void write(id, { title: e.target.value })} />
         <Button variant="ghost" onClick={() => { void write(id, { deleted: true }); navigate("/notes"); }}>Delete</Button>
       </div>
       <NoteEditor id={id} />
