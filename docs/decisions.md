@@ -29,7 +29,7 @@ Newest first.
 
 **The app**
 - Modules build on the core and design packages, and never use each other.
-- Authentication is a module of its own. *(The owner's choice, 2026-12-31. Not built yet)*
+- Authentication is a module of its own, named `auth`. What the core keeps for it is named `session`. *(The owner's choice, 2026-12-31. Not built yet)*
 - The editor is built on Plate.
 - Shared components are shadcn and live only in `packages/design`.
 - Four new features are agreed: a copy of the notes that people keep themselves, all ideas in one place, why an idea moved, and a cover that grows. The copy comes first.
