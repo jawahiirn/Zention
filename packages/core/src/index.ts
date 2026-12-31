@@ -8,5 +8,6 @@ export { openServer, signedServer, type Server } from "./data/server.ts";
 export { moveNotes } from "./data/move.ts";
 export { dataName, followSession, savedPlace, type Place } from "./workspace.ts";
 export { COPY_FORMAT, type NotesCopy } from "./data/copy.ts";
+export { missingFrom, readCopy, type Missing } from "./data/read-copy.ts";
 export type { OpenDoc } from "./data/docs.ts";
 export type { Row } from "./data/merge.ts";

@@ -1,6 +1,7 @@
 import { createCollection, type Collection, type NonSingleResult, type SyncConfig } from "@tanstack/db";
 import { Refused, Unreachable } from "../session.ts";
 import { makeCopy } from "./copy.ts";
+import { missingFrom, readCopy } from "./read-copy.ts";
 import { createDocs } from "./docs.ts";
 import { openLocalDb } from "./local-db.ts";
 import { applyOp, applyRow, createClock, type Fields, type Op, type Row } from "./merge.ts";
@@ -247,6 +248,10 @@ export async function openData(opts: { name: string; server: Server | null }) {
     collection,
     openDoc: docs.open,
     makeCopy: () => makeCopy(opts.name, local),
+    readCopy: async (text: string) => {
+      const copy = readCopy(text);
+      return { copy, missing: missingFrom(copy, await local.allRows()) };
+    },
     status: () => status,
     onStatus: (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; },
     close: () => {

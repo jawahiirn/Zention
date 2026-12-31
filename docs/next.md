@@ -171,7 +171,7 @@ The owner agreed to all four on 2026-12-30, the copy first among them. They are 
 **1. A copy you hold.** Its Settings page uses the new screen from step 4.
 - [x] Make one file with all notes, in `packages/core`. It says which version of the format it is, and holds nothing about sign-in
 - [x] A Settings page with "Your notes": save a copy, and the date of the last one. If the new Settings screen is not there yet, a plain page
-- [ ] Read a copy and list what would come back, without changing anything. A damaged file, another program's file or a newer format is refused
+- [x] Read a copy and list what would come back, without changing anything. A damaged file, another program's file or a newer format is refused
 - [ ] Bring back what is missing. Tested by emptying the browser and restoring, and by restoring twice
 - [ ] The "Open a copy" window: the list, Cancel, and the button that brings the notes back
 

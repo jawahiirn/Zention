@@ -4,6 +4,8 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2027-01-01
 
+**A saved copy can be read** (`feat/read-copy`): the app lists what would come back, without changing anything, and refuses a damaged file, another program's file or a newer format. Checked: build and 64 unit tests.
+
 **Login and sign up with a picture** (`feat/login-screen`): the form, and beside it on a wide screen a few words and a page as it looks in Zention. A phone shows the form only. Checked: build, tests and screenshots. Google sign-in itself was not tried.
 
 **The Account screen** (`feat/account-screen`): who is signed in, signing out, and the list of devices, laid out as drawn. Checked: build and tests. Not looked at signed in on a real account.
