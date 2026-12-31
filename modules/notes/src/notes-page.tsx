@@ -1,5 +1,5 @@
-import { useCollection, useSyncStatus } from "@zention/core";
-import { Button, Cover, Input, Message, SaveStatus, cn, iconOf } from "@zention/design";
+import { useCollection } from "@zention/core";
+import { Button, Cover, Input, Message, cn, iconOf } from "@zention/design";
 import { Star } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Route, Routes, useLocation, useNavigate, useParams } from "react-router";
@@ -67,10 +67,9 @@ function NotePage({ onDelete }: { onDelete: (id: string) => void }) {
   return (
     // The cover runs across the sheet; the writing under it keeps to a readable width.
     <article key={id} className="max-w-none!">
-      {/* Along the top of the sheet. Below a desktop's width the shell has the save status here already. */}
-      <div className="-mt-2 mb-2 flex h-9 items-center gap-1">
-        <div className="mr-auto max-lg:hidden" data-page-status><PageStatus /></div>
-        <Button variant="ghost" size="icon" className="ml-auto" aria-label="Favourite" aria-pressed={!!note.favourite} onClick={() => void write(id, { favourite: !note.favourite })}><Star aria-hidden="true" className={cn(note.favourite && "fill-marigold text-marigold")} /></Button>
+      {/* Along the top of the sheet. The save status is in the shell's header. */}
+      <div className="-mt-2 mb-2 flex h-9 items-center justify-end gap-1">
+        <Button variant="ghost" size="icon" aria-label="Favourite" aria-pressed={!!note.favourite} onClick={() => void write(id, { favourite: !note.favourite })}><Star aria-hidden="true" className={cn(note.favourite && "fill-marigold text-marigold")} /></Button>
         <PageMenu onIcon={() => setPicking(true)} onCover={() => setChanging(true)} favourite={!!note.favourite} onFavourite={() => void write(id, { favourite: !note.favourite })} onAddInside={() => void create(id)} onMove={() => setMoving(true)} onTrash={() => { void write(id, { deleted: true }); onDelete(id); navigate("/notes"); }} />
       </div>
       {scene && <Cover scene={scene} growth={growth} className="mb-6 h-32 w-full rounded-lg md:h-42" />}
@@ -84,8 +83,6 @@ function NotePage({ onDelete }: { onDelete: (id: string) => void }) {
     </article>
   );
 }
-
-const PageStatus = () => <SaveStatus {...useSyncStatus()} />;
 
 /** The page's text, with its ideas kept in the list. */
 function ListedEditor({ id }: { id: string }) {

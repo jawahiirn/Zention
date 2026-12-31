@@ -28,9 +28,15 @@ export function NewNoteInBar() {
   return <PhoneBarNew aria-label="New note" onClick={() => void create()} />;
 }
 
-export function NewNoteButton() {
+/** Search, and at the end of the header, after the save status, the new note. */
+export function NotesInHeader() {
   const create = useNewNote();
-  return <Button size="icon" className="max-md:hidden" aria-label="New note" onClick={() => void create()}><Plus aria-hidden="true" /></Button>;
+  return (
+    <>
+      <Search pages={useCollection<Note>("items").rows} />
+      <Button className="order-last max-md:hidden" onClick={() => void create()}><Plus aria-hidden="true" />New note</Button>
+    </>
+  );
 }
 
 export const TrashLink = () => <PageRow link={<NavLink to="/notes/trash" />} picture={<Trash2 aria-hidden="true" />}>Trash</PageRow>;
@@ -57,7 +63,7 @@ function ContinueWriting({ pages }: { pages: ({ id: string } & Partial<Note>)[] 
   );
 }
 
-/** Search, Ideas, favourites and the pages. */
+/** Ideas, favourites and the pages. */
 export function NotesSidebar() {
   const { rows, ready } = useCollection<Note>("items");
   useIdeaBackfill();
@@ -67,7 +73,6 @@ export function NotesSidebar() {
   return (
     <div className="flex flex-col gap-2">
       <ContinueWriting pages={rows} />
-      <Search pages={rows} />
       <PageRow link={<NavLink to="/notes/ideas" />} picture={<Lightbulb aria-hidden="true" />}>
         <span className="flex justify-between gap-2">Ideas{ideas > 0 && <span className="text-muted-foreground">{ideas}</span>}</span>
       </PageRow>

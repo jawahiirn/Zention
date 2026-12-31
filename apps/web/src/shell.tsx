@@ -19,7 +19,7 @@ const moduleRoutes = (core: Core, whole: boolean) => core.sources().flatMap((s) 
   .map((a) => <Route key={a.path} path={a.path} element={<ModuleRoute id={s.id} path={a.path} />} />));
 
 /**
- * Everything with the navigation around it: the sidebar on the ground, the page on the sheet.
+ * Everything with the navigation around it: the header and the sidebar on the ground, the page on the sheet.
  * A phone shows one at a time: a module's first address is its list, anything else fills the screen.
  */
 function Workspace() {
@@ -28,23 +28,35 @@ function Workspace() {
   const [first, ...deeper] = pathname.split("/").filter(Boolean);
   const current = modules.find((m) => m.id === first);
   const onList = current !== undefined && !deeper.length;
-  // A phone's bar is under the two places it goes between: the list, and "You".
+  // A phone has the header and the bar on the two places the bar goes between: the list, and "You".
   const bar = onList || first === "you";
   // Between a phone and a desktop the sidebar is folded away. Going anywhere folds it again.
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
   return (
-    <div className="group flex h-dvh flex-col bg-sidebar md:flex-row">
-      <Sidebar modules={modules} className={cn(!onList && "max-md:hidden", open ? "md:max-lg:fixed md:max-lg:inset-y-0 md:max-lg:left-0 md:max-lg:z-30 md:max-lg:bg-sidebar md:max-lg:shadow-float" : "md:max-lg:hidden")} />
-      {/* A press beside the open sidebar folds it. The button under it does the same for a keyboard. */}
-      {open && <div className="fixed inset-0 z-20 hidden md:max-lg:block" aria-hidden="true" onClick={() => setOpenOn(null)} />}
-      <main className={cn("flex min-h-0 flex-col md:mt-2 md:flex-1 md:rounded-tl-xl md:bg-background", onList ? "max-md:order-first" : "flex-1 bg-background")}>
-        {/* From a desktop's width the sidebar has the status, and the page starts at the top of the sheet. */}
-        <div className={cn("flex items-center gap-3 px-4 py-3 md:px-6 lg:hidden", onList && "max-md:hidden")}>
-          {!bar && <Link to={current ? `/${current.id}` : "/"} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "-ml-2 md:hidden")}>‹ {current?.title ?? "Back"}</Link>}
-          <Button variant="ghost" size="sm" className="-ml-2 hidden md:max-lg:inline-flex" aria-expanded={open} onClick={() => setOpenOn(open ? null : pathname)}>Menu</Button>
-          <Status />
+    <div className="flex h-dvh flex-col bg-sidebar">
+      <header data-slot="ground" className={cn("flex h-14 shrink-0 items-center gap-3 px-4", !bar && "max-md:hidden")}>
+        <Button variant="ghost" size="sm" className="-ml-2 hidden md:max-lg:inline-flex" aria-expanded={open} onClick={() => setOpenOn(open ? null : pathname)}>Menu</Button>
+        {/* As wide as the sidebar, so that what follows starts where the sheet does. */}
+        <div className="flex items-center gap-2 pl-1 lg:w-[calc(var(--container-sidebar)-1.75rem)]">
+          <img src="/icon.svg" alt="" className="size-6.5 rounded-sm" />
+          <span className="font-display text-lg font-bold">Zention</span>
         </div>
+        <ModuleHeaderActions />
+        <Status className="ml-auto" />
+      </header>
+      <div className="flex min-h-0 flex-1 flex-col md:flex-row">
+      <Sidebar modules={modules} className={cn(!onList && "max-md:hidden", open ? "md:max-lg:fixed md:max-lg:top-14 md:max-lg:bottom-0 md:max-lg:left-0 md:max-lg:z-30 md:max-lg:bg-sidebar md:max-lg:shadow-float" : "md:max-lg:hidden")} />
+      {/* A press beside the open sidebar folds it. The button under it does the same for a keyboard. */}
+      {open && <div className="fixed inset-x-0 top-14 bottom-0 z-20 hidden md:max-lg:block" aria-hidden="true" onClick={() => setOpenOn(null)} />}
+      <main className={cn("flex min-h-0 flex-col md:flex-1 md:rounded-tl-xl md:bg-background", onList ? "max-md:order-first" : "flex-1 bg-background")}>
+        {/* On a phone a page fills the screen, with the way back in the header's place. */}
+        {!bar && (
+          <div className="flex items-center gap-3 px-4 py-3 md:hidden">
+            <Link to={current ? `/${current.id}` : "/"} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "-ml-2")}>‹ {current?.title ?? "Back"}</Link>
+            <Status />
+          </div>
+        )}
         {/* Still there under a phone's list, so that what a module shows over the screen stays. */}
         <div className={cn("min-h-0 flex-1", onList && "max-md:h-0 max-md:flex-none max-md:overflow-hidden")}>
           <Routes>
@@ -55,6 +67,7 @@ function Workspace() {
           </Routes>
         </div>
       </main>
+      </div>
       {bar && (
         <PhoneBar>
           {modules.map((m) => <PhoneBarItem key={m.id} asChild><NavLink to={`/${m.id}`} end><List aria-hidden="true" />{m.title}</NavLink></PhoneBarItem>)}
@@ -89,28 +102,25 @@ function useTabs() {
 /** The shell knows nothing of what a module lists here. */
 function Sidebar({ modules, className }: { modules: ReturnType<typeof useTabs>; className?: string }) {
   return (
-    <nav data-slot="ground" className={cn("flex min-h-0 flex-1 flex-col gap-4 overflow-auto px-3 py-4 max-md:pb-28 md:w-sidebar md:flex-none", className)} aria-label="Sidebar">
-      <div className="flex flex-wrap items-center gap-2 pr-1 pl-2">
-        <img src="/icon.svg" alt="" className="size-6.5 rounded-sm max-md:hidden" />
-        <span className="mr-auto font-display text-lg font-bold max-md:hidden">Zention</span>
-        {/* A phone's list is named for what it lists. */}
-        <h1 className="mr-auto text-3xl md:hidden">{modules[0]?.title}</h1>
-        {/* One module needs no tab: its own list is the sidebar. */}
-        {modules.length > 1 && modules.map((m) => (
-          <NavLink key={m.id} to={`/${m.id}`} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "max-md:hidden aria-[current=page]:bg-secondary aria-[current=page]:text-secondary-foreground")}>
-            {m.title}{m.status === "failed" && <small> (not working)</small>}
-          </NavLink>
-        ))}
-        <ModuleHeaderActions />
-      </div>
+    <nav data-slot="ground" className={cn("flex min-h-0 flex-1 flex-col gap-4 overflow-auto px-3 pt-2 pb-4 max-md:pb-28 md:w-sidebar md:flex-none", className)} aria-label="Sidebar">
+      {/* A phone's list is named for what it lists. */}
+      <h1 className="px-2 text-3xl md:hidden">{modules[0]?.title}</h1>
+      {/* One module needs no tab: its own list is the sidebar. */}
+      {modules.length > 1 && (
+        <div className="flex flex-wrap gap-2 max-md:hidden">
+          {modules.map((m) => (
+            <NavLink key={m.id} to={`/${m.id}`} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "aria-[current=page]:bg-secondary aria-[current=page]:text-secondary-foreground")}>
+              {m.title}{m.status === "failed" && <small> (not working)</small>}
+            </NavLink>
+          ))}
+        </div>
+      )}
       <ModuleSidebars />
       <div className="mt-auto flex flex-col gap-1 max-md:hidden"><ModuleNavItems /></div>
-      {/* On a phone it is under the name, and on a desktop at the bottom, unless the page shows it. */}
-      <div className="px-2 max-md:order-first md:max-lg:hidden lg:group-has-data-page-status:hidden"><Status /></div>
     </nav>
   );
 }
 
-function Status() {
-  return <SaveStatus {...useSyncStatus()} />;
+function Status({ className }: { className?: string }) {
+  return <SaveStatus {...useSyncStatus()} className={className} />;
 }

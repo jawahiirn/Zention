@@ -85,7 +85,7 @@ const useParts = (part: "NavItem" | "Sidebar" | "BarAction" | "HeaderAction" | "
 
 /** What modules add to the navigation. */
 export const ModuleNavItems = () => useParts("NavItem");
-/** What modules add beside the app's name. */
+/** What modules add to the header, beside the app's name. */
 export const ModuleHeaderActions = () => useParts("HeaderAction");
 /** What modules add as places in the phone's bar. */
 export const ModuleBarItems = () => useParts("BarItem");
