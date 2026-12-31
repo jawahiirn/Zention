@@ -2,8 +2,8 @@ import { chromium, expect, test, type BrowserContext, type Page, type WebSocketR
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { API, APP, NOTES } from "./ports";
 
-const API = "http://localhost:5290";
 /** Every test shares one server, so names must not repeat. */
 const unique = (name: string) => `${name} ${Math.random().toString(36).slice(2, 8)}`;
 
@@ -11,7 +11,7 @@ const unique = (name: string) => `${name} ${Math.random().toString(36).slice(2, 
 async function network(context: BrowserContext) {
   let offline = false;
   const open = new Set<WebSocketRoute>();
-  await context.routeWebSocket(/localhost:5290/, (ws) => {
+  await context.routeWebSocket(new RegExp(new URL(API).host), (ws) => {
     if (offline) return void ws.close();
     ws.connectToServer();
     open.add(ws);
@@ -47,7 +47,7 @@ const failOnErrors = (page: Page, errors: string[]) => page.on("pageerror", (e) 
 test("offline work survives closing the browser and reaches another device exactly once", async ({ browser }) => {
   const name = unique("Written offline");
   const dir = mkdtempSync(join(tmpdir(), "zention-profile-"));
-  const launch = () => chromium.launchPersistentContext(dir, { channel: process.env.BROWSER_CHANNEL ?? "chrome", baseURL: "http://localhost:5280" });
+  const launch = () => chromium.launchPersistentContext(dir, { channel: process.env.BROWSER_CHANNEL ?? "chrome", baseURL: APP });
   try {
     let context = await launch();
     let setOffline = await network(context);
@@ -170,7 +170,7 @@ test("a reply lost on the way back does not repeat the change", async ({ browser
 test("the notes module runs with only the core", async ({ page }) => {
   const errors: string[] = [];
   failOnErrors(page, errors);
-  await page.goto("http://localhost:5281/");
+  await page.goto(NOTES);
   await newNote(page, "Alone");
   await text(page).click();
   await page.keyboard.type("Works by itself");
