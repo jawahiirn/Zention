@@ -13,9 +13,10 @@ import type { Note } from "./notes-page.tsx";
 export function useNewNote() {
   const core = useCore();
   const navigate = useNavigate();
-  return async (parentId?: string) => {
+  /** `start` is what the new page's text begins with. */
+  return async (parentId?: string, start?: object[]) => {
     const result = await core.runAction<{ id: string }>("notes.create", { parentId });
-    if (result.ok) navigate(`/notes/${result.value.id}`);
+    if (result.ok) navigate(`/notes/${result.value.id}`, { state: { start } });
     else console.error(result.message);
   };
 }

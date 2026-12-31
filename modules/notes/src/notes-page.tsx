@@ -1,7 +1,7 @@
 import { useCollection } from "@zention/core";
 import { Cover, Input, Message } from "@zention/design";
 import { useState } from "react";
-import { Route, Routes, useNavigate, useParams } from "react-router";
+import { Route, Routes, useLocation, useNavigate, useParams } from "react-router";
 import { NoteEditor } from "./editor.tsx";
 import { useIdeaList } from "./idea-list.ts";
 import { PageMenu } from "./page-menu.tsx";
@@ -12,6 +12,7 @@ import { useNewNote } from "./notes-sidebar.tsx";
 import { pageTree } from "./tree.ts";
 import { IdeasPage } from "./ideas-page.tsx";
 import { TrashPage } from "./trash-page.tsx";
+import { FirstVisit } from "./first-visit.tsx";
 
 export type Note = { title: string; createdAt: number; deleted: boolean; parentId?: string | null; favourite?: boolean; cover?: string | null };
 
@@ -29,12 +30,19 @@ export function NotesPage() {
           <Route path="ideas" element={<IdeasPage />} />
           <Route path="trash" element={<TrashPage />} />
           <Route path=":noteId" element={<NotePage onDelete={setDeleted} />} />
-          <Route path="*" element={<p className="text-muted-foreground">Open a note, or start a new one.</p>} />
+          <Route path="*" element={<Nothing />} />
         </Routes>
       </section>
       <Message open={deleted !== null} onOpenChange={(open) => { if (!open) setDeleted(null); }} onUndo={undo}>{rows.find((n) => n.id === deleted)?.title || "Untitled"} moved to trash</Message>
     </div>
   );
+}
+
+/** No page is open. With none at all, this is where the first one starts. */
+function Nothing() {
+  const { rows, ready } = useCollection<Note>("items");
+  if (!ready) return null;
+  return pageTree(rows).inside(null).length ? <p className="text-muted-foreground">Open a note, or start a new one.</p> : <FirstVisit />;
 }
 
 function NotePage({ onDelete }: { onDelete: (id: string) => void }) {
@@ -70,5 +78,6 @@ function NotePage({ onDelete }: { onDelete: (id: string) => void }) {
 
 /** The page's text, with its ideas kept in the list. */
 function ListedEditor({ id }: { id: string }) {
-  return <NoteEditor id={id} onText={useIdeaList(id)} />;
+  const start = (useLocation().state as { start?: object[] } | null)?.start;
+  return <NoteEditor id={id} start={start} onText={useIdeaList(id)} />;
 }
