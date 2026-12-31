@@ -21,22 +21,22 @@ The order of steps 5 to 7 is Claude's proposal. **The full editor comes last**, 
 The split is Claude's proposal. It follows [the contract](api/contract.md). The stand-in server gets each new endpoint too, so the tests keep working. **The live app stays on "this device only" until the last part.**
 
 **In the API**
-- [ ] Refusals and limits (listed under "Sync for rows" below)
-- [ ] Tickets for the live connection
-- [ ] Open and save one page's text, with access checks
-- [ ] Tell devices when rows change
-- [ ] Close documents when someone is removed
+- [x] Refusals and limits (listed under "Sync for rows" below)
+- [x] Tickets for the live connection
+- [x] Open and save one page's text, with access checks
+- [x] Tell devices when rows change
+- [x] Close documents when someone is removed
 - [ ] Our own backup of the online database. It must be in place before real notes are stored
 
 **In this app**
-- [ ] Sync requests carry the sign-in and renew it
-- [ ] A workspace for the person: create or open it, and keep the device's data under it
-- [ ] Notes written before sign-in move into that workspace. **Claude's proposal; the owner can say otherwise**
-- [ ] Fetch changes for all collections in one request
-- [ ] Send changes and handle each answer, a refusal included
-- [ ] The clock rules
-- [ ] Sync the text inside notes, and clear it from the queue only when the server has stored it
-- [ ] Hear about changes from the server instead of asking every 3 seconds
+- [x] Sync requests carry the sign-in and renew it
+- [x] A workspace for the person: create or open it, and keep the device's data under it
+- [x] Notes written before sign-in move into that workspace. **Claude's proposal; the owner can say otherwise**
+- [x] Fetch changes for all collections in one request
+- [x] Send changes and handle each answer, a refusal included
+- [x] The clock rules
+- [x] Sync the text inside notes, and clear it from the queue only when the server has stored it
+- [x] Hear about changes from the server instead of asking every 3 seconds
 - [ ] Turn it on for the live site, after the offline tests pass against the real API
 
 Permanent delete waits until there is a trash to delete from.
@@ -87,14 +87,14 @@ On the owner's computer it is in `D:\Projects\Build\nestjs\zention-api`. It is o
 - [x] The merge rule alone, passing `api/sync-cases.json`
 - [x] Receiving changes from a device
 - [x] Sending changes to a device, in a safe order
-- [ ] Refusals and limits: `clock_ahead`, 200 ops and 1 MB per request, 64 KB per op. Bad names and stamps are refused already. Until then the server refuses a request over 100 KB, not 1 MB
+- [x] Refusals and limits: `clock_ahead`, 200 ops and 1 MB per request, 64 KB per op. Bad names and stamps are refused already.
 - [ ] Permanent delete
 
 **Sync for page text**
-- [ ] Tickets for the live connection
-- [ ] Open and save one document, with access checks
-- [ ] Tell devices when rows change
-- [ ] Close documents when someone is removed
+- [x] Tickets for the live connection
+- [x] Open and save one document, with access checks
+- [x] Tell devices when rows change
+- [x] Close documents when someone is removed
 
 **Done when** nobody can read or write another workspace's data, both projects pass the same sync cases, and this app's offline tests pass against the real API.
 

@@ -15,6 +15,19 @@ What we skipped on purpose, what does not work yet, and what nobody has checked.
 | A screen for changing the theme. The parts for it exist | milestone 5 |
 | Notes from the old app | moving old data |
 
+## Sync: not yet in the live app
+
+- Our own backup of the database. **The owner has to say where it goes**: a copy on this computer, or an online store.
+- Turning sync on: the two settings `VITE_API_URL` and `VITE_TEXT_URL`, after the backup and the offline tests.
+- The whole set of offline tests has not run against the real API.
+
+**Proposed for [the contract](api/contract.md), for the owner to agree. Both are built:** a device sends `{ "type": "store", "id" }` on a page's live connection and is answered `{ "type": "stored", "id" }` once the text is in the database. A connection closed because access ended says `access_lost`.
+
+What the app does not do yet:
+- When someone is removed from a workspace, it stops syncing and shows a problem. It does not delete the data or offer it as a file.
+- It uses the first workspace a person owns. There is no way to switch.
+- Notes written before sign-in go to the first account that signs in on that device. The old storage is kept.
+
 ## Skipped on purpose
 
 | What | Why |
@@ -43,8 +56,7 @@ More technical ones are in section 13 of [plan.md](plan.md) and section 10 of [t
 - The old app's marketing page. It is in Git under the tag `release-1.1`, in `src/app/(marketing)`. See [next.md](next.md).
 - **The old backend is down.** Its Render service `zention` puts every change to `main` online by itself, so it broke on 2026-12-29 when the new API replaced the old code there. The new code never started there (the service calls a script it does not have), so it did not touch the old database. The last working version can be put back from Render's list of deploys.
 - The API has its own copy of `api/sync-cases.json`, in its `test` folder. When the cases change here, that copy must be replaced by hand.
-- Of the 7 `server` cases in that file, 3 do not run yet: the ones for `clock_ahead`, `gone` and `would_loop`. They belong to parts that are not built.
-- The API takes at most 100 KB per request, not the 1 MB of the contract. More is refused as `too_large`. Comes with "Refusals and limits".
+- Of the 7 `server` cases in that file, 2 do not run yet: the ones for `gone` and `would_loop`. They belong to parts that are not built.
 - Workspaces deleted more than 30 days ago can no longer be restored, but they are not erased yet. See [next.md](next.md).
 - The API does not look at the header `X-Zention-Contract` yet, and never answers `app_too_old`. Needed before there is a second version of the contract.
 - Folders named `zention-profile-…` in the Windows Temp folder are left from tests and can be deleted.

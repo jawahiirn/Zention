@@ -4,7 +4,7 @@ These documents are the project's **brain**. In any session, say **"check brain"
 
 Last updated: 2027-01-01
 
-**Where things stand:** the new Zention is live at https://zention.netlify.app. It takes notes and works offline, but it has no sync: notes stay in the browser they were written in. Sign-in with Google works on the live site. **The API** has a repository of its own and is online at https://zention-api.onrender.com. Sign-in and workspaces work there; the app uses it only for sign-in. It can receive changes to rows. It also sends them to devices. **The design system is finished. Next: sync, then sign-in as its own module, then the screens.** The full editor comes last.
+**Where things stand:** the new Zention is live at https://zention.netlify.app. It takes notes and works offline, but it has no sync: notes stay in the browser they were written in. Sign-in with Google works on the live site. **The API** has a repository of its own and is online at https://zention-api.onrender.com. Sign-in, workspaces and syncing work there; the live app uses it only for sign-in. The app's syncing is built and switched off. **The design system is finished. Next: a backup of the database and turning sync on, then sign-in as its own module, then the screens.** The full editor comes last.
 
 ## Which document to open
 

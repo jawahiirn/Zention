@@ -2,6 +2,13 @@
 
 Newest first. What is still to do is in [next.md](next.md).
 
+## 2027-01-01
+
+**Sync is built, in the API and the app, and merged** (`feat/refusals-and-limits` to `feat/close-documents` in the API, `feat/sync-*` in the app). **The live app does not sync yet.** That is the last part, after the backup.
+- The API takes the contract's limits and refuses stamps too far ahead, gives tickets, saves page text, tells devices when rows change, and closes open pages when someone loses access.
+- The app signs its requests, keeps a workspace for each person, moves earlier notes into it, and syncs rows and page text the contract's way, with its clock rules.
+- Checked: 121 API tests, 61 app unit tests, 15 browser tests against the stand-in, and two browsers syncing through the real API on a computer with a test sign-in. On the online server: the ticket address answers and the live connection opens. Not checked there: syncing while signed in.
+
 ## 2026-12-31
 
 **The design system is finished** (`feat/design-system`). No screen uses the new pieces yet. It is on the live site (`main@d5cfce1`, published by the owner): the live styles are the new ones, `/notes` opens and `/api` reaches the API. Netlify says the team's credits for this billing cycle are used up and production deploys are paused.
