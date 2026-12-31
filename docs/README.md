@@ -4,7 +4,7 @@ These documents are the project's **brain**. In any session, say **"check brain"
 
 Last updated: 2026-12-31
 
-**Where things stand:** the new Zention is live at https://zention.netlify.app. It takes notes and works offline, but it has no sync: notes stay in the browser they were written in. Sign-in with Google works on the live site. **The API** has a repository of its own and is online at https://zention-api.onrender.com. Sign-in and workspaces work there; the app uses it only for sign-in. It can receive changes to rows. It also sends them to devices. **In the app, the new design comes first.** Only "a copy you hold" goes in between. The base of the design is done. "A copy you hold" has begun: the app can put all notes into one file. Next is a Settings page that saves it. **The full editor comes last**, after everything else.
+**Where things stand:** the new Zention is live at https://zention.netlify.app. It takes notes and works offline, but it has no sync: notes stay in the browser they were written in. Sign-in with Google works on the live site. **The API** has a repository of its own and is online at https://zention-api.onrender.com. Sign-in and workspaces work there; the app uses it only for sign-in. It can receive changes to rows. It also sends them to devices. **Next: sync, then the rest of the design system, then the screens.** The full editor comes last.
 
 ## Which document to open
 

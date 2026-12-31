@@ -225,7 +225,7 @@ Three layers, so a user changes a few values and everything follows:
 2. **Meaning:** shadcn's names (`background`, `foreground`, `primary`, `muted`, `accent`, `border`, `destructive`), worked out from base for light and dark.
 3. **Components:** shadcn components in `packages/design`, using layer 2 through Tailwind classes such as `bg-primary`.
 
-- Components are added there with `pnpm dlx shadcn add <name>`, only when a screen needs them. Modules import them and never add their own copies.
+- Components are added there with `pnpm dlx shadcn add <name>`. The design's own components are built before the screens (decided 2026-12-31). Modules import them and never add their own copies.
 - Modules may use only layers 2 and 3. Tailwind's own colours are removed, and `pnpm check:boundaries` rejects fixed ones. Without this, theming breaks with each new module.
 - Shades are generated from the chosen colour, with a contrast check and warning.
 - Presets, live theme editor, import and export as a file.

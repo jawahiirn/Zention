@@ -6,6 +6,8 @@ Newest first.
 
 | Date | Before | Now | Why |
 |---|---|---|---|
+| 2026-12-31 | The design comes first, then a copy of the notes; connecting to the API is step 5 | Sync first, then the rest of the design system, then the screens | the owner wants notes saved on the server, and on the device while offline |
+| 2026-12-31 | A shared component is added when a screen needs it | The design system is finished before the screens | the owner's choice, so that the screens go quickly |
 | 2026-12-31 | The full editor is milestone 3, right after the four new features | The editor comes last, after everything else is built | once the editor starts, the owner will keep going until it matches Notion, which takes time |
 | 2026-12-31 | Each part waits on its branch until the owner reviews and merges it, and the live site is published only when asked | Agents merge into `main` once the checks pass, and the live site is updated too | the owner does not want work to wait for them |
 | 2026-12-31 | Sign-in is part of the core, and its screens are in the shell | Authentication is a module of its own | the owner's choice |

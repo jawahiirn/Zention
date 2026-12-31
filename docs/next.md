@@ -4,20 +4,49 @@
 
 ## The order
 
-**The design comes first in this app.** Take the first unticked part of the first step that is not finished. The parts themselves are in the sections below.
+The owner set steps 1 to 3 on 2026-12-31. Take the first unticked part of the first step that is not finished.
 
-1. **The base of the new design:** colours, corners, fonts, sizes. Every screen uses these
-2. **A copy you hold**, the first of the four new features. It cannot wait for the whole design: clearing the browser still deletes the notes
-3. **The rest of the new design:** the disc, the layout, the screens
-4. **All ideas in one place**, then **why an idea moved**
-5. **Connect this app to the API**, so notes sync
+1. **Sync:** notes reach the server, and wait on the device while offline
+2. **Finish the design system:** tokens and shared components, not screens. It touches other files than sync, so it can run beside it
+3. **Build the screens** with it, quickly
+4. **Finish "a copy you hold"**
+5. **All ideas in one place**, then **why an idea moved**
 6. **Pages** (milestone 3 without the editor), with covers, and then **a cover that grows**
 
-**The full editor comes last**, after everything else on this page and in "After that". The owner decided this on 2026-12-31. Today's editor gets fixes only.
+The order of steps 4 to 6 is Claude's proposal. **The full editor comes last**, after everything else on this page and in "After that". The owner decided this on 2026-12-31. Today's editor gets fixes only.
 
-**The API** can go on beside steps 1 to 4, in its own repository: it has no screens. It must be finished before the syncing in step 5. The small fix in this app can be done at any time.
+## Sync (step 1)
 
-Why: nearly every feature adds screens. Built in the old look, they would be built and reviewed twice.
+The split is Claude's proposal. It follows [the contract](api/contract.md). The stand-in server gets each new endpoint too, so the tests keep working. **The live app stays on "this device only" until the last part.**
+
+**In the API**
+- [ ] Refusals and limits (listed under "Sync for rows" below)
+- [ ] Tickets for the live connection
+- [ ] Open and save one page's text, with access checks
+- [ ] Tell devices when rows change
+- [ ] Close documents when someone is removed
+- [ ] Our own backup of the online database. It must be in place before real notes are stored
+
+**In this app**
+- [ ] Sync requests carry the sign-in and renew it
+- [ ] A workspace for the person: create or open it, and keep the device's data under it
+- [ ] Notes written before sign-in move into that workspace. **Claude's proposal; the owner can say otherwise**
+- [ ] Fetch changes for all collections in one request
+- [ ] Send changes and handle each answer, a refusal included
+- [ ] The clock rules
+- [ ] Sync the text inside notes, and clear it from the queue only when the server has stored it
+- [ ] Hear about changes from the server instead of asking every 3 seconds
+- [ ] Turn it on for the live site, after the offline tests pass against the real API
+
+Permanent delete waits until there is a trash to delete from.
+
+## Also open in this app
+
+Done before this list: renewing tokens, the sign-in screen, the device list, the login pages, the Google client id and the forwarding of `/api`.
+
+- [ ] A marketing page at `/`. People who are signed in or have notes go straight to their notes. **Waiting for the owner:** its details
+- [ ] Say when a new version of the app is ready, with a button to load it
+- [ ] Publish the Google project, which is in "Testing" now, before other people sign up
 
 ## The API (milestone 2)
 
@@ -87,7 +116,7 @@ The owner decided this on 2026-12-31. Today the screens are in `apps/web/src/acc
 - [x] Browser tests run in two worktrees at once: each checkout has ports of its own and reuses no server (`fix/e2e-own-ports`)
 - [ ] `packages/core/src/data/merge.ts` drops a field named like something every object has, such as `toString`, when the row already exists. The contract allows such names, and the API keeps them
 
-## Move to the new design (steps 1 and 3)
+## Move to the new design (steps 2 and 3)
 
 The owner decided this on 2026-12-30. It is work in this app only, so it can go on beside the API. What the design is, with its links: section 8 of [plan.md](plan.md). The order is Claude's proposal.
 
@@ -99,18 +128,29 @@ The owner decided this on 2026-12-30. It is work in this app only, so it can go 
 - [x] Buttons and inputs: 48px high for touch
 - [x] A background under the mouse on everything that can be pressed. A button keeps it while its menu is open
 
-**The disc**
-- [x] The disc itself, in `packages/design`
-- [ ] The disc in the Idea block, for its four stages
-- [ ] The disc beside "Saved on this device only" and the other save messages
+**The rest of the design system (step 2)**
 
-**The layout**
+The owner wants it finished in the next pull request or phase. So it may be one pull request, even above 200 lines. The list is Claude's reading of the design system.
+
+- [x] The disc
+- [ ] The tokens still missing: five cover colours, the code font, the shadow of floating things, movement times, sidebar and page widths
+- [ ] Input with a label, help and error
+- [ ] Menu that opens from a button
+- [ ] Dialog, rising from the bottom on a phone
+- [ ] A message with "Undo"
+- [ ] Save status: the disc and its words
+- [ ] Page row
+- [ ] Phone bar
+
+Not in it: the "/" menu and the format bar (editor), and the cover drawings (pages).
+
+**The screens (step 3)**
+- [ ] The disc in the Idea block, for its four stages
+- [ ] The save status in place of today's words
 - [ ] Desktop: the sidebar on the ground, and the sheet beside it. First explain to the owner how the shell's sidebar gets the list of notes from the Notes module, since the shell must not know about notes
 - [ ] The sidebar folds away between 768 and 1024px
 - [ ] Phone: the Pages screen, and a note that fills the screen
 - [ ] Phone: the bar at the bottom
-
-**The screens**
 - [ ] Login and sign up, with a picture or video and a few words beside the form, not plain shapes
 - [ ] Signed in: Settings and Account in place of the Log in and Sign up buttons
 - [ ] The Account screen
@@ -123,11 +163,11 @@ The owner decided this on 2026-12-30. It is work in this app only, so it can go 
 
 **Done when** every screen the app has today matches the design in light and dark, on a phone and on a desktop, and changing the primary colour still changes all of them.
 
-## The four new features (steps 2, 4 and 6)
+## The four new features (steps 4 to 6)
 
 The owner agreed to all four on 2026-12-30, the copy first among them. They are drawn in the [screens](https://claude.ai/artifact/661H7zxMqNtUPFoHPg8oJz). They are work in this app only. The order of the parts is Claude's proposal.
 
-**1. A copy you hold.** It needs only the base of the new design, not the API.
+**1. A copy you hold.** Its Settings page uses the new screen from step 3.
 - [x] Make one file with all notes, in `packages/core`. It says which version of the format it is, and holds nothing about sign-in
 - [ ] A Settings page with "Your notes": save a copy, and the date of the last one. If the new Settings screen is not there yet, a plain page
 - [ ] Read a copy and list what would come back, without changing anything. A damaged file, another program's file or a newer format is refused
@@ -158,23 +198,6 @@ Risk: an idea's data is saved as one piece, so if two devices move the same idea
 - [ ] More scenes
 
 **Done when** a person can empty the browser and get every note back from their file, and the other three work offline.
-
-## Connect this app to the API (step 5)
-
-The list is in section 8 of [the contract](api/contract.md). These are still too big, and are to be split into tiny parts when we get here:
-
-- [x] Renewing the tokens without the person noticing, one tab at a time (`feat/account-client`)
-- [x] Sign-in screen that says "Starting the server" while Render wakes up (`feat/sign-in-screen`)
-- [x] See where you are signed in, and sign out one device or all the others (`feat/devices-screen`)
-- [x] Pages of their own for logging in and signing up, `/login` and `/signup` (`feat/login-pages`)
-- [ ] A marketing page at `/`, as the old app had. People who are signed in or have notes on the device go straight to their notes. **Waiting for the owner:** its details
-- [x] The Google client id, and one sign-in with a real Google account
-- [ ] Say when a new version of the app is ready, with a button to load it
-- [ ] Publish the Google project, which is in "Testing" now, before other people sign up
-- Workspaces in addresses and in the data on the device
-- The final sync messages, clock rules and permanent delete
-- Decide what happens to notes written on a device before sign-in. **This is new:** the app went live before the API, and the contract does not cover it
-- [x] Forward `/api/*` to the API in `netlify.toml`, above the rule for `/*` (`feat/api-forwarding`)
 
 ## After that
 
