@@ -3,7 +3,8 @@ import { cn } from "cn"
 
 /*
  * The drawn scenes a page can have at its top. They come with the app, so they work offline.
- * A small piece of the same drawing is the page's picture in lists.
+ * A small piece of the same drawing is the page's picture in lists. A wide box cuts off the top,
+ * so everything that matters is drawn below y = 60.
  */
 
 const POTS = [
@@ -28,7 +29,7 @@ function Plant({ x, size }: { x: number; size: number }) {
 const Balcony = () => (
   <>
     <rect width="800" height="260" className="fill-scene-sky" />
-    <circle cx="590" cy="72" r="34" className="fill-marigold" />
+    <circle cx="590" cy="98" r="26" className="fill-marigold" />
     <path d="M0 140V96h90v30h80V78h70v62h120v-36h90v36h110V88h80v34h60V70h100v70Z" className="fill-scene-far" />
     <rect y="232" width="800" height="28" className="fill-scene-ground" />
     <path d="M0 150h800" strokeWidth="8" className="stroke-scene-wood" />
@@ -51,27 +52,29 @@ const BOOKS: [x: number, height: number, width: number, colour: string][] = [
 const Shelf = () => (
   <>
     <rect width="800" height="260" className="fill-scene-wall" />
-    {[110, 214].map((y) => <rect key={y} x="40" y={y} width="720" height="10" rx="3" className="fill-scene-wood" />)}
-    {BOOKS.map(([x, height, width, colour]) => <rect key={x} x={x} y={110 - height} width={width} height={height} rx="2" className={colour} />)}
-    {BOOKS.map(([x, height, width, colour]) => <rect key={x} x={730 - x} y={214 - height} width={width} height={height} rx="2" className={colour} />)}
-    <path d="M230 110l14-44h40l14 44Z" className="fill-marigold" />
-    <circle cx="530" cy="86" r="24" className="fill-cover-lake" />
-    <Plant x={250} size={0.8} />
-    <path d="M226 180h48l-6 34h-36Z" className="fill-cover-brick" />
+    {[146, 232].map((y) => <rect key={y} x="40" y={y} width="720" height="10" rx="3" className="fill-scene-wood" />)}
+    {BOOKS.map(([x, height, width, colour]) => <rect key={x} x={x} y={146 - height} width={width} height={height} rx="2" className={colour} />)}
+    {BOOKS.map(([x, height, width, colour]) => <rect key={x} x={730 - x} y={232 - height} width={width} height={height} rx="2" className={colour} />)}
+    <path d="M230 146l14-44h40l14 44Z" className="fill-marigold" />
+    <circle cx="530" cy="122" r="24" className="fill-cover-lake" />
+    <g transform="translate(0 18)">
+      <Plant x={250} size={0.8} />
+      <path d="M226 180h48l-6 34h-36Z" className="fill-cover-brick" />
+    </g>
   </>
 )
 
 const Window = () => (
   <>
     <rect width="800" height="260" className="fill-scene-wall" />
-    <rect x="130" y="24" width="540" height="190" rx="28" className="fill-scene-sky" />
-    <circle cx="540" cy="80" r="26" className="fill-marigold" />
-    <path d="M130 160q110-70 230-10t200-20q60-20 110 10v46q0 28-28 28H158q-28 0-28-28Z" className="fill-scene-far" />
-    <path d="M130 186q140-40 270 0t270-6v6q0 28-28 28H158q-28 0-28-28Z" className="fill-cover-moss" />
-    <rect x="130" y="24" width="540" height="190" rx="28" fill="none" strokeWidth="12" className="stroke-scene-wood" />
-    <path d="M400 24v190" strokeWidth="8" className="stroke-scene-wood" />
-    <rect x="100" y="214" width="600" height="14" rx="4" className="fill-scene-wood" />
-    <path d="M190 184h38v22q0 8-8 8h-22q-8 0-8-8Z" className="fill-cover-brick" />
+    <rect x="130" y="72" width="540" height="156" rx="28" className="fill-scene-sky" />
+    <circle cx="540" cy="112" r="22" className="fill-marigold" />
+    <path d="M130 176q110-60 230-8t200-18q60-18 110 8v42q0 28-28 28H158q-28 0-28-28Z" className="fill-scene-far" />
+    <path d="M130 198q140-34 270 0t270-6v8q0 28-28 28H158q-28 0-28-28Z" className="fill-cover-moss" />
+    <rect x="130" y="72" width="540" height="156" rx="28" fill="none" strokeWidth="12" className="stroke-scene-wood" />
+    <path d="M400 72v156" strokeWidth="8" className="stroke-scene-wood" />
+    <rect x="100" y="228" width="600" height="14" rx="4" className="fill-scene-wood" />
+    <path d="M190 198h38v22q0 8-8 8h-22q-8 0-8-8Z" className="fill-cover-brick" />
   </>
 )
 

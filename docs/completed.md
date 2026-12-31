@@ -8,6 +8,8 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2027-01-01
 
+**Covers on pages** (`feat/page-covers`): every page has one of the three drawings above its title, as the design says of a page without its own picture. "Change cover" in the page menu picks another, or none. Pictures of your own are not built. Checked: build, a browser test and screenshots.
+
 **Three drawn scenes** (`feat/cover-scenes`): a balcony, a shelf and a train window, by day in light and at dusk in dark. Claude's own drawings after the design. Not on any page yet. Checked: build and a unit test.
 
 **Favourites** (`feat/favourites`): added and removed from the page menu, listed above the other pages. In a shared workspace everyone sees the same ones. Checked: build and browser tests.

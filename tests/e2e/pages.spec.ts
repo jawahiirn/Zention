@@ -71,3 +71,20 @@ test("a favourite page is listed at the top", async ({ page }) => {
   await choose("Remove from favourites");
   await expect(favourites).toHaveCount(0);
 });
+
+test("a page has a drawn cover, which can be changed or taken off", async ({ page }) => {
+  await page.goto("/");
+  await newPage(page, "Kitchen shelves");
+  const cover = page.locator("article [data-slot=cover]");
+  await expect(cover).toBeVisible();
+  const choose = async (name: string) => {
+    await page.getByRole("button", { name: "Page menu" }).click();
+    await page.getByRole("menuitem", { name: "Change cover" }).click();
+    await page.getByRole("dialog").getByRole("button", { name }).click();
+  };
+  await choose("Train window");
+  await page.reload();
+  await expect(cover).toHaveAttribute("data-scene", "window");
+  await choose("No cover");
+  await expect(cover).toHaveCount(0);
+});
