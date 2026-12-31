@@ -10,6 +10,12 @@ export function coverOf(page: { id: string; cover?: string | null }): Scene | un
   return sceneOf(page.cover) ?? SCENES[sum % SCENES.length]!.scene;
 }
 
+/** A small piece of a page's cover, for lists. A page without a cover keeps the space empty. */
+export function CoverPiece({ page }: { page: { id: string; cover?: string | null } }) {
+  const scene = coverOf(page);
+  return scene ? <Cover scene={scene} className="size-5 shrink-0 rounded-sm pointer-coarse:size-8" /> : <span className="size-5 shrink-0 pointer-coarse:size-8" />;
+}
+
 export function CoverDialog({ current, open, onOpenChange, onChoose }: { current: Scene | undefined; open: boolean; onOpenChange: (open: boolean) => void; onChoose: (cover: Scene | "none") => void }) {
   const choose = (cover: Scene | "none") => { onChoose(cover); onOpenChange(false); };
   return (

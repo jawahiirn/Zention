@@ -4,6 +4,7 @@ import { Lightbulb, Trash2 } from "lucide-react";
 import { Link, NavLink, useNavigate } from "react-router";
 import { useIdeaBackfill } from "./idea-backfill.ts";
 import { useIdeas } from "./use-ideas.ts";
+import { CoverPiece } from "./covers.tsx";
 import { PageList } from "./page-list.tsx";
 import { pageTree } from "./tree.ts";
 import type { Note } from "./notes-page.tsx";
@@ -53,7 +54,7 @@ function Favourites({ pages }: { pages: ({ id: string } & Partial<Note>)[] }) {
   return mine.length > 0 && (
     <section aria-label="Favourites">
       <h2 className="px-2 pb-1 font-sans text-xs text-muted-foreground">Favourites</h2>
-      <ul>{mine.map((p) => <li key={p.id}><PageRow link={<Link to={`/notes/${p.id}`} />}>{p.title || "Untitled"}</PageRow></li>)}</ul>
+      <ul>{mine.map((p) => <li key={p.id}><PageRow link={<Link to={`/notes/${p.id}`} />} picture={<CoverPiece page={p} />}>{p.title || "Untitled"}</PageRow></li>)}</ul>
     </section>
   );
 }

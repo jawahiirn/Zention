@@ -211,7 +211,7 @@ Milestone 3 without the editor. The split is Claude's proposal (2027-01-01). Pag
 - [x] Favourites, at the top of the list
 - [x] Three drawn scenes in `packages/design`, in light and dark
 - [x] "Change cover" in the page menu, and the cover above the title
-- [ ] A small piece of the cover beside each page in lists
+- [x] A small piece of the cover beside each page in lists
 - [ ] Search titles and text, in a panel (Ctrl K)
 
 **Not in this split, because each needs the owner:** public sharing, deleting for good, pictures of your own as covers, and page icons.
