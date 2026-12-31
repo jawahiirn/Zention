@@ -33,7 +33,10 @@ type Entry = DataStore & {
 export async function openData(opts: { name: string; server: Server | null }) {
   const { server } = opts;
   const local = await openLocalDb(opts.name);
-  const stamp = createClock(crypto.randomUUID().slice(0, 8));
+  // This device's clock, corrected by how far the server's was from it when last heard.
+  const offsetKey = `${opts.name}:clock`;
+  const stamp = createClock(crypto.randomUUID().slice(0, 8), () => Date.now() + Number(localStorage.getItem(offsetKey) ?? 0));
+  const see = (row: Row) => Object.values(row._at).forEach(stamp.see);
   const channel = new BroadcastChannel(`${opts.name}:sync`);
   const stop = new AbortController();
   const entries = new Map<string, Entry>();
@@ -74,6 +77,7 @@ export async function openData(opts: { name: string; server: Server | null }) {
         if (latest.get(next.id) === next) continue;
         if (!latest.has(next.id)) isNew.add(next.id);
         latest.set(next.id, next);
+        see(next);
         changed.add(next.id);
       }
       if (!changed.size) return;
@@ -139,10 +143,10 @@ export async function openData(opts: { name: string; server: Server | null }) {
 
   /** Sends the queue, oldest first, and does what each answer says (section 4.1 of the contract). */
   async function push() {
-    for (;;) {
+    for (let restamped = false; ; ) {
       const batch = firstBatch(await local.ops());
       if (!batch.length) return;
-      const { results } = (await server!.request("POST", "/sync/push", { ops: batch.map(([, op]) => op) })) as { results: Result[] };
+      const { results } = (await request("POST", "/sync/push", { ops: batch.map(([, op]) => op) })) as { results: Result[] };
       const answered = new Map(results.map((r) => [r.opId, r]));
       const done: IDBValidKey[] = [];
       let early = false;
@@ -159,7 +163,15 @@ export async function openData(opts: { name: string; server: Server | null }) {
         }
       }
       await local.removeOps(done);
-      if (early) throw new Error("The server says the clock of this device is ahead.");
+      if (!early) continue;
+      // The answer told us the server's time. Once is enough, unless that time was not to be had.
+      if (restamped) throw new Error("The server says the clock of this device is ahead.");
+      restamped = true;
+      stamp.reset();
+      for (const [collection, row] of await local.restampOps(stamp)) {
+        replace(collection, row.id, row);
+        channel.postMessage({ replaced: { collection, id: row.id, row } });
+      }
     }
   }
 
@@ -168,7 +180,7 @@ export async function openData(opts: { name: string; server: Server | null }) {
     for (let more = entries.size > 0; more; ) {
       const names = [...entries.keys()];
       const cursors = Object.fromEntries(await Promise.all(names.map(async (name) => [name, await local.cursor(name)] as const)));
-      const { collections } = (await server!.request("POST", "/sync/pull", { cursors })) as { collections: Record<string, Changes> };
+      const { collections } = (await request("POST", "/sync/pull", { cursors })) as { collections: Record<string, Changes> };
       more = false;
       for (const [name, { rows, next, more: rest }] of Object.entries(collections)) {
         more ||= rest;
@@ -177,6 +189,16 @@ export async function openData(opts: { name: string; server: Server | null }) {
         receive(name, rows);
         channel.postMessage({ collection: name, rows });
       }
+    }
+  }
+
+  /** A request to the server, noting how far its clock is from ours. */
+  async function request(method: string, path: string, body?: unknown) {
+    try {
+      return await server!.request(method, path, body);
+    } finally {
+      const offset = server!.clockOffset();
+      if (offset !== null) localStorage.setItem(offsetKey, String(offset));
     }
   }
 

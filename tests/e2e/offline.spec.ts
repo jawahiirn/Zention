@@ -188,6 +188,21 @@ test("a change the server refuses is replaced by the server's row, and said", as
   await expect(title(page)).toHaveValue("The server's");
 });
 
+test("a device with its clock an hour ahead is corrected, and its changes arrive", async ({ page }) => {
+  await page.clock.install({ time: Date.now() + 60 * 60_000 });
+  // The first request fails to be answered, so the first change is stamped with the wrong time.
+  let cut = true;
+  await page.route("**/sync/**", (route) => (cut ? route.abort() : route.continue()));
+  await page.goto("/notes");
+  await newNote(page, "From the future");
+  await expect(status(page)).toContainText("Offline");
+  cut = false;
+  await expect(status(page)).toHaveText("All changes synced", { timeout: 20_000 });
+  const [row] = await serverRows(idOf(page));
+  expect(row.title).toBe("From the future");
+  expect(parseInt(row._at.title, 36)).toBeLessThan(Date.now() + 60_000);
+});
+
 test("the notes module runs with only the core", async ({ page }) => {
   const errors: string[] = [];
   failOnErrors(page, errors);

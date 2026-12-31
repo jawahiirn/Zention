@@ -12,6 +12,12 @@ export class Refused extends Error {
   constructor(code: string, message: string) { super(message); this.code = code; }
 }
 
+/** How far the server's clock is from ours, going by the `X-Server-Time` of one of its answers. */
+export function offsetFrom(res: Response): number | null {
+  const time = Number(res.headers.get("x-server-time") ?? Number.NaN);
+  return Number.isFinite(time) ? time - Date.now() : null;
+}
+
 /**
  * Who is signed in on this device, and requests in their name (section 2 of docs/api/contract.md).
  *
@@ -26,6 +32,7 @@ export function createAccount({ name, apiUrl }: { name: string; apiUrl: string }
     try { return JSON.parse(localStorage.getItem(userKey) ?? "null"); } catch { return null; }
   };
   let user = read();
+  let offset: number | null = null;
 
   function setUser(next: User | null) {
     if (next) localStorage.setItem(userKey, JSON.stringify(next));
@@ -51,6 +58,7 @@ export function createAccount({ name, apiUrl }: { name: string; apiUrl: string }
       body: body === undefined ? undefined : JSON.stringify(body),
       signal: AbortSignal.timeout(15_000),
     }).catch((cause: unknown) => { throw new Unreachable("The server could not be reached.", { cause }); });
+    offset = offsetFrom(res) ?? offset;
     if (res.status >= 500) throw new Unreachable(`The server answered ${res.status}.`);
     if (res.status === 204) return undefined;
     // An answer that is not JSON came from something in between, not from the API.
@@ -85,6 +93,7 @@ export function createAccount({ name, apiUrl }: { name: string; apiUrl: string }
     user: () => user,
     subscribe: (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; },
     request,
+    clockOffset: () => offset,
 
     /** `idToken` comes from Google's sign-in button. */
     signIn: (idToken: string) => alone(async () => {

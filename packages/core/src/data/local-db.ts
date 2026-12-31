@@ -90,6 +90,32 @@ export async function openLocalDb(name: string) {
         };
       }, "strict").then(() => row);
     },
+    /**
+     * Gives every waiting op a new stamp, in the same order, and rows the same stamps for what those
+     * ops wrote. Gives back the rows that changed, each with the name of its collection.
+     */
+    restampOps: (stamp: () => string) => {
+      const changed = new Map<string, [string, Row]>();
+      return write(["rows", "ops"], (tx) => {
+        const store = tx.objectStore("ops");
+        const keys = store.getAllKeys();
+        const ops = store.getAll();
+        ops.onsuccess = () => (ops.result as Op[]).forEach((op, i) => {
+          const at = stamp();
+          store.put({ ...op, at }, keys.result[i]);
+          const rows = tx.objectStore("rows");
+          const req = rows.get([op.collection, op.key]);
+          req.onsuccess = () => {
+            const row = req.result as Row | undefined;
+            const stale = row ? Object.keys(op.fields).filter((name) => row._at[name] === op.at) : [];
+            if (!row || !stale.length) return;
+            const next = { ...row, _at: { ...row._at, ...Object.fromEntries(stale.map((name) => [name, at])) } };
+            rows.put(next, [op.collection, op.key]);
+            changed.set(`${op.collection}/${op.key}`, [op.collection, next]);
+          };
+        });
+      }, "strict").then(() => [...changed.values()]);
+    },
     removeOps: (keys: IDBValidKey[]) => write(["ops"], (tx) => keys.forEach((k) => tx.objectStore("ops").delete(k))),
     markDocDirty: (id: string) => write(["dirtyDocs"], (tx) => tx.objectStore("dirtyDocs").put({ token: crypto.randomUUID(), at: Date.now() }, id)),
     dirtyDocs: () => all<{ token: string; at: number }>("dirtyDocs"),

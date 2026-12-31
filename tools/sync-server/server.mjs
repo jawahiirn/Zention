@@ -70,6 +70,8 @@ const server = new Server({
     const send = (status, data) => {
       response.writeHead(status, {
         "content-type": "application/json",
+        "x-server-time": String(Date.now()),
+        "access-control-expose-headers": "x-server-time",
         ...(/^http:\/\/localhost:\d+$/.test(origin) && { "access-control-allow-origin": origin, "access-control-allow-headers": "content-type" }),
       });
       response.end(JSON.stringify(data));

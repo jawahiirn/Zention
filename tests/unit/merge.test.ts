@@ -26,3 +26,13 @@ test("stamps always increase, even if the computer's clock goes back", () => {
   expect([...stamps].sort()).toEqual(stamps);
   expect(new Set(stamps).size).toBe(4);
 });
+
+test("a new stamp is higher than any seen, but does not follow one far in the future", () => {
+  const clock = createClock("aaaaaaaa", () => 1_000_000);
+  const slow = createClock("bbbbbbbb", () => 1_100_000)();
+  clock.see(slow);
+  expect(clock() > slow).toBe(true);
+  const far = createClock("bbbbbbbb", () => 9_000_000)();
+  clock.see(far);
+  expect(clock() < far).toBe(true);
+});

@@ -43,13 +43,29 @@ export function applyRow(current: Row | undefined, row: Row): Row {
   return mergeRow(current, id, { fields, at: _at });
 }
 
-/** Sortable stamps: time first, then a counter, then the tab that made it. */
+/** Section 4.3 of the contract: how far ahead of the server a stamp may be. */
+const AHEAD_MS = 5 * 60_000;
+
+/**
+ * Sortable stamps: time first, then a counter, then the tab that made it. A new stamp is higher
+ * than every stamp seen, so an edit made to something on the screen always beats it.
+ */
 export function createClock(node: string, now: () => number = Date.now) {
   let time = 0;
   let count = 0;
-  return () => {
+  const next = () => {
     const t = now();
     if (t > time) { time = t; count = 0; } else count += 1;
     return `${time.toString(36).padStart(9, "0")}-${count.toString(36).padStart(4, "0")}-${node}`;
   };
+  /** Ignores a stamp too far ahead: the server would refuse ours if we went past it. */
+  next.see = (stamp: string) => {
+    const [t = 0, c = 0] = stamp.split("-", 2).map((part) => parseInt(part, 36));
+    if (t > now() + AHEAD_MS || t < time || (t === time && c <= count)) return;
+    time = t;
+    count = c;
+  };
+  /** Forgets what it has seen, for stamping again after the server said we are ahead. */
+  next.reset = () => { time = 0; count = 0; };
+  return next;
 }
