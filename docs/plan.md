@@ -18,7 +18,7 @@ It runs on Convex, Clerk and EdgeStore. The unfinished rewrite (the old `fixing-
 - The new app is built in this repository (`jawahiirn/Zention`), on the branch `new-zention`, created from `main`. **This repository is the frontend.**
 - **The API is a separate project in its own repository**, maintained on its own (3.7).
 - Only what is useful is copied over from the old code.
-- Work is done in tiny parts, each on its own branch and reviewed by the owner before merging (rules in [CLAUDE.md](../CLAUDE.md)).
+- Work is done in tiny parts, each on its own branch, merged by the agent once the checks pass (rules in [CLAUDE.md](../CLAUDE.md)).
 - `new-zention` was merged into `main` and put live on 2026-12-29, earlier than first planned ([decisions.md](decisions.md)).
 - Existing data is migrated later, as its own piece of work (section 11).
 

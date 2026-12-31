@@ -6,6 +6,7 @@ Newest first.
 
 | Date | Before | Now | Why |
 |---|---|---|---|
+| 2026-12-31 | Each part waits on its branch until the owner reviews and merges it, and the live site is published only when asked | Agents merge into `main` once the checks pass, and the live site is updated too | the owner does not want work to wait for them |
 | 2026-12-31 | Sign-in is part of the core, and its screens are in the shell | Authentication is a module of its own | the owner's choice |
 | 2026-12-30 | The API, the new design and the new features side by side | In the app, the design comes first. Only "a copy you hold" goes in between, right after the design's base | so that no screen is built and reviewed twice, while notes are protected early. *(Chosen by Claude, at the owner's request)* |
 | 2026-12-30 | The first look: a few colours and four components, and on a phone the desktop screen, stacked | The new design system, for desktop and phone | the owner's choice. The app had no design idea of its own |
@@ -53,7 +54,7 @@ Newest first.
 - The API runs on Render as a new service, beside the old backend's, and its database on Neon, both on their free plans and in Singapore. Render's own free database is deleted after 30 days. *(The owner's choice, 2026-12-29)*
 
 **How we work**
-- One tiny part per branch, pushed for review. The rules are in [CLAUDE.md](../CLAUDE.md).
+- One tiny part per branch. Once its checks pass, the agent merges it into `main` and updates the live site, without waiting. The rules are in [CLAUDE.md](../CLAUDE.md).
 
 ## Still open
 

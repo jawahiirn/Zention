@@ -1,6 +1,6 @@
 # Next
 
-**Each line with a box is one part: one branch and one short review.** A part that turns out too big is split here first. Finished parts are ticked and described in [completed.md](completed.md).
+**Each line with a box is one part: one branch and one short read.** A part that turns out too big is split here first. Finished parts are ticked and described in [completed.md](completed.md).
 
 ## The order
 

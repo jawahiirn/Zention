@@ -9,24 +9,25 @@
 **When the owner says "check brain"**, or anything like it ("check the brain", "look in the docs"), do this at once, before answering or asking:
 
 1. Read `docs/README.md`, `docs/next.md`, `docs/decisions.md` and `docs/ideas.md` again, even if you read them earlier. Another session may have changed them.
-2. Run `git fetch` and `git branch -a --no-merged main`. If a branch waiting for review changes `docs/`, read its version too and say which branch it is.
+2. Run `git fetch` and `git branch -a --no-merged main`. If a branch not merged yet changes `docs/`, read its version too and say which branch it is.
 3. Open the others if the question needs them: `docs/completed.md`, `docs/left-out.md`, `docs/plan.md`, `docs/api/contract.md`.
-4. Answer the question from them. With no question, say in a few lines where things stand, what is next, and what waits for the owner.
+4. Answer the question from them. With no question, say in a few lines where things stand, what is next, and what needs the owner.
 
 If the brain and the code disagree, trust the code, say so, and correct the brain.
 
 ## Work in tiny parts
 
-The owner reviews all code and wants each review to be quick. This applies to every agent and in every repository of the project.
+The owner reads the code and wants each part to be quick to read. This applies to every agent and in every repository of the project.
 
 1. **One part, one branch, one purpose.** Take one unticked part from `docs/next.md`. Start its branch from the latest `main`, with a name that says what it does, such as `feat/trash-screen` or `fix/quote-button`.
 2. **Keep it small:** aim for under 200 changed lines, tests included. Lock files and generated code do not count, but say they are there. If it grows past that, stop, split it, and write the new parts in `docs/next.md`.
 3. **Nothing extra.** No clean-up, renaming or fixes outside the part. Write those down as new parts.
 4. **Each part works by itself:** the checks pass, and merging it alone breaks nothing. Unfinished features stay out of sight in the app.
-5. **Push the branch and stop.** Never push to `main` or merge; the owner does that or asks for it.
-6. A part that needs another one waits until that one is merged. Parts worked on at the same time must not touch the same code.
+5. **Get it into `main` yourself. Do not wait for the owner.** Push the branch. Merge the latest `origin/main` into it and run the checks on the result. If they pass, merge it into `main` and push (from a worktree: `git push origin HEAD:main`). If a check fails or you are not sure how to settle a clash, do not merge: say what is wrong.
+6. **Then update what is live.** A push to `main` of the API goes live by itself. For a change to the app's code, publish the newest `main` deploy in Netlify (see "Good to know" in `docs/README.md`) and check the live site. If you cannot, say so.
+7. A part that needs another one waits until that one is merged. Parts worked on at the same time must not touch the same code.
 
-Finish with a short note to the owner: the link to compare the branch with `main`, what it does in one or two sentences, the number of changed lines, which file to read first, how it was checked, and anything they should decide.
+Finish with a short note to the owner: the link to the change, what it does in one or two sentences, the number of changed lines, which file to read first, how it was checked, whether it is merged and live, and anything they should decide.
 
 ## Updating the brain
 
@@ -68,6 +69,6 @@ Afterwards, tell the owner in a line or two what went where.
 - Do not shut down or change Convex, Clerk or EdgeStore. They hold the old app's data.
 - The root `.env` holds old secrets. Do not print or commit it.
 - Explain a new architecture to the owner in chat before building it.
-- Ask before creating repositories or online services, merging, publishing the live site, or deleting anything for good.
+- Ask before creating repositories or online services, or deleting anything for good.
 
 Before calling code finished: `pnpm build`, `pnpm test`, `pnpm test:e2e`.

@@ -24,8 +24,8 @@ Two longer ones hold the detail:
 ## How work gets done
 
 1. An agent takes **one tiny part** from [next.md](next.md) and works on its own branch.
-2. It pushes the branch and tells you what to look at. Aim: under 200 changed lines.
-3. You review it, then merge it or ask for changes. Only you decide what goes into `main`.
+2. When the checks pass, it merges the branch into `main` and updates the live site. It does not wait for you.
+3. It tells you what changed and what to look at. Aim: under 200 changed lines.
 
 The full rules for agents are in [CLAUDE.md](../CLAUDE.md).
 
@@ -37,7 +37,7 @@ The full rules for agents are in [CLAUDE.md](../CLAUDE.md).
 | Code of the API | the public repository `jawahiirn/Zention-NestJs`, on this computer in `D:\Projects\Build\nestjs\zention-api`. The unfinished old backend, to copy useful parts from, is its branch `old-backend` |
 | The API online | Render, free service `zention-api`. Its settings, such as the Google client id and the number of proxies, are under "Environment" there. **A push to `main` of the API goes live by itself.** The service `zention` beside it is the old backend |
 | The API's database | Neon, free project `zention-api`. The other projects there are not used by the new API |
-| Live site | Netlify, project `zention`. A push to `main` only makes a preview at https://main--zention.netlify.app. To make it live, open that deploy in Netlify and choose "Publish deploy" |
+| Live site | Netlify, project `zention`. A push to `main` only makes a preview at https://main--zention.netlify.app, so agents publish it after merging. To make it live, open that deploy in Netlify and choose "Publish deploy" |
 | Building `main` again in Netlify | open the newest `main` deploy, then Options, "Retry with latest branch commit". "Trigger deploy" fails: it looks for the old branch `develop` |
 | Going back to the old app | in Netlify, publish the deploy `main@598c6d9` |
 | Old notes, accounts and images | Convex, Clerk and EdgeStore. **Keep all three running** until the data is moved |
