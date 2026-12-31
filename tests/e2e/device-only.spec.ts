@@ -87,6 +87,20 @@ test("Settings saves a copy of the notes as a file, and says when", async ({ pag
   await expect(page.getByText(/^Last copy saved /)).toBeVisible();
 });
 
+test("Open a copy lists what would come back, and refuses another file", async ({ page }) => {
+  await page.goto("/settings");
+  const open = (contents: string) => page.getByLabel("Copy file").setInputFiles({ name: "copy.json", mimeType: "application/json", buffer: Buffer.from(contents) });
+  await open("not a copy");
+  await expect(page.getByRole("alert")).toHaveText("This file is damaged, or it is not a Zention copy.");
+  await open(JSON.stringify({ app: "zention", format: 1, madeAt: "2027-01-01T10:00:00Z", docs: {}, rows: { "notes.items": [{ id: "old-one", _at: { title: "1", createdAt: "1", deleted: "1" }, title: "From last week", createdAt: 1, deleted: false }] } }));
+  await expect(page.getByRole("dialog")).toContainText("1 note would come back");
+  await page.getByRole("button", { name: "Cancel" }).click();
+  await expect(page.getByRole("link", { name: "From last week" })).toHaveCount(0);
+  await open(JSON.stringify({ app: "zention", format: 1, madeAt: "2027-01-01T10:00:00Z", docs: {}, rows: { "notes.items": [{ id: "old-one", _at: { title: "1", createdAt: "1", deleted: "1" }, title: "From last week", createdAt: 1, deleted: false }] } }));
+  await page.getByRole("button", { name: "Bring back 1 note" }).click();
+  await expect(page.getByRole("link", { name: "From last week" })).toBeVisible();
+});
+
 test("a deleted note can be brought back with Undo", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "New note" }).click();

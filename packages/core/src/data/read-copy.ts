@@ -1,5 +1,5 @@
 import { COPY_FORMAT, type NotesCopy } from "./copy.ts";
-import type { Row } from "./merge.ts";
+import type { Fields, Row } from "./merge.ts";
 
 /** A row the file has and this device does not. */
 export type Missing = { collection: string; row: Row };
@@ -23,6 +23,21 @@ export function missingFrom(copy: NotesCopy, onDevice: readonly (readonly [colle
   const here = new Set(onDevice.map(([collection, row]) => `${collection}/${row.id}`));
   return Object.entries(copy.rows).flatMap(([collection, rows]) =>
     rows.filter((row) => row.deleted !== true && !here.has(`${collection}/${row.id}`)).map((row) => ({ collection, row })));
+}
+
+/**
+ * The changes that bring a row of a copy onto the device: each field the file has a newer stamp for,
+ * grouped by stamp. Bringing the same copy back again gives nothing.
+ */
+export function changesFor(current: Row | undefined, row: Row): { at: string; fields: Fields }[] {
+  const { id: _, _at, ...fields } = row;
+  const byStamp = new Map<string, Fields>();
+  for (const [name, value] of Object.entries(fields)) {
+    const at = _at[name];
+    if (!at || (current?._at[name] ?? "") >= at) continue;
+    byStamp.set(at, { ...byStamp.get(at), [name]: value });
+  }
+  return [...byStamp].map(([at, changed]) => ({ at, fields: changed }));
 }
 
 const isObject = (value: unknown): value is Record<string, unknown> => !!value && typeof value === "object" && !Array.isArray(value);

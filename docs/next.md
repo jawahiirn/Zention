@@ -172,8 +172,8 @@ The owner agreed to all four on 2026-12-30, the copy first among them. They are 
 - [x] Make one file with all notes, in `packages/core`. It says which version of the format it is, and holds nothing about sign-in
 - [x] A Settings page with "Your notes": save a copy, and the date of the last one. If the new Settings screen is not there yet, a plain page
 - [x] Read a copy and list what would come back, without changing anything. A damaged file, another program's file or a newer format is refused
-- [ ] Bring back what is missing. Tested by emptying the browser and restoring, and by restoring twice
-- [ ] The "Open a copy" window: the list, Cancel, and the button that brings the notes back
+- [x] Bring back what is missing. Tested by emptying the browser and restoring, and by restoring twice
+- [x] The "Open a copy" window: the list, Cancel, and the button that brings the notes back
 
 What it cannot do: a copy joins with what is there, and the newest change wins. So it brings back notes that are gone from the device, but not a note in the trash, nor words deleted from a note that still exists. The file is not encrypted, so the page must say that anyone who has it can read it.
 

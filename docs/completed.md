@@ -4,6 +4,10 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2027-01-01
 
+**The "Open a copy" window** (`feat/open-copy`): choosing a file lists what would come back; "Cancel" changes nothing, and one button brings the notes back. With this the new screens (step 4) and "a copy you hold" (step 5) are built. Checked: 64 unit tests and 20 browser tests.
+
+**Bringing back what is missing** (`feat/restore-copy`): notes in a copy that are gone from the device come back with their text, and are queued to be synced. Doing it twice adds nothing. Checked: 64 unit tests and 19 browser tests, one of which empties the browser and restores twice.
+
 **A saved copy can be read** (`feat/read-copy`): the app lists what would come back, without changing anything, and refuses a damaged file, another program's file or a newer format. Checked: build and 64 unit tests.
 
 **Login and sign up with a picture** (`feat/login-screen`): the form, and beside it on a wide screen a few words and a page as it looks in Zention. A phone shows the form only. Checked: build, tests and screenshots. Google sign-in itself was not tried.
