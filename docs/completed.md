@@ -13,6 +13,10 @@ Newest first. What is still to do is in [next.md](next.md).
 - No screen shows it yet.
 - Checked with the build, 50 unit tests and 9 browser tests, and by looking at a picture of all its states in light and dark.
 
+**The API sends changes to devices** at `POST /v1/workspaces/{ws}/sync/pull` (`feat/send-changes` in the API, section 4.2 of [the contract](api/contract.md)).
+- A device gets the rows that changed since its last visit, up to 500 per collection, and misses none, even while others are writing.
+- Checked with 109 tests against a real Postgres, 5 of them new. Not tried against the online server.
+
 **The base of the new design is on the live site** (`main@ae7a710`), published at the owner's request. Checked: the live site serves the new fonts and styles, `/login` opens, and `/api` still reaches the API.
 
 **Everything that can be pressed shows it** (`feat/design-hover`). This finishes the base of the new design.
