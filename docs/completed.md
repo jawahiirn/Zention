@@ -4,7 +4,7 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2026-12-31
 
-**The design system is finished** (`feat/design-system`). No screen uses the new pieces yet.
+**The design system is finished** (`feat/design-system`). No screen uses the new pieces yet. **In `main`, not yet on the live site** (Netlify deploy `main@d5cfce1`). Netlify also says production deploys are paused: the team's credits for this billing cycle are used up.
 - Tokens: five cover colours, the code font, the shadow of floating things, the three movement times, the sidebar and page widths, and the dimming behind a dialog (ours; the design names none). With "reduce motion" on, nothing in the app moves.
 - Components: `Field` (input with label, help and error), `DropdownMenu`, `Dialog` (rises from the bottom on a phone), `Message` with "Undo", `SaveStatus`, `PageRow` and `PhoneBar`.
 - Checked with the build, the unit and browser tests, and pictures of each in light and dark, with a mouse and as a phone. Not tried on a real phone or with a screen reader, and "reduce motion" was not looked at.
