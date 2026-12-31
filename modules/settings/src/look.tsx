@@ -19,7 +19,8 @@ export function LookSettings() {
           {THEMES.map(({ id, name }) => (
             <button key={id} type="button" aria-pressed={look.theme === id} onClick={() => change({ theme: id })} className="cursor-pointer overflow-hidden rounded-lg border text-left text-sm font-medium aria-pressed:border-2 aria-pressed:border-primary">
               {/* A small picture of the app in that theme, whatever theme is on now. */}
-              <span data-theme={id} aria-hidden="true" className="flex h-14 bg-sidebar pt-2 pl-7">
+              <span data-theme={id} aria-hidden="true" className="flex h-14 bg-sidebar pt-2">
+                <span data-slot="ground" className="w-7 shrink-0 p-1.5"><span className="block h-1.5 rounded-full bg-primary" /></span>
                 <span className="grid flex-1 content-start gap-1.5 rounded-tl-md bg-background p-2">
                   <span className="h-1.5 w-12 rounded-full bg-foreground" />
                   <span className="h-2.5 w-8 rounded-full bg-primary" />
