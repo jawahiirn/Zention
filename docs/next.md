@@ -194,7 +194,7 @@ What it cannot do: a copy joins with what is there, and the newest change wins. 
 Risk: an idea's data is saved as one piece, so if two devices move the same idea offline, one line can be lost. Decide in the first part whether each line gets a place of its own.
 
 **4. A cover that grows.** After the covers that come with the pages, and the list of ideas from feature 2.
-- [ ] One drawn scene that grows in three steps, in light and dark
+- [x] One drawn scene that grows in three steps, in light and dark
 - [ ] The step follows the stages of the page's ideas
 - [ ] The other scenes grow too
 

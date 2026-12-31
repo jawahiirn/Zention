@@ -26,7 +26,10 @@ function Plant({ x, size }: { x: number; size: number }) {
   )
 }
 
-const Balcony = () => (
+/* How far a scene has grown: just planted, grown, or ripe. */
+export type Growth = 0 | 1 | 2
+
+const Balcony = ({ growth }: { growth: Growth }) => (
   <>
     <rect width="800" height="260" className="fill-scene-sky" />
     <circle cx="590" cy="98" r="26" className="fill-marigold" />
@@ -36,7 +39,8 @@ const Balcony = () => (
     <path d={Array.from({ length: 27 }, (_, i) => `M${10 + i * 30} 150v82`).join("")} strokeWidth="4" className="stroke-scene-wood" />
     {POTS.map(({ x, pot }) => (
       <g key={x}>
-        <Plant x={x} size={1} />
+        <Plant x={x} size={growth ? 1 : 0.4} />
+        {growth === 2 && [[-18, 134], [14, 120], [20, 152]].map(([dx, y]) => <circle key={y} cx={x + dx!} cy={y} r="8" className="fill-cover-brick" />)}
         <path d={`M${x - 30} 184h60l-8 50h-44Z`} className={pot} />
         <rect x={x - 34} y="178" width="68" height="12" rx="3" className={pot} />
       </g>
@@ -91,11 +95,11 @@ export const SCENES: { scene: Scene; name: string }[] = [
 export const sceneOf = (value: unknown): Scene | undefined => SCENES.find((s) => s.scene === value)?.scene
 
 /* It fills the box it is given, keeping the bottom of the drawing in view. Screen readers skip it. */
-function Cover({ scene, className, ...props }: React.ComponentProps<"svg"> & { scene: Scene }) {
+function Cover({ scene, growth = 1, className, ...props }: React.ComponentProps<"svg"> & { scene: Scene; growth?: Growth }) {
   const Drawing = DRAWINGS[scene]
   return (
-    <svg data-slot="cover" data-scene={scene} viewBox="0 0 800 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" className={cn("block w-full", className)} {...props}>
-      <Drawing />
+    <svg data-slot="cover" data-scene={scene} data-growth={growth} viewBox="0 0 800 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" className={cn("block w-full", className)} {...props}>
+      <Drawing growth={growth} />
     </svg>
   )
 }
