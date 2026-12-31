@@ -1,5 +1,6 @@
 import { useCollection, useCore } from "@zention/core";
-import { Button, Input, buttonVariants, cn } from "@zention/design";
+import { Button, Input, Message, buttonVariants, cn } from "@zention/design";
+import { useState } from "react";
 import { NavLink, Route, Routes, useNavigate, useParams } from "react-router";
 import { NoteEditor } from "./editor.tsx";
 
@@ -9,6 +10,10 @@ export function NotesPage() {
   const core = useCore();
   const navigate = useNavigate();
   const { rows, ready } = useCollection<Note>("items");
+  // The note just deleted, while "Undo" is offered. It lives here because deleting leaves the note's page.
+  const [deleted, setDeleted] = useState<string | null>(null);
+  const { write } = useCollection<Note>("items");
+  const undo = () => { void write(deleted!, { deleted: false }); navigate(`/notes/${deleted}`); setDeleted(null); };
   const notes = rows.filter((n) => n.createdAt && !n.deleted).sort((a, b) => b.createdAt! - a.createdAt!);
 
   const create = async () => {
@@ -26,15 +31,16 @@ export function NotesPage() {
       </aside>
       <section className="overflow-auto p-4 *:mx-auto *:max-w-2xl sm:px-6 sm:py-10">
         <Routes>
-          <Route path=":noteId" element={<NotePage />} />
+          <Route path=":noteId" element={<NotePage onDelete={setDeleted} />} />
           <Route path="*" element={<p className="text-muted-foreground">Open a note, or start a new one.</p>} />
         </Routes>
       </section>
+      <Message open={deleted !== null} onOpenChange={(open) => { if (!open) setDeleted(null); }} onUndo={undo}>Note deleted</Message>
     </div>
   );
 }
 
-function NotePage() {
+function NotePage({ onDelete }: { onDelete: (id: string) => void }) {
   const id = useParams().noteId!;
   const navigate = useNavigate();
   const { rows, ready, write } = useCollection<Note>("items");
@@ -45,7 +51,7 @@ function NotePage() {
     <article key={id}>
       <div className="flex items-center gap-2">
         <Input className="h-auto flex-1 rounded-none border-0 bg-transparent p-0 font-display text-3xl font-bold shadow-none md:text-4xl md:pointer-coarse:text-4xl dark:bg-transparent" data-writing aria-label="Title" placeholder="Untitled" value={note.title ?? ""} onChange={(e) => void write(id, { title: e.target.value })} />
-        <Button variant="ghost" onClick={() => { void write(id, { deleted: true }); navigate("/notes"); }}>Delete</Button>
+        <Button variant="ghost" onClick={() => { void write(id, { deleted: true }); onDelete(id); navigate("/notes"); }}>Delete</Button>
       </div>
       <NoteEditor id={id} />
     </article>

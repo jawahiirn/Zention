@@ -51,3 +51,14 @@ test.describe("on a touch screen", () => {
     }
   });
 });
+
+test("a deleted note can be brought back with Undo", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New note" }).click();
+  await page.getByRole("textbox", { name: "Title" }).fill("Brought back");
+  await page.getByRole("button", { name: "Delete" }).click();
+  await expect(page.getByRole("link", { name: "Brought back" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(page.getByRole("textbox", { name: "Title" })).toHaveValue("Brought back");
+  await expect(page.getByRole("link", { name: "Brought back" })).toBeVisible();
+});
