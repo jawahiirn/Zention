@@ -8,11 +8,11 @@ import { deviceProvider } from "./device-provider.ts";
 import { IdeaIdsPlugin } from "./ideas.ts";
 
 /** `onText` is told what the page says once it is open, and after every change. */
-export function NoteEditor({ id, onText }: { id: string; onText?: (value: unknown[]) => void }) {
+export function NoteEditor({ id, onText, start }: { id: string; onText?: (value: unknown[]) => void; start?: object[] }) {
   const doc = useDoc(id);
   const blocks = useBlocks();
   // A new set of blocks means a new editor. The text lives in the document, so nothing is lost.
-  return doc ? <Editor key={blocks.map((b) => b.type).join()} doc={doc} blocks={blocks} onText={onText} /> : null;
+  return doc ? <Editor key={blocks.map((b) => b.type).join()} doc={doc} blocks={blocks} onText={onText} start={start} /> : null;
 }
 
 /** Turns a block from any module into something this editor can show. */
@@ -46,7 +46,7 @@ export const createPlugins = (blocks: BlockDef[], doc: Pick<OpenDoc, "ydoc">) =>
 
 const TEXT = "min-h-[50vh] font-reading text-[1.0625rem] leading-7 outline-none [&_blockquote]:my-2 [&_blockquote]:border-l-3 [&_blockquote]:border-primary [&_blockquote]:pl-4 [&_h1]:mt-6 [&_h1]:text-2xl [&_h2]:mt-5 [&_h2]:text-xl [&_h3]:mt-4 [&_h3]:text-lg";
 
-function Editor({ doc, blocks, onText }: { doc: OpenDoc; blocks: BlockDef[]; onText?: (value: unknown[]) => void }) {
+function Editor({ doc, blocks, onText, start }: { doc: OpenDoc; blocks: BlockDef[]; onText?: (value: unknown[]) => void; start?: object[] }) {
   const [ready, setReady] = useState(false);
   const plugins = useMemo(() => createPlugins(blocks, doc), [blocks, doc]);
   const editor = usePlateEditor({ plugins, skipInitialization: true }, [plugins]);
@@ -60,7 +60,12 @@ function Editor({ doc, blocks, onText }: { doc: OpenDoc; blocks: BlockDef[]; onT
     return () => { current = false; editor.getApi(YjsPlugin).yjs.destroy(); setReady(false); };
   }, [editor, doc.id]);
 
-  useEffect(() => { if (ready) onText?.(editor.children); }, [ready]);
+  // A page started from a starter gets its first blocks once, and only while it is still empty.
+  useEffect(() => {
+    if (!ready) return;
+    if (start && editor.api.string([]) === "" && editor.children.length < 2) editor.tf.insertNodes(structuredClone(start) as never, { at: [0] });
+    onText?.(editor.children);
+  }, [ready]);
 
   const insert = (type: string, data?: Record<string, unknown>) => {
     // Plate keeps paragraphs inside a quote. Bare text there gets rebuilt, which loses the cursor.
