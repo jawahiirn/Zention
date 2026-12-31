@@ -1,7 +1,8 @@
+import * as Y from "yjs";
 import { createCollection, type Collection, type NonSingleResult, type SyncConfig } from "@tanstack/db";
 import { Refused, Unreachable } from "../session.ts";
-import { makeCopy } from "./copy.ts";
-import { missingFrom, readCopy } from "./read-copy.ts";
+import { makeCopy, type NotesCopy } from "./copy.ts";
+import { changesFor, missingFrom, readCopy } from "./read-copy.ts";
 import { createDocs } from "./docs.ts";
 import { openLocalDb } from "./local-db.ts";
 import { applyOp, applyRow, createClock, type Fields, type Op, type Row } from "./merge.ts";
@@ -116,6 +117,34 @@ export async function openData(opts: { name: string; server: Server | null }) {
       (e) => sync.fail(e),
     );
     return entry;
+  }
+
+  /**
+   * Brings back what a copy has and this device does not. It joins with what is here, newest change
+   * first, and is queued like any other change, so it is sent too. Safe to do twice.
+   */
+  async function restoreCopy(copy: NotesCopy) {
+    const here = new Map((await local.allRows()).map(([collection, row]) => [`${collection}/${row.id}`, row]));
+    // Rows before text: the server takes the text of a page only when it knows the page.
+    for (const [collection, rows] of Object.entries(copy.rows)) {
+      for (const row of rows) {
+        for (const { at, fields } of changesFor(here.get(`${collection}/${row.id}`), row)) {
+          const op: Op = { opId: crypto.randomUUID(), collection, key: row.id, fields, at };
+          await local.saveOp(op);
+          entries.get(collection)?.show([(get) => applyOp(get(row.id), op)]);
+          channel.postMessage({ op });
+        }
+      }
+    }
+    for (const [id, update] of Object.entries(copy.docs)) {
+      const doc = docs.open(id);
+      try {
+        await doc.ready;
+        // Text already here changes nothing. New text is saved, shown and queued like typing.
+        Y.applyUpdate(doc.ydoc, Uint8Array.from(atob(update), (c) => c.charCodeAt(0)));
+      } finally { doc.release(); }
+    }
+    poke();
   }
 
   // --- sync: exactly one tab talks to the server at a time ---
@@ -248,6 +277,7 @@ export async function openData(opts: { name: string; server: Server | null }) {
     collection,
     openDoc: docs.open,
     makeCopy: () => makeCopy(opts.name, local),
+    restoreCopy,
     readCopy: async (text: string) => {
       const copy = readCopy(text);
       return { copy, missing: missingFrom(copy, await local.allRows()) };
