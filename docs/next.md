@@ -187,7 +187,7 @@ What it cannot do: a copy joins with what is there, and the newest change wins. 
 - [x] Change the stage on the Ideas page, if it is
 
 **3. Why an idea moved.** After the first two parts of feature 2.
-- [ ] One optional line, "What changed?", when the stage changes
+- [x] One optional line, "What changed?", when the stage changes
 - [ ] The history of those lines on the idea
 - [ ] The latest line on the Ideas page
 

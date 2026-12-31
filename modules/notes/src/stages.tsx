@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { Badge, Button, Disc, DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger, type DiscState } from "@zention/design";
 
 export const STAGES = ["Spark", "Shaping", "Doing", "Done"] as const;
@@ -12,8 +13,10 @@ export const StageDisc = ({ stage }: { stage: Stage }) => <Disc state={DISCS[sta
 
 /** The stage of one idea. Press it to choose any other, forward or back. In a list the disc is enough. */
 export function StageMenu({ stage, onChange, label = `Stage: ${stage}. Change stage`, discOnly }: { stage: Stage; onChange: (stage: Stage) => void; label?: string; discOnly?: boolean }) {
+  // After a change, the line that asks why takes the cursor, so it does not go back to the button.
+  const changed = useRef(false);
   return (
-    <DropdownMenu>
+    <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         {discOnly ? (
           <Button variant="ghost" size="icon" className="shrink-0" aria-label={label}><StageDisc stage={stage} /></Button>
@@ -26,8 +29,8 @@ export function StageMenu({ stage, onChange, label = `Stage: ${stage}. Change st
           </Badge>
         )}
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" aria-label="Stage">
-        <DropdownMenuRadioGroup value={stage} onValueChange={(next) => { if (next !== stage) onChange(stageOf(next)); }}>
+      <DropdownMenuContent align="start" aria-label="Stage" onCloseAutoFocus={(e) => { if (changed.current) e.preventDefault(); changed.current = false; }}>
+        <DropdownMenuRadioGroup value={stage} onValueChange={(next) => { if (next !== stage) { changed.current = true; onChange(stageOf(next)); } }}>
           {STAGES.map((s) => <DropdownMenuRadioItem key={s} value={s}><StageDisc stage={s} />{s}</DropdownMenuRadioItem>)}
         </DropdownMenuRadioGroup>
       </DropdownMenuContent>

@@ -4,6 +4,7 @@ import { Button } from "@zention/design";
 import { StageMenu, stageOf, type Stage } from "./stages.tsx";
 import { useChangeStage } from "./use-change-stage.ts";
 import { useIdeas } from "./use-ideas.ts";
+import { WhyLine } from "./why-line.tsx";
 
 // What is being worked on comes first.
 const ORDER: Stage[] = ["Doing", "Shaping", "Spark", "Done"];
@@ -13,6 +14,8 @@ export function IdeasPage() {
   const { ideas, ready } = useIdeas();
   const [showDone, setShowDone] = useState(false);
   const changeStage = useChangeStage();
+  // The idea that just moved. It is kept here, since its row moves to another stage.
+  const [asking, setAsking] = useState<{ id: string; stage: Stage } | null>(null);
   if (!ready) return null;
   const done = ideas.filter((i) => stageOf(i.stage) === "Done").length;
 
@@ -20,7 +23,7 @@ export function IdeasPage() {
     <article className="flex flex-col gap-6">
       <h1 className="text-3xl font-bold md:text-4xl">Ideas</h1>
       {!ideas.length && <p className="text-muted-foreground">Add an idea block to a page, and it is listed here.</p>}
-      {ORDER.filter((stage) => stage !== "Done" || showDone).map((stage) => {
+      {ORDER.filter((stage) => stage !== "Done" || showDone || asking?.stage === "Done").map((stage) => {
         const mine = ideas.filter((i) => stageOf(i.stage) === stage);
         return mine.length > 0 && (
           <section key={stage} aria-label={stage}>
@@ -28,11 +31,14 @@ export function IdeasPage() {
             <ul className="divide-y">
               {mine.map((idea) => (
                 <li key={idea.id} className="flex items-start gap-3 py-3">
-                  <StageMenu discOnly stage={stage} label={`Stage of ${idea.text}. Change stage`} onChange={(next) => void changeStage(idea, next)} />
-                  <Link to={`/notes/${idea.noteId}`} className="min-w-0 flex-1 rounded-md hover:bg-accent active:bg-accent pointer-coarse:min-h-11">
-                    <span className="block wrap-anywhere">{idea.text}</span>
-                    <span className="block truncate text-xs text-muted-foreground">{idea.pageTitle}</span>
-                  </Link>
+                  <StageMenu discOnly stage={stage} label={`Stage of ${idea.text}. Change stage`} onChange={(next) => void changeStage(idea, next).then(() => setAsking({ id: idea.id, stage: next }))} />
+                  <div className="min-w-0 flex-1">
+                    <Link to={`/notes/${idea.noteId}`} className="block rounded-md hover:bg-accent active:bg-accent pointer-coarse:min-h-11">
+                      <span className="block wrap-anywhere">{idea.text}</span>
+                      <span className="block truncate text-xs text-muted-foreground">{idea.pageTitle}</span>
+                    </Link>
+                    {asking?.id === idea.id && <WhyLine key={asking.stage} ideaId={idea.id} stage={asking.stage} onDone={() => setAsking(null)} />}
+                  </div>
                 </li>
               ))}
             </ul>
