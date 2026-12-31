@@ -2,6 +2,10 @@
 
 Newest first. What is still to do is in [next.md](next.md).
 
+## 2027-01-01, after the owner's remarks on the drawings
+
+**Darker sidebars** (`fix/darker-sidebars`): every theme but pine has a deep, quiet ground, in light and dark, and its bright colour is only in small things. The drawings and the design system were changed first. Checked: contrast of every text pair, build, unit and browser tests.
+
 ## 2027-01-01, matching the drawings
 
 The sidebar, the full-width cover, the first-visit screen, the phone's Pages, Search and You, the eight colour themes, the look settings and drawn page icons. Checked with the build, unit and browser tests, and screenshots at desktop and phone width beside the drawings. Comparing them found two faults, both fixed: a theme did not reach the sheet, and the wide cover cropped its drawing.

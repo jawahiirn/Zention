@@ -235,7 +235,7 @@ Three layers, so a user changes a few values and everything follows:
 ### The design (Decided 2026-12-30)
 
 - **The rules**, with every colour, size and component: [Zention design system](https://claude.ai/artifact/Uf6wb8dQdpfrQEB3BTPvuW). Read it before changing how anything looks.
-- **The screens**, 16 for desktop and 15 for the phone: [Zention screens](https://claude.ai/artifact/661H7zxMqNtUPFoHPg8oJz). Its four new features are agreed, and their parts are in [next.md](next.md). Its colour themes are still an idea; see [ideas.md](ideas.md).
+- **The screens**, 16 for desktop and 15 for the phone: [Zention screens](https://claude.ai/artifact/661H7zxMqNtUPFoHPg8oJz). Its four new features are agreed, and their parts are in [next.md](next.md). Its eight colour themes are built.
 - Both links open only for the owner and for Claude sessions connected to the owner's account. If you cannot open them, ask; do not guess.
 
 In short:
