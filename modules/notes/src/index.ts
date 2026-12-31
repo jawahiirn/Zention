@@ -2,7 +2,7 @@ import { defineModule } from "@zention/core";
 import { createNote } from "./actions.ts";
 import { IdeaBlock } from "./idea-block.tsx";
 import { NotesPage } from "./notes-page.tsx";
-import { NotesSidebar } from "./notes-sidebar.tsx";
+import { NewNoteInBar, NotesSidebar } from "./notes-sidebar.tsx";
 
 export default defineModule({
   id: "notes",
@@ -10,6 +10,7 @@ export default defineModule({
   coreVersion: 1,
   Page: NotesPage,
   Sidebar: NotesSidebar,
+  BarAction: NewNoteInBar,
   collections: [{ name: "items" }],
   blocks: [{ type: "notes.idea", label: "Idea", initial: { stage: "Spark" }, View: IdeaBlock }],
   actions: [createNote],

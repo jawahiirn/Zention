@@ -31,6 +31,8 @@ export type ModuleDef = {
   routes?: Record<string, ComponentType>;
   /** The module's own part of the sidebar, such as its list of pages. The shell only gives it a place. */
   Sidebar?: ComponentType;
+  /** On a phone, in the bar under the list: the one thing the module starts. */
+  BarAction?: ComponentType;
   /** Shown at the end of the navigation. */
   NavItem?: ComponentType;
   collections?: CollectionDef[];

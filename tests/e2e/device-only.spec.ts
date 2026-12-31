@@ -43,12 +43,19 @@ test.describe("on a touch screen", () => {
 
   test("buttons are 48px high", async ({ page }) => {
     await page.goto("/");
+    const tall = async (...names: (string | RegExp)[]) => {
+      for (const name of names) {
+        const box = await page.getByRole("button", { name, exact: true }).boundingBox();
+        expect(box!.height, String(name)).toBeGreaterThanOrEqual(48);
+      }
+    };
+    // The list: the new note starts from the bar at the bottom. The note then fills the screen.
+    await tall("New note");
     await page.getByRole("button", { name: "New note" }).tap();
     await page.getByRole("button", { name: "Idea" }).tap();
-    for (const name of ["New note", "Delete", "Idea", /^Stage:/]) {
-      const box = await page.getByRole("button", { name, exact: true }).boundingBox();
-      expect(box!.height, String(name)).toBeGreaterThanOrEqual(48);
-    }
+    await tall("Delete", "Idea", /^Stage:/);
+    await page.getByRole("link", { name: "‹ Notes" }).tap();
+    await expect(page.getByRole("link", { name: "Untitled" })).toBeVisible();
   });
 });
 

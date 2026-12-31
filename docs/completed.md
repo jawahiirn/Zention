@@ -4,6 +4,8 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2027-01-01
 
+**The phone screens** (`feat/phone-screens`): the list fills the screen with a bar at the bottom, and a note fills the screen with a way back. Search and "You" in the bar come with their own screens. Checked: build, 62 unit tests, 16 browser tests, and screenshots at phone width. Not tried on a real phone.
+
 **The new desktop layout** (`feat/sidebar`): the sidebar on the ground and the page on the sheet. A module hands the shell its own sidebar section, so the shell still knows nothing about notes. Checked: build, 62 unit tests, 16 browser tests, and screenshots at desktop and phone width.
 
 **First parts of the new screens** (`feat/save-status`, `feat/idea-disc`, `feat/undo-delete`): the save status has the disc, an idea's stage shows how full it is, and a deleted note can be brought back with "Undo". Checked: build, 62 unit tests, 16 browser tests. Merged; not yet published or looked at on the live site.
