@@ -1,6 +1,7 @@
 /* The eight colour themes of the drawings, with their values. A theme is picked with data-theme.
+   It is named twice in a selector, so that it wins over the plain look on :root.
    The ground behind the sheet (data-slot="ground") has its own: in all but pine it is a deep colour. */
-[data-theme="pine"] {
+[data-theme="pine"][data-theme] {
   --sidebar: light-dark(#e3ebe9, #0b0e0d);
   --accent-foreground: var(--foreground);
   --popover-foreground: var(--foreground);
@@ -40,7 +41,7 @@
   --destructive: light-dark(#a33327, #f0a197);
   --destructive-foreground: light-dark(#ffffff, #070908);
 }
-[data-theme="burgundy"] {
+[data-theme="burgundy"][data-theme] {
   --sidebar: light-dark(#6b1230, #27030d);
   --accent-foreground: var(--foreground);
   --popover-foreground: var(--foreground);
@@ -80,7 +81,7 @@
   --destructive: light-dark(#ffd0c9, #ffd0c9);
   --destructive-foreground: light-dark(#000000, #000000);
 }
-[data-theme="indigo"] {
+[data-theme="indigo"][data-theme] {
   --sidebar: light-dark(#3a3fa8, #121442);
   --accent-foreground: var(--foreground);
   --popover-foreground: var(--foreground);
@@ -120,7 +121,7 @@
   --destructive: light-dark(#ffd0c9, #ffd0c9);
   --destructive-foreground: light-dark(#000000, #000000);
 }
-[data-theme="tangerine"] {
+[data-theme="tangerine"][data-theme] {
   --sidebar: light-dark(#b03f0a, #461401);
   --accent-foreground: var(--foreground);
   --popover-foreground: var(--foreground);
@@ -160,7 +161,7 @@
   --destructive: light-dark(#ffd0c9, #ffd0c9);
   --destructive-foreground: light-dark(#000000, #000000);
 }
-[data-theme="bubblegum"] {
+[data-theme="bubblegum"][data-theme] {
   --sidebar: light-dark(#f8bfd8, #39041f);
   --accent-foreground: var(--foreground);
   --popover-foreground: var(--foreground);
@@ -200,7 +201,7 @@
   --destructive: light-dark(#a33327, #ffd0c9);
   --destructive-foreground: light-dark(#ffffff, #000000);
 }
-[data-theme="ocean"] {
+[data-theme="ocean"][data-theme] {
   --sidebar: light-dark(#0a4d68, #011a26);
   --accent-foreground: var(--foreground);
   --popover-foreground: var(--foreground);
@@ -240,7 +241,7 @@
   --destructive: light-dark(#ffd0c9, #ffd0c9);
   --destructive-foreground: light-dark(#000000, #000000);
 }
-[data-theme="grape"] {
+[data-theme="grape"][data-theme] {
   --sidebar: light-dark(#4b2282, #190732);
   --accent-foreground: var(--foreground);
   --popover-foreground: var(--foreground);
@@ -280,7 +281,7 @@
   --destructive: light-dark(#ffd0c9, #ffd0c9);
   --destructive-foreground: light-dark(#000000, #000000);
 }
-[data-theme="sunny"] {
+[data-theme="sunny"][data-theme] {
   --sidebar: light-dark(#f5c542, #241600);
   --accent-foreground: var(--foreground);
   --popover-foreground: var(--foreground);

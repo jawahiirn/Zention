@@ -3,16 +3,16 @@ import { cn } from "cn"
 
 /*
  * The drawn scenes a page can have at its top. They come with the app, so they work offline.
- * A small piece of the same drawing is the page's picture in lists. A wide box cuts off the top,
- * so everything that matters is drawn below y = 60.
+ * A scene is 800 wide and repeats to both sides, so that a wide cover shows more of it and never a
+ * bigger piece. A wide box cuts off the top, so everything that matters is drawn below y = 60.
  */
 
 const POTS = [
-  { x: 120, pot: "fill-cover-brick" },
-  { x: 260, pot: "fill-cover-lake" },
+  { x: 80, pot: "fill-cover-brick" },
+  { x: 240, pot: "fill-cover-lake" },
   { x: 400, pot: "fill-marigold" },
-  { x: 540, pot: "fill-cover-brick" },
-  { x: 680, pot: "fill-cover-plum" },
+  { x: 560, pot: "fill-cover-brick" },
+  { x: 720, pot: "fill-cover-plum" },
 ]
 
 /* Leaves fanning up from a pot, whose rim is at y = 180. */
@@ -29,14 +29,17 @@ function Plant({ x, size }: { x: number; size: number }) {
 /* How far a scene has grown: just planted, grown, or ripe. */
 export type Growth = 0 | 1 | 2
 
-const Balcony = ({ growth }: { growth: Growth }) => (
+/* `beside` is a repeat to one side: there is only one sun. */
+type Drawing = { growth: Growth; beside?: boolean }
+
+const Balcony = ({ growth, beside }: Drawing) => (
   <>
-    <rect width="800" height="260" className="fill-scene-sky" />
-    <circle cx="590" cy="98" r="26" className="fill-marigold" />
+    <rect y="-300" width="800" height="560" className="fill-scene-sky" />
+    {!beside && <circle cx="590" cy="98" r="26" className="fill-marigold" />}
     <path d="M0 140V96h90v30h80V78h70v62h120v-36h90v36h110V88h80v34h60V70h100v70Z" className="fill-scene-far" />
     <rect y="232" width="800" height="28" className="fill-scene-ground" />
     <path d="M0 150h800" strokeWidth="8" className="stroke-scene-wood" />
-    <path d={Array.from({ length: 27 }, (_, i) => `M${10 + i * 30} 150v82`).join("")} strokeWidth="4" className="stroke-scene-wood" />
+    <path d={Array.from({ length: 25 }, (_, i) => `M${16 + i * 32} 150v82`).join("")} strokeWidth="4" className="stroke-scene-wood" />
     {POTS.map(({ x, pot }) => (
       <g key={x}>
         <Plant x={x} size={growth ? 1 : 0.4} />
@@ -53,10 +56,10 @@ const BOOKS: [x: number, height: number, width: number, colour: string][] = [
   [360, 66, 24, "fill-cover-plum"], [388, 74, 18, "fill-cover-moss"], [410, 54, 28, "fill-cover-lake"], [640, 72, 20, "fill-cover-brick"], [664, 64, 26, "fill-cover-pine"],
 ]
 
-const Shelf = ({ growth }: { growth: Growth }) => (
+const Shelf = ({ growth }: Drawing) => (
   <>
-    <rect width="800" height="260" className="fill-scene-wall" />
-    {[146, 232].map((y) => <rect key={y} x="40" y={y} width="720" height="10" rx="3" className="fill-scene-wood" />)}
+    <rect y="-300" width="800" height="560" className="fill-scene-wall" />
+    {[146, 232].map((y) => <rect key={y} y={y} width="800" height="10" className="fill-scene-wood" />)}
     {BOOKS.slice(0, growth ? undefined : 3).map(([x, height, width, colour]) => <rect key={x} x={x} y={146 - height} width={width} height={height} rx="2" className={colour} />)}
     {BOOKS.slice(0, growth ? undefined : 3).map(([x, height, width, colour]) => <rect key={x} x={730 - x} y={232 - height} width={width} height={height} rx="2" className={colour} />)}
     {growth === 2 && <circle cx="264" cy="112" r="44" className="fill-marigold opacity-30" />}
@@ -70,9 +73,9 @@ const Shelf = ({ growth }: { growth: Growth }) => (
   </>
 )
 
-const Window = ({ growth }: { growth: Growth }) => (
+const Window = ({ growth }: Drawing) => (
   <>
-    <rect width="800" height="260" className="fill-scene-wall" />
+    <rect y="-300" width="800" height="560" className="fill-scene-wall" />
     <rect x="130" y="72" width="540" height="156" rx="28" className="fill-scene-sky" />
     <circle cx="540" cy={growth ? 112 : 168} r="22" className="fill-marigold" />
     <path d="M130 176q110-60 230-8t200-18q60-18 110 8v42q0 28-28 28H158q-28 0-28-28Z" className="fill-scene-far" />
@@ -108,8 +111,8 @@ export const sceneOf = (value: unknown): Scene | undefined => SCENES.find((s) =>
 function Cover({ scene, growth = 1, className, ...props }: React.ComponentProps<"svg"> & { scene: Scene; growth?: Growth }) {
   const Drawing = DRAWINGS[scene]
   return (
-    <svg data-slot="cover" data-scene={scene} data-growth={growth} viewBox="0 0 800 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" className={cn("block w-full", className)} {...props}>
-      <Drawing growth={growth} />
+    <svg data-slot="cover" data-scene={scene} data-growth={growth} viewBox="0 60 800 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" className={cn("block w-full", className)} {...props}>
+      {[-800, 0, 800].map((x) => <g key={x} transform={`translate(${x} 0)`}><Drawing growth={growth} beside={x !== 0} /></g>)}
     </svg>
   )
 }

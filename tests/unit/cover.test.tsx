@@ -14,8 +14,8 @@ test("every scene draws, and a name this app does not know is no scene", () => {
 test("the balcony grows: small plants first, and ripe fruit at the end", () => {
   const draw = (growth: 0 | 1 | 2) => render(<Cover scene="balcony" growth={growth} />).container.innerHTML;
   expect(draw(0)).toContain("scale(0.4)");
-  expect(draw(1).match(/<circle/g)).toHaveLength(1); // the sun
-  expect(draw(2).match(/<circle/g)).toHaveLength(16);
+  expect(draw(1).match(/<circle/g)).toHaveLength(1); // the sun, once, however wide the scene is repeated
+  expect(draw(2).match(/<circle/g)).toHaveLength(46); // and three fruit on each pot of the three repeats
 });
 
 test("every scene has three different steps", () => {
