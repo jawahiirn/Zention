@@ -5,6 +5,7 @@ import { Button } from "@zention/design";
 import { Plate, PlateContent, PlateElement, createPlatePlugin, usePlateEditor, type PlateElementProps } from "platejs/react";
 import { useEffect, useMemo, useState } from "react";
 import { deviceProvider } from "./device-provider.ts";
+import { IdeaIdsPlugin } from "./ideas.ts";
 
 export function NoteEditor({ id }: { id: string }) {
   const doc = useDoc(id);
@@ -38,6 +39,7 @@ export const createPlugins = (blocks: BlockDef[], doc: Pick<OpenDoc, "ydoc">) =>
   BasicBlocksPlugin,
   BasicMarksPlugin,
   ...blocks.map(toPlugin),
+  IdeaIdsPlugin,
   YjsPlugin.configure({ options: { ydoc: doc.ydoc, providers: [deviceProvider(doc.ydoc)], cursors: null } }),
 ];
 
