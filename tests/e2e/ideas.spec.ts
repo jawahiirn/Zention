@@ -52,7 +52,9 @@ test("a stage changed on the Ideas page is changed in the page too", async ({ pa
   await page.getByRole("menuitemradio", { name: "Doing" }).click();
   await expect(page.getByRole("region", { name: "Doing" })).toContainText("Herbs by the door");
   await expect(page.getByRole("textbox", { name: "What changed?" })).toBeFocused();
-  await page.keyboard.press("Escape");
+  await page.keyboard.type("Bought the seeds");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("region", { name: "Doing" })).toContainText("Bought the seeds");
   await page.reload();
   await page.getByRole("link", { name: /Herbs by the door/ }).click();
   await expect(page.getByRole("button", { name: /^Stage:/ })).toHaveText("Doing");

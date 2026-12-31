@@ -4,7 +4,7 @@ import { Button } from "@zention/design";
 import { StageMenu, stageOf, type Stage } from "./stages.tsx";
 import { useChangeStage } from "./use-change-stage.ts";
 import { useIdeas } from "./use-ideas.ts";
-import { History, WhyLine } from "./why-line.tsx";
+import { History, useMoves, WhyLine } from "./why-line.tsx";
 
 // What is being worked on comes first.
 const ORDER: Stage[] = ["Doing", "Shaping", "Spark", "Done"];
@@ -14,6 +14,7 @@ export function IdeasPage() {
   const { ideas, ready } = useIdeas();
   const [showDone, setShowDone] = useState(false);
   const changeStage = useChangeStage();
+  const moves = useMoves(); // newest first
   // The idea that just moved. It is kept here, since its row moves to another stage.
   const [asking, setAsking] = useState<{ id: string; stage: Stage } | null>(null);
   if (!ready) return null;
@@ -37,6 +38,7 @@ export function IdeasPage() {
                   <div className="min-w-0 flex-1">
                     <Link to={`/notes/${idea.noteId}`} className="block rounded-md hover:bg-accent active:bg-accent pointer-coarse:min-h-11">
                       <span className="block wrap-anywhere">{idea.text}</span>
+                        <LatestLine line={moves.find((m) => m.ideaId === idea.id)?.line} />
                       <span className="block truncate text-xs text-muted-foreground">{idea.pageTitle}</span>
                     </Link>
                     {asking?.id === idea.id && <WhyLine key={asking.stage} ideaId={idea.id} stage={asking.stage} onDone={() => setAsking(null)} />}
@@ -51,3 +53,6 @@ export function IdeasPage() {
     </article>
   );
 }
+
+/** Why the idea last moved, if someone said. */
+const LatestLine = ({ line }: { line?: string }) => line ? <span className="block text-sm wrap-anywhere text-muted-foreground">{line}</span> : null;

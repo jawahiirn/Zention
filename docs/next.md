@@ -189,7 +189,7 @@ What it cannot do: a copy joins with what is there, and the newest change wins. 
 **3. Why an idea moved.** After the first two parts of feature 2.
 - [x] One optional line, "What changed?", when the stage changes
 - [x] The history of those lines on the idea
-- [ ] The latest line on the Ideas page
+- [x] The latest line on the Ideas page
 
 Risk: an idea's data is saved as one piece, so if two devices move the same idea offline, one line can be lost. Decide in the first part whether each line gets a place of its own.
 
