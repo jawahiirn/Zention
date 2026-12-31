@@ -1,35 +1,21 @@
-import { useCollection, useCore } from "@zention/core";
-import { Button, Input, Message, buttonVariants, cn } from "@zention/design";
+import { useCollection } from "@zention/core";
+import { Button, Input, Message } from "@zention/design";
 import { useState } from "react";
-import { NavLink, Route, Routes, useNavigate, useParams } from "react-router";
+import { Route, Routes, useNavigate, useParams } from "react-router";
 import { NoteEditor } from "./editor.tsx";
 
-type Note = { title: string; createdAt: number; deleted: boolean };
+export type Note = { title: string; createdAt: number; deleted: boolean };
 
 export function NotesPage() {
-  const core = useCore();
   const navigate = useNavigate();
-  const { rows, ready } = useCollection<Note>("items");
+  const { write } = useCollection<Note>("items");
   // The note just deleted, while "Undo" is offered. It lives here because deleting leaves the note's page.
   const [deleted, setDeleted] = useState<string | null>(null);
-  const { write } = useCollection<Note>("items");
   const undo = () => { void write(deleted!, { deleted: false }); navigate(`/notes/${deleted}`); setDeleted(null); };
-  const notes = rows.filter((n) => n.createdAt && !n.deleted).sort((a, b) => b.createdAt! - a.createdAt!);
-
-  const create = async () => {
-    const result = await core.runAction<{ id: string }>("notes.create", {});
-    if (result.ok) navigate(`/notes/${result.value.id}`);
-    else console.error(result.message);
-  };
 
   return (
-    <div className="grid h-full grid-rows-[auto_1fr] sm:grid-cols-[15rem_1fr] sm:grid-rows-1">
-      <aside className="flex max-h-[30vh] flex-col gap-2 overflow-auto border-b p-4 sm:max-h-none sm:border-r sm:border-b-0">
-        <Button className="shrink-0" onClick={() => void create()}>New note</Button>
-        {ready && !notes.length && <p className="text-muted-foreground">Your notes will appear here.</p>}
-        <ul>{notes.map((n) => <li key={n.id}><NavLink to={`/notes/${n.id}`} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "w-full justify-start aria-[current=page]:bg-secondary aria-[current=page]:text-secondary-foreground")}><span className="truncate">{n.title || "Untitled"}</span></NavLink></li>)}</ul>
-      </aside>
-      <section className="overflow-auto p-4 *:mx-auto *:max-w-2xl sm:px-6 sm:py-10">
+    <div className="h-full overflow-auto">
+      <section className="p-4 *:mx-auto *:max-w-2xl sm:px-6">
         <Routes>
           <Route path=":noteId" element={<NotePage onDelete={setDeleted} />} />
           <Route path="*" element={<p className="text-muted-foreground">Open a note, or start a new one.</p>} />

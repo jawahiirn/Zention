@@ -148,7 +148,7 @@ Not in it: the "/" menu and the format bar (editor), and the cover drawings (pag
 **The screens (step 4)**
 - [x] The disc in the Idea block, for its four stages
 - [x] The save status in place of today's words
-- [ ] Desktop: the sidebar on the ground, and the sheet beside it. First explain to the owner how the shell's sidebar gets the list of notes from the Notes module, since the shell must not know about notes
+- [x] Desktop: the sidebar on the ground, and the sheet beside it. A module hands the shell its own sidebar section; the owner agreed this on 2027-01-01
 - [ ] The sidebar folds away between 768 and 1024px
 - [ ] Phone: the Pages screen, and a note that fills the screen
 - [ ] Phone: the bar at the bottom

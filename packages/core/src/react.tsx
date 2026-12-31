@@ -77,12 +77,16 @@ export function ModuleRoute({ id, path }: { id: string; path: string }) {
   return <Boundary key={path} label={state.title}><ModuleContext value={id}><View /></ModuleContext></Boundary>;
 }
 
-/** What modules add to the navigation. One that fails leaves the others. */
-export const ModuleNavItems = () => useModules().map((m) => {
-  if (m.status !== "ready" || !m.def.NavItem) return null;
-  const { NavItem } = m.def;
-  return <Boundary key={m.id} label={m.title}><ModuleContext value={m.id}><NavItem /></ModuleContext></Boundary>;
+/** A piece each module may add to the app around the pages. One that fails leaves the others. */
+const useParts = (part: "NavItem" | "Sidebar") => useModules().map((m) => {
+  const Part = m.status === "ready" ? m.def[part] : undefined;
+  return Part && <Boundary key={m.id} label={m.title}><ModuleContext value={m.id}><Part /></ModuleContext></Boundary>;
 });
+
+/** What modules add to the navigation. */
+export const ModuleNavItems = () => useParts("NavItem");
+/** What modules add to the sidebar. */
+export const ModuleSidebars = () => useParts("Sidebar");
 
 /** Shows one module's page, whatever state that module is in. */
 export function ModulePage({ id }: { id: string }) {

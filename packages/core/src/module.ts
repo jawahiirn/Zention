@@ -29,6 +29,8 @@ export type ModuleDef = {
   Page?: ComponentType;
   /** Screens for the other addresses the module's source names, such as `/login`. */
   routes?: Record<string, ComponentType>;
+  /** The module's own part of the sidebar, such as its list of pages. The shell only gives it a place. */
+  Sidebar?: ComponentType;
   /** Shown at the end of the navigation. */
   NavItem?: ComponentType;
   collections?: CollectionDef[];
