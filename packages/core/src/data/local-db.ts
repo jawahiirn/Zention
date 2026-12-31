@@ -50,6 +50,8 @@ export async function openLocalDb(name: string) {
 
   return {
     rows: async (collection: string) => (await all<Row>("rows", IDBKeyRange.bound([collection], [collection, []]))).map(([, row]) => row),
+    /** The rows of every collection, each with the name of its collection. */
+    allRows: async () => (await all<Row>("rows")).map(([key, row]) => [(key as [string, string])[0], row] as const),
     /** Saves a change and queues it for sending in one step, so there is never one without the other. */
     saveOp: (op: Op) =>
       write(["rows", "ops"], (tx) => {

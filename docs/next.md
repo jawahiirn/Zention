@@ -123,7 +123,7 @@ The owner decided this on 2026-12-30. It is work in this app only, so it can go 
 The owner agreed to all four on 2026-12-30, the copy first among them. They are drawn in the [screens](https://claude.ai/artifact/661H7zxMqNtUPFoHPg8oJz). They are work in this app only. The order of the parts is Claude's proposal.
 
 **1. A copy you hold.** It needs only the base of the new design, not the API.
-- [ ] Make one file with all notes, in `packages/core`. It says which version of the format it is, and holds nothing about sign-in
+- [x] Make one file with all notes, in `packages/core`. It says which version of the format it is, and holds nothing about sign-in
 - [ ] A Settings page with "Your notes": save a copy, and the date of the last one. If the new Settings screen is not there yet, a plain page
 - [ ] Read a copy and list what would come back, without changing anything. A damaged file, another program's file or a newer format is refused
 - [ ] Bring back what is missing. Tested by emptying the browser and restoring, and by restoring twice
