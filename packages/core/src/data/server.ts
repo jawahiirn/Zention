@@ -1,4 +1,4 @@
-import { offsetFrom, Refused, Unreachable } from "../account.ts";
+import { offsetFrom, Refused, Unreachable } from "../session.ts";
 
 /** The server the notes sync with, or `null` to keep them on this device. */
 export type Server = {

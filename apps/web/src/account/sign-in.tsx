@@ -1,4 +1,4 @@
-import { Unreachable, type Account } from "@zention/core";
+import { Unreachable, type Session } from "@zention/core";
 import { Button } from "@zention/design";
 import { useEffect, useRef, useState } from "react";
 import { showGoogleButton } from "./google.ts";
@@ -10,7 +10,7 @@ const PAUSE_MS = 3_000;
 type Step = { at: "button" } | { at: "waiting"; slow: boolean } | { at: "failed"; message: string };
 
 /** Google's button, and what happens after it is pressed. */
-export function SignIn({ account, clientId, isNew }: { account: Account; clientId: string; isNew: boolean }) {
+export function SignIn({ account, clientId, isNew }: { account: Session; clientId: string; isNew: boolean }) {
   const button = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState<Step>({ at: "button" });
 

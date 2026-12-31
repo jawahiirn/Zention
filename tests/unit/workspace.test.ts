@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import type { User } from "../../packages/core/src/account.ts";
-import { dataName, enterWorkspace, followAccount, savedPlace, type Place } from "../../packages/core/src/workspace.ts";
+import type { User } from "../../packages/core/src/session.ts";
+import { dataName, enterWorkspace, followSession, savedPlace, type Place } from "../../packages/core/src/workspace.ts";
 
 const ada: User = { id: "1", email: "ada@example.com", name: "Ada" };
 let owned: { workspace: { id: string }; role: string }[];
@@ -34,7 +34,7 @@ test("makes one when there is none", async () => {
 async function follow(user: User | null, started: { place: Place | null; userId: string | null }) {
   const prepare = vi.fn(async () => {});
   const restart = vi.fn();
-  followAccount({ name: "t", account: { request, user: () => user, subscribe: () => () => {} }, started, prepare, restart })();
+  followSession({ name: "t", account: { request, user: () => user, subscribe: () => () => {} }, started, prepare, restart })();
   await new Promise((r) => setTimeout(r));
   return [prepare.mock.calls.length, restart.mock.calls.length];
 }
