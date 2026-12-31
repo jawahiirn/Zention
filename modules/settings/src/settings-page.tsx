@@ -1,8 +1,9 @@
 import { PageRow } from "@zention/design";
+import { SlidersHorizontal } from "lucide-react";
 import { NavLink } from "react-router";
 import { YourNotes } from "./your-notes.tsx";
 
-export const SettingsLink = () => <PageRow link={<NavLink to="/settings" />}>Settings</PageRow>;
+export const SettingsLink = () => <PageRow link={<NavLink to="/settings" />} picture={<SlidersHorizontal aria-hidden="true" />}>Settings</PageRow>;
 
 export const SettingsPage = () => (
   <div className="h-full overflow-auto">
