@@ -29,3 +29,13 @@ test.describe("on a phone", () => {
     await expect(page.getByRole("link", { name: "Settings" })).toBeVisible();
   });
 });
+
+test("a theme and dark are chosen in Settings and stay after reloading", async ({ page }) => {
+  await page.goto("/settings");
+  await page.getByRole("button", { name: "Burgundy" }).click();
+  await page.getByRole("button", { name: "Dark" }).click();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "burgundy");
+  await expect(page.locator("html")).toHaveAttribute("data-mode", "dark");
+  await expect(page.getByText("0 pages on this device.")).toBeVisible();
+});
