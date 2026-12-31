@@ -59,6 +59,17 @@ test.describe("on a touch screen", () => {
   });
 });
 
+test("between a phone and a desktop the sidebar is folded away, and opens over the page", async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 800 });
+  await page.goto("/");
+  const newNote = page.getByRole("button", { name: "New note" });
+  await expect(newNote).toBeHidden();
+  await page.getByRole("button", { name: "Menu" }).click();
+  await newNote.click();
+  await expect(page.getByRole("textbox", { name: "Title" })).toBeVisible();
+  await expect(newNote).toBeHidden();
+});
+
 test("a deleted note can be brought back with Undo", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "New note" }).click();

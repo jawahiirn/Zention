@@ -149,7 +149,7 @@ Not in it: the "/" menu and the format bar (editor), and the cover drawings (pag
 - [x] The disc in the Idea block, for its four stages
 - [x] The save status in place of today's words
 - [x] Desktop: the sidebar on the ground, and the sheet beside it. A module hands the shell its own sidebar section; the owner agreed this on 2027-01-01
-- [ ] The sidebar folds away between 768 and 1024px
+- [x] The sidebar folds away between 768 and 1024px
 - [x] Phone: the Pages screen, and a note that fills the screen
 - [x] Phone: the bar at the bottom
 - [ ] Login and sign up, with a picture or video and a few words beside the form, not plain shapes

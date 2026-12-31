@@ -4,6 +4,8 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2027-01-01
 
+**The sidebar folds away between a phone and a desktop** (`feat/sidebar-folds`), and opens over the page from a "Menu" button. The design does not draw tablets, so its look is Claude's choice. Checked: build, 62 unit tests, 17 browser tests.
+
 **The phone screens** (`feat/phone-screens`): the list fills the screen with a bar at the bottom, and a note fills the screen with a way back. Search and "You" in the bar come with their own screens. Checked: build, 62 unit tests, 16 browser tests, and screenshots at phone width. Not tried on a real phone.
 
 **The new desktop layout** (`feat/sidebar`): the sidebar on the ground and the page on the sheet. A module hands the shell its own sidebar section, so the shell still knows nothing about notes. Checked: build, 62 unit tests, 16 browser tests, and screenshots at desktop and phone width.

@@ -1,5 +1,6 @@
 import { CoreProvider, ModuleBarActions, ModuleNavItems, ModulePage, ModuleRoute, ModuleSidebars, useCore, useModules, useSyncStatus, type Core } from "@zention/core";
-import { PhoneBar, PhoneBarItem, SaveStatus, buttonVariants, cn } from "@zention/design";
+import { Button, PhoneBar, PhoneBarItem, SaveStatus, buttonVariants, cn } from "@zention/design";
+import { useState } from "react";
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useParams } from "react-router";
 
 export const Shell = ({ core }: { core: Core }) => (
@@ -26,12 +27,18 @@ function Workspace() {
   const [first, ...deeper] = pathname.split("/").filter(Boolean);
   const current = modules.find((m) => m.id === first);
   const onList = current !== undefined && !deeper.length;
+  // Between a phone and a desktop the sidebar is folded away. Going anywhere folds it again.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
   return (
     <div className="flex h-dvh flex-col bg-sidebar md:flex-row">
-      <Sidebar modules={modules} className={cn(!onList && "max-md:hidden")} />
+      <Sidebar modules={modules} className={cn(!onList && "max-md:hidden", open ? "md:max-lg:fixed md:max-lg:inset-y-0 md:max-lg:left-0 md:max-lg:z-30 md:max-lg:bg-sidebar md:max-lg:shadow-float" : "md:max-lg:hidden")} />
+      {/* A press beside the open sidebar folds it. The button under it does the same for a keyboard. */}
+      {open && <div className="fixed inset-0 z-20 hidden md:max-lg:block" aria-hidden="true" onClick={() => setOpenOn(null)} />}
       <main className={cn("flex min-h-0 flex-col md:mt-2 md:flex-1 md:rounded-tl-xl md:bg-background", onList ? "max-md:order-first" : "flex-1 bg-background")}>
         <div className="flex items-center gap-3 px-4 py-3 md:px-6">
           {!onList && <Link to={current ? `/${current.id}` : "/"} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "-ml-2 md:hidden")}>‹ {current?.title ?? "Back"}</Link>}
+          <Button variant="ghost" size="sm" className="-ml-2 hidden md:max-lg:inline-flex" aria-expanded={open} onClick={() => setOpenOn(open ? null : pathname)}>Menu</Button>
           <Status />
         </div>
         {/* Still there under a phone's list, so that what a module shows over the screen stays. */}
