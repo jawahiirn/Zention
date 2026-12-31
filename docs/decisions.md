@@ -28,6 +28,7 @@ Newest first.
 
 ## What holds now
 
+- The screens must match the drawings, with their eight colour themes and drawn page icons. A screen is done only after it was compared by eye with its drawing. *(Owner, 2027-01-01)*
 **The product**
 - Six goals: own editor, independent modules, offline, AI with MCP, closer to Notion, user themes. See section 2 of [plan.md](plan.md).
 - All old data will be moved, later.
