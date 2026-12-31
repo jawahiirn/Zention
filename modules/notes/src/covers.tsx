@@ -1,4 +1,5 @@
-import { Cover, Dialog, DialogContent, DialogDescription, DialogTitle, SCENES, sceneOf, type Scene } from "@zention/design";
+import { Cover, Dialog, DialogContent, DialogDescription, DialogTitle, SCENES, sceneOf, type Growth, type Scene } from "@zention/design";
+import { stageOf } from "./stages.tsx";
 
 /**
  * The scene at the top of a page: the one chosen, or else one that follows from the page's id, so
@@ -14,6 +15,15 @@ export function coverOf(page: { id: string; cover?: string | null }): Scene | un
 export function CoverPiece({ page }: { page: { id: string; cover?: string | null } }) {
   const scene = coverOf(page);
   return scene ? <Cover scene={scene} className="size-5 shrink-0 rounded-sm pointer-coarse:size-8" /> : <span className="size-5 shrink-0 pointer-coarse:size-8" />;
+}
+
+/**
+ * How far the cover has grown: just planted while every idea on the page is a spark, ripe when all are
+ * done, and grown in between or with no ideas at all.
+ */
+export function growthOf(stages: unknown[]): Growth {
+  if (stages.length && stages.every((s) => stageOf(s) === "Spark")) return 0;
+  return stages.length && stages.every((s) => stageOf(s) === "Done") ? 2 : 1;
 }
 
 export function CoverDialog({ current, open, onOpenChange, onChoose }: { current: Scene | undefined; open: boolean; onOpenChange: (open: boolean) => void; onChoose: (cover: Scene | "none") => void }) {

@@ -6,7 +6,8 @@ import { NoteEditor } from "./editor.tsx";
 import { useIdeaList } from "./idea-list.ts";
 import { PageMenu } from "./page-menu.tsx";
 import { MoveDialog } from "./move-dialog.tsx";
-import { CoverDialog, coverOf } from "./covers.tsx";
+import { CoverDialog, coverOf, growthOf } from "./covers.tsx";
+import { useIdeas } from "./use-ideas.ts";
 import { useNewNote } from "./notes-sidebar.tsx";
 import { pageTree } from "./tree.ts";
 import { IdeasPage } from "./ideas-page.tsx";
@@ -42,15 +43,17 @@ function NotePage({ onDelete }: { onDelete: (id: string) => void }) {
   const { rows, ready, write } = useCollection<Note>("items");
   const note = rows.find((n) => n.id === id);
   const create = useNewNote();
+  const { ideas } = useIdeas();
   const [moving, setMoving] = useState(false);
   const [changing, setChanging] = useState(false);
   if (!ready) return null;
   if (!note) return <p className="text-muted-foreground">This note is not on this device.</p>;
   if (pageTree(rows).trashed(note)) return <p className="text-muted-foreground">This page is in the trash.</p>;
   const scene = coverOf(note);
+  const growth = growthOf(ideas.filter((i) => i.noteId === id).map((i) => i.stage));
   return (
     <article key={id}>
-      {scene && <Cover scene={scene} className="mb-4 h-32 rounded-lg md:h-42" />}
+      {scene && <Cover scene={scene} growth={growth} className="mb-4 h-32 rounded-lg md:h-42" />}
       <div className="flex items-center gap-2">
         <Input className="h-auto flex-1 rounded-none border-0 bg-transparent p-0 font-display text-3xl font-bold shadow-none md:text-4xl md:pointer-coarse:text-4xl dark:bg-transparent" data-writing aria-label="Title" placeholder="Untitled" value={note.title ?? ""} onChange={(e) => void write(id, { title: e.target.value })} />
         <PageMenu onCover={() => setChanging(true)} favourite={!!note.favourite} onFavourite={() => void write(id, { favourite: !note.favourite })} onAddInside={() => void create(id)} onMove={() => setMoving(true)} onTrash={() => { void write(id, { deleted: true }); onDelete(id); navigate("/notes"); }} />

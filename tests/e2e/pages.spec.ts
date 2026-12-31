@@ -102,3 +102,17 @@ test("Ctrl K finds a page by its words, and opens it", async ({ page }) => {
   await expect(page.getByRole("textbox", { name: "Title" })).toHaveValue("Seeds to order");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
+
+test("the cover grows with the page's ideas", async ({ page }) => {
+  await page.goto("/");
+  await newPage(page, "Balcony garden");
+  const cover = page.locator("article [data-slot=cover]");
+  await expect(cover).toHaveAttribute("data-growth", "1");
+  await page.getByRole("button", { name: "Idea", exact: true }).click();
+  await page.waitForTimeout(100);
+  await page.keyboard.type("Clay pots");
+  await expect(cover).toHaveAttribute("data-growth", "0");
+  await page.getByRole("button", { name: /^Stage:/ }).click();
+  await page.getByRole("menuitemradio", { name: "Done" }).click();
+  await expect(cover).toHaveAttribute("data-growth", "2");
+});
