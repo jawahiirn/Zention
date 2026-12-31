@@ -1,11 +1,12 @@
 import { expect, test } from "@playwright/test";
+import { DEVICE_ONLY } from "./ports";
 
 // The build that goes online before there is an API.
-test.use({ baseURL: "http://localhost:5282" });
+test.use({ baseURL: DEVICE_ONLY });
 
 test("without a server, notes are kept on the device and nothing else is contacted", async ({ context }) => {
   const elsewhere: string[] = [];
-  const watch = (url: string) => { if (!/^(https?|ws):\/\/localhost:5282\//.test(url) && !/^(blob|data):/.test(url)) elsewhere.push(url); };
+  const watch = (url: string) => { if (!url.startsWith(`${DEVICE_ONLY}/`) && !url.startsWith(`${DEVICE_ONLY.replace("http", "ws")}/`) && !/^(blob|data):/.test(url)) elsewhere.push(url); };
   context.on("request", (r) => watch(r.url()));
   const page = await context.newPage();
   page.on("websocket", (ws) => watch(ws.url()));

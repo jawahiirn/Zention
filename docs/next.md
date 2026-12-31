@@ -82,6 +82,7 @@ The owner decided this on 2026-12-31. Today the screens are in `apps/web/src/acc
 
 ## Small fixes in this app
 
+- [x] Browser tests run in two worktrees at once: each checkout has ports of its own and reuses no server (`fix/e2e-own-ports`)
 - [ ] `packages/core/src/data/merge.ts` drops a field named like something every object has, such as `toString`, when the row already exists. The contract allows such names, and the API keeps them
 
 ## Move to the new design (steps 1 and 3)
