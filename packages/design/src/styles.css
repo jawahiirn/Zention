@@ -64,11 +64,22 @@
   --cover-moss: #66712c;
   --cover-foreground: white;
   /* the drawn scenes on covers: by day in light, at dusk in dark */
-  --scene-sky: light-dark(#cfe1e8, #1c2b3d);
-  --scene-far: light-dark(#b4cdd8, #2b3f55);
+  --scene-sky: light-dark(#cfe1e8, #2a3947);
+  --scene-far: light-dark(#b4cdd8, #3a4c5a);
   --scene-wall: light-dark(#e9dfcc, #3a342c);
-  --scene-ground: light-dark(#dcc7a4, #4a3f30);
+  --scene-ground: light-dark(#dcc7a4, #66584a);
   --scene-wood: light-dark(#8a5a3b, #6b4630);
+  --scene-rail: light-dark(#24584a, #142f28);
+  --scene-window: light-dark(#cfe1e8, #e5a92f);
+  --scene-sun: light-dark(#e5a92f, transparent);
+  --scene-moon: light-dark(transparent, #e3cf9f);
+  /* the balcony's second greens, its fruit and the rims of its pots */
+  --leaf: #4c8a60;
+  --leaf-moss: #7f8b3c;
+  --fruit: #c4553a;
+  --rim-lake: #28597a;
+  --rim-brick: #8a412d;
+  --rim-marigold: #c98f1d;
   /* what dims the page behind a dialog */
   --overlay: light-dark(rgb(18 28 25 / 0.4), rgb(0 0 0 / 0.6));
   /* only things that float have a shadow. light-dark() takes colours only, so it is written per colour */
@@ -112,6 +123,16 @@
   --color-scene-wall: var(--scene-wall);
   --color-scene-ground: var(--scene-ground);
   --color-scene-wood: var(--scene-wood);
+  --color-scene-rail: var(--scene-rail);
+  --color-scene-window: var(--scene-window);
+  --color-scene-sun: var(--scene-sun);
+  --color-scene-moon: var(--scene-moon);
+  --color-leaf: var(--leaf);
+  --color-leaf-moss: var(--leaf-moss);
+  --color-fruit: var(--fruit);
+  --color-rim-lake: var(--rim-lake);
+  --color-rim-brick: var(--rim-brick);
+  --color-rim-marigold: var(--rim-marigold);
   --shadow-float: var(--float-shadow);
   /* corners grow with the thing: checkbox, button, block or menu, sheet. Discs use rounded-full */
   --radius-sm: calc(var(--zen-radius) / 3);
