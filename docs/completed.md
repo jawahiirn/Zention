@@ -4,6 +4,11 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2026-12-31
 
+**The disc** is in `packages/design` (`feat/design-disc`).
+- Empty, a third, half, two thirds, full with a tick, dashed, and a problem sign. It takes the theme's colours and fills in 200ms, or at once with "reduce motion".
+- No screen shows it yet.
+- Checked with the build, 50 unit tests and 9 browser tests, and by looking at a picture of all its states in light and dark.
+
 **The base of the new design is on the live site** (`main@ae7a710`), published at the owner's request. Checked: the live site serves the new fonts and styles, `/login` opens, and `/api` still reaches the API.
 
 **Everything that can be pressed shows it** (`feat/design-hover`). This finishes the base of the new design.
