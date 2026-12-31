@@ -146,8 +146,8 @@ The owner wants it finished in the next pull request or phase. So it may be one 
 Not in it: the "/" menu and the format bar (editor), and the cover drawings (pages).
 
 **The screens (step 4)**
-- [ ] The disc in the Idea block, for its four stages
-- [ ] The save status in place of today's words
+- [x] The disc in the Idea block, for its four stages
+- [x] The save status in place of today's words
 - [ ] Desktop: the sidebar on the ground, and the sheet beside it. First explain to the owner how the shell's sidebar gets the list of notes from the Notes module, since the shell must not know about notes
 - [ ] The sidebar folds away between 768 and 1024px
 - [ ] Phone: the Pages screen, and a note that fills the screen
@@ -156,7 +156,7 @@ Not in it: the "/" menu and the format bar (editor), and the cover drawings (pag
 - [ ] Signed in: Settings and Account in place of the Log in and Sign up buttons
 - [ ] The Account screen
 - [ ] The Settings screen
-- [ ] "Undo" after deleting a note
+- [x] "Undo" after deleting a note
 
 **With the pages**, because the features do not exist yet: covers and their drawings, search, and the page menu.
 
