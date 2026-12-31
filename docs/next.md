@@ -28,6 +28,17 @@ The owner agreed on 2027-01-01, themes and page icons included. It comes before 
 - [x] Settings: light or dark, theme and your own colour, writing font, spacing, and how many pages there are
 - [x] A drawn icon for a page, chosen from its menu
 
+The parts above were worked from 5 of the 31 drawings. The other 26 follow, agreed on 2027-01-01, in this order. Editor parts (highlights, to-do lists, the "/" menu) stay for later.
+- [ ] Writing page, dark first: the balcony drawing as drawn, with its night version
+- [ ] Writing page: save status, star and page menu along the top of the sheet
+- [ ] Writing page: sidebar rows (Search with its keys at the right, the arrow at the end of a row, Account)
+- [ ] Page menu and the "Undo" message
+- [ ] Search
+- [ ] Ideas, then why an idea moved
+- [ ] Restoring a copy, log in, account and devices, signed in with no pages
+- [ ] Phone: page (light and dark), page menu, writing, search, ideas, why moved, settings, log in
+- [ ] The other coloured versions (burgundy, indigo, sunny) and the growing covers
+
 ## Sync (step 1)
 
 The split is Claude's proposal. It follows [the contract](api/contract.md). The stand-in server gets each new endpoint too, so the tests keep working. **The live app stays on "this device only" until the last part.**
