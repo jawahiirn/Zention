@@ -79,11 +79,18 @@ const server = new Server({
     const [, workspace, action] = /^\/v1\/workspaces\/([^/]+)\/sync\/(push|pull)$/.exec(url.pathname) ?? [];
     try {
       if (request.method === "OPTIONS") send(200, {});
-      else if (request.method === "POST" && action === "push") { send(200, { results: push(workspace, (await body(request)).ops) }); }
+      else if (request.method === "POST" && action === "push") { send(200, { results: push(workspace, (await body(request)).ops) });
+        server.hocuspocus.documents.get(`${workspace}/_changes`)?.broadcastStateless("changed");
+      }
       else if (request.method === "POST" && action === "pull") send(200, { collections: pull(workspace, (await body(request)).cursors) });
       else send(404, { error: "Not found" });
     } catch (e) { console.error(e); send(400, { error: String(e) }); }
     throw null; // tells Hocuspocus the request is answered
+  },
+  // As the real API: a page's text is refused until its row has arrived.
+  async onAuthenticate({ documentName }) {
+    const [workspace, collection, key] = documentName.split("/");
+    if (collection !== "_changes" && !getRow.get(workspace, collection, key)) throw { reason: "unknown_row" };
   },
   async onLoadDocument({ documentName, document }) {
     const saved = getDoc.get(documentName);

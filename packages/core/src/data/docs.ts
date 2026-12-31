@@ -81,57 +81,89 @@ export function createDocs(opts: { dbName: string; server: Server | null; local:
   }
 
   /**
-   * Keeps one document connected to the server, under its full name. A refusal is tried again, ever
-   * more slowly: the row may not have been sent yet, or the ticket may have ended.
+   * Keeps one document connected to the server. A refusal is tried again, ever more slowly: the row
+   * may not have been sent yet, or the ticket may have ended. `name` is `null` until it is known.
    */
-  function connect(id: string, ydoc: Y.Doc) {
+  function join(name: () => Promise<string | null>, ydoc: Y.Doc, on: { synced?: () => void; message?: (payload: string) => void } = {}) {
     let provider: HocuspocusProvider | null = null;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let wait = 1000;
     let closed = false;
-    const answers = new Map<string, () => void>();
-    const again = () => {
-      provider?.destroy();
-      provider = null;
+    let next: (() => void) | null = null; // what to do when the wait is over
+    const later = (work: () => void) => {
       clearTimeout(timer);
-      if (!closed) timer = setTimeout(() => void start(), wait);
+      if (closed) return;
+      next = work;
+      timer = setTimeout(hurry, wait);
       wait = Math.min(wait * 2, 60_000);
     };
+    /** Tries at once, when there is reason to think the trouble is over. */
+    const hurry = () => {
+      clearTimeout(timer);
+      const work = next;
+      next = null;
+      work?.();
+    };
     const start = async () => {
-      const collection = await opts.local.collectionOf(id);
+      const full = await name();
       if (closed) return;
-      if (!collection) return again();
+      if (!full) return later(() => void start());
       provider = new HocuspocusProvider({
-        name: `${server!.workspaceId}/${collection}/${id}`,
+        name: `${server!.workspaceId}/${full}`,
         document: ydoc,
         websocketProvider: socket!,
         awareness: null,
         token: () => server!.ticket(),
-        onSynced: () => { wait = 1000; },
-        onAuthenticationFailed: () => queueMicrotask(again),
-        onStateless: ({ payload }) => {
-          const { type, id: asked } = JSON.parse(payload);
-          if (type === "stored") answers.get(asked)?.();
-        },
+        onSynced: () => { wait = 1000; on.synced?.(); },
+        onAuthenticationFailed: () => later(() => void provider?.authenticate()),
+        onStateless: ({ payload }) => on.message?.(payload),
       });
       provider.attach();
     };
-    void start().catch((e) => console.error("Could not connect a page", e));
+    void start().catch((e) => console.error("Could not connect to the server", e));
+    return { provider: () => provider, hurry, close: () => { closed = true; clearTimeout(timer); provider?.destroy(); } };
+  }
 
+  /** One page's text, which is named by its row's collection and id. */
+  function connect(id: string, ydoc: Y.Doc) {
+    const answers = new Map<string, () => void>();
+    const link = join(async () => {
+      const collection = await opts.local.collectionOf(id);
+      return collection && `${collection}/${id}`;
+    }, ydoc, {
+      message: (payload) => {
+        const { type, id: asked } = JSON.parse(payload);
+        if (type === "stored") answers.get(asked)?.();
+      },
+    });
     return {
+      close: link.close,
       /** Sends what is new, and says whether the server has stored it, which is more than received it. */
       async store() {
-        if (!(await until(() => !!provider?.isSynced && !provider.hasUnsyncedChanges, 5000))) return false;
+        // The row has been sent by now, if the page was refused for the lack of it.
+        link.hurry();
+        const synced = () => !!link.provider()?.isSynced && !link.provider()!.hasUnsyncedChanges;
+        if (!(await until(synced, 5000))) return false;
         const asked = crypto.randomUUID();
         let stored = false;
         answers.set(asked, () => { stored = true; });
-        provider!.sendStateless(JSON.stringify({ type: "store", id: asked }));
+        link.provider()!.sendStateless(JSON.stringify({ type: "store", id: asked }));
         await until(() => stored, 5000);
         answers.delete(asked);
         return stored;
       },
-      close: () => { closed = true; clearTimeout(timer); provider?.destroy(); },
     };
+  }
+
+  /**
+   * Calls `onChange` when the server says rows have changed, and each time the connection is made,
+   * since something may have changed while it was not.
+   */
+  function listen(onChange: () => void) {
+    if (!socket) return () => {};
+    const ydoc = new Y.Doc();
+    const link = join(async () => "_changes", ydoc, { synced: onChange, message: (payload) => { if (payload === "changed") onChange(); } });
+    return () => { link.close(); ydoc.destroy(); };
   }
 
   /** Sends text written offline, including for pages that are no longer open. */
@@ -149,6 +181,7 @@ export function createDocs(opts: { dbName: string; server: Server | null; local:
 
   return {
     open: (id: string): OpenDoc => acquire(id),
+    listen,
     flush,
     close: () => { for (const e of open.values()) e.close(); open.clear(); socket?.destroy(); },
   };
