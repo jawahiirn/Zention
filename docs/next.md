@@ -11,7 +11,9 @@
 3. **The rest of the new design:** the disc, the layout, the screens
 4. **All ideas in one place**, then **why an idea moved**
 5. **Connect this app to the API**, so notes sync
-6. **Milestone 3**, with covers, and then **a cover that grows**
+6. **Pages** (milestone 3 without the editor), with covers, and then **a cover that grows**
+
+**The full editor comes last**, after everything else on this page and in "After that". The owner decided this on 2026-12-31. Today's editor gets fixes only.
 
 **The API** can go on beside steps 1 to 4, in its own repository: it has no screens. It must be finished before the syncing in step 5. The small fix in this app can be done at any time.
 
@@ -115,7 +117,9 @@ The owner decided this on 2026-12-30. It is work in this app only, so it can go 
 - [ ] The Settings screen
 - [ ] "Undo" after deleting a note
 
-**With milestone 3**, because the features do not exist yet: covers and their drawings, the "/" menu, the phone's format bar, search, and the page menu.
+**With the pages**, because the features do not exist yet: covers and their drawings, search, and the page menu.
+
+**With the editor:** the "/" menu and the phone's format bar.
 
 **Done when** every screen the app has today matches the design in light and dark, on a phone and on a desktop, and changing the primary colour still changes all of them.
 
@@ -148,7 +152,7 @@ What it cannot do: a copy joins with what is there, and the newest change wins. 
 
 Risk: an idea's data is saved as one piece, so if two devices move the same idea offline, one line can be lost. Decide in the first part whether each line gets a place of its own.
 
-**4. A cover that grows.** After the covers of milestone 3, and the list of ideas from feature 2.
+**4. A cover that grows.** After the covers that come with the pages, and the list of ideas from feature 2.
 - [ ] One drawn scene that grows in three steps, in light and dark
 - [ ] The step follows the stages of the page's ideas
 - [ ] More scenes
@@ -178,19 +182,20 @@ Each is split into tiny parts when its turn comes.
 
 | Milestone | In short |
 |---|---|
-| 3 | A full editor and nested pages, with public sharing. Everything the old app did |
-| Move old data | All notes, accounts and images from Convex, Clerk and EdgeStore. Not planned in detail yet |
+| 3 | Nested pages, trash, search, covers and public sharing |
 | 4 | Offline and installing, tested properly on a phone |
 | 5 | Themes you can edit |
 | 6 | Claude and other AIs can work with your notes (MCP) |
 | 7 | AI inside the app |
 | 8 | Databases: tables and boards |
 | 9 | More from Notion |
+| Last | The full editor |
+| After the editor | Move old data: all notes, accounts and images from Convex, Clerk and EdgeStore. Old notes need the editor's blocks. Not planned in detail yet |
 
 Details of each: sections 10 and 11 of [plan.md](plan.md).
 
 ## Questions for the owner
 
-1. **Custom blocks:** made by you in code, or by users inside the app too? Proposed: code first. Needed by milestone 3.
+1. **Custom blocks:** made by you in code, or by users inside the app too? Proposed: code first. Needed when the editor starts.
 2. **Who is it for:** you and people you invite, or the public? Needed before the AI work, and before inviting strangers.
 3. **AI:** which provider, and how much per month at most? Needed by milestone 7.

@@ -6,6 +6,7 @@ Newest first.
 
 | Date | Before | Now | Why |
 |---|---|---|---|
+| 2026-12-31 | The full editor is milestone 3, right after the four new features | The editor comes last, after everything else is built | once the editor starts, the owner will keep going until it matches Notion, which takes time |
 | 2026-12-31 | Each part waits on its branch until the owner reviews and merges it, and the live site is published only when asked | Agents merge into `main` once the checks pass, and the live site is updated too | the owner does not want work to wait for them |
 | 2026-12-31 | Sign-in is part of the core, and its screens are in the shell | Authentication is a module of its own | the owner's choice |
 | 2026-12-30 | The API, the new design and the new features side by side | In the app, the design comes first. Only "a copy you hold" goes in between, right after the design's base | so that no screen is built and reviewed twice, while notes are protected early. *(Chosen by Claude, at the owner's request)* |
@@ -31,7 +32,7 @@ Newest first.
 **The app**
 - Modules build on the core and design packages, and never use each other.
 - Authentication is a module of its own, named `auth`. What the core keeps for it is named `session`. *(The owner's choice, 2026-12-31. Not built yet)*
-- The editor is built on Plate.
+- The editor is built on Plate. **Work on it starts after everything else is built.** *(The owner's choice, 2026-12-31)* Until then it stays as it is, apart from fixes. That pages, search and public sharing are not "the editor" is Claude's reading.
 - Shared components are shadcn and live only in `packages/design`.
 - Four new features are agreed: a copy of the notes that people keep themselves, all ideas in one place, why an idea moved, and a cover that grows. The copy comes first.
 - Everything that can be pressed shows it when the mouse is over it, and a second choice such as Cancel looks like a button.
