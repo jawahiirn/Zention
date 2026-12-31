@@ -72,6 +72,24 @@ export async function openLocalDb(name: string) {
         req.onerror = () => reject(req.error);
       }),
     ops: () => all<Op>("ops"),
+    /**
+     * Takes a refused op out of the queue, and puts the server's row in place of ours, with the
+     * changes still waiting for it applied again. Gives the row as it is now.
+     */
+    refuseOp: (key: IDBValidKey, op: Op, server: Row | null) => {
+      let row: Row | undefined;
+      return write(["rows", "ops"], (tx) => {
+        const ops = tx.objectStore("ops");
+        ops.delete(key);
+        const waiting = ops.getAll();
+        waiting.onsuccess = () => {
+          row = (waiting.result as Op[]).filter((o) => o.collection === op.collection && o.key === op.key).reduce(applyOp, server ?? undefined);
+          const rows = tx.objectStore("rows");
+          if (row) rows.put(row, [op.collection, op.key]);
+          else rows.delete([op.collection, op.key]);
+        };
+      }, "strict").then(() => row);
+    },
     removeOps: (keys: IDBValidKey[]) => write(["ops"], (tx) => keys.forEach((k) => tx.objectStore("ops").delete(k))),
     markDocDirty: (id: string) => write(["dirtyDocs"], (tx) => tx.objectStore("dirtyDocs").put({ token: crypto.randomUUID(), at: Date.now() }, id)),
     dirtyDocs: () => all<{ token: string; at: number }>("dirtyDocs"),

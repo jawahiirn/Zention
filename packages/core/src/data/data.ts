@@ -8,7 +8,8 @@ import type { Server } from "./server.ts";
 
 export type CollectionDef = { name: string };
 /** `deviceOnly`: there is no server to sync with, so nothing leaves the device. */
-export type SyncStatus = { deviceOnly: boolean; online: boolean; waiting: number; error: string | null };
+/** `refused` counts the changes the server would not take, since the app was opened. */
+export type SyncStatus = { deviceOnly: boolean; online: boolean; waiting: number; refused: number; error: string | null };
 export type Rows = Collection<Row, string> & NonSingleResult;
 
 export type DataStore = {
@@ -21,7 +22,12 @@ export type Data = Awaited<ReturnType<typeof openData>>;
 /** What the server has for one collection after our cursor. */
 type Changes = { rows: Row[]; next: string; more: boolean };
 
-type Entry = DataStore & { name: string; show: (changes: ((get: (id: string) => Row | undefined) => Row)[]) => void };
+type Entry = DataStore & {
+  name: string;
+  show: (changes: ((get: (id: string) => Row | undefined) => Row)[]) => void;
+  /** Puts `row` in place of ours, without merging. Without a row, ours goes. */
+  replace: (id: string, row: Row | undefined) => void;
+};
 
 /** Without a `server` nothing is contacted. Changes stay queued, ready for when there is one. */
 export async function openData(opts: { name: string; server: Server | null }) {
@@ -32,11 +38,11 @@ export async function openData(opts: { name: string; server: Server | null }) {
   const stop = new AbortController();
   const entries = new Map<string, Entry>();
 
-  let status: SyncStatus = { deviceOnly: server === null, online: false, waiting: 0, error: null };
+  let status: SyncStatus = { deviceOnly: server === null, online: false, waiting: 0, refused: 0, error: null };
   const listeners = new Set<() => void>();
   const setStatus = (next: Partial<SyncStatus>) => {
     const merged = { ...status, ...next };
-    if (merged.online === status.online && merged.waiting === status.waiting && merged.error === status.error) return;
+    if (merged.online === status.online && merged.waiting === status.waiting && merged.refused === status.refused && merged.error === status.error) return;
     status = merged;
     listeners.forEach((l) => l());
   };
@@ -76,8 +82,17 @@ export async function openData(opts: { name: string; server: Server | null }) {
       sync.commit();
     };
 
+    const replace: Entry["replace"] = (id, row) => {
+      if (!row && !latest.has(id)) return;
+      sync.begin();
+      if (row) sync.write({ type: latest.has(id) ? "update" : "insert", value: row });
+      else sync.write({ type: "delete", value: latest.get(id)! });
+      sync.commit();
+      if (row) latest.set(id, row); else latest.delete(id);
+    };
+
     const entry: Entry = {
-      name, rows, show,
+      name, rows, show, replace,
       write: async (id, fields) => {
         const op: Op = { opId: crypto.randomUUID(), collection: name, key: id, fields, at: stamp() };
         show([(get) => applyOp(get(id), op)]);
@@ -122,12 +137,29 @@ export async function openData(opts: { name: string; server: Server | null }) {
 
   const waiting = async () => (await local.ops()).length + (await local.dirtyDocs()).length;
 
+  /** Sends the queue, oldest first, and does what each answer says (section 4.1 of the contract). */
   async function push() {
     for (;;) {
-      const batch = (await local.ops()).slice(0, 200);
+      const batch = firstBatch(await local.ops());
       if (!batch.length) return;
-      await server!.request("POST", "/sync/push", { ops: batch.map(([, op]) => op) });
-      await local.removeOps(batch.map(([key]) => key));
+      const { results } = (await server!.request("POST", "/sync/push", { ops: batch.map(([, op]) => op) })) as { results: Result[] };
+      const answered = new Map(results.map((r) => [r.opId, r]));
+      const done: IDBValidKey[] = [];
+      let early = false;
+      for (const [key, op] of batch) {
+        const result = answered.get(op.opId);
+        if (result?.status === "ok") done.push(key);
+        // Stamped too far ahead: it stays queued, to be sent again.
+        else if (result?.code === "clock_ahead") early = true;
+        else if (result) {
+          const row = await local.refuseOp(key, op, result.row ?? null);
+          replace(op.collection, op.key, row);
+          channel.postMessage({ replaced: { collection: op.collection, id: op.key, row } });
+          share({ refused: status.refused + 1 });
+        }
+      }
+      await local.removeOps(done);
+      if (early) throw new Error("The server says the clock of this device is ahead.");
     }
   }
 
@@ -148,12 +180,14 @@ export async function openData(opts: { name: string; server: Server | null }) {
     }
   }
 
+  const replace = (name: string, id: string, row: Row | undefined) => entries.get(name)?.replace(id, row);
   const receive = (name: string, rows: Row[]) => entries.get(name)?.show(rows.map((row) => (get) => applyRow(get(row.id), row)));
 
   channel.onmessage = ({ data }) => {
     if (data.poke && isSyncTab) void run();
     if (data.status) setStatus(data.status);
     if (data.rows) receive(data.collection, data.rows);
+    if (data.replaced) replace(data.replaced.collection, data.replaced.id, data.replaced.row);
     if (data.op) entries.get(data.op.collection)?.show([(get) => applyOp(get(data.op.key), data.op)]);
   };
   const onWake = () => poke();
@@ -180,4 +214,13 @@ export async function openData(opts: { name: string; server: Server | null }) {
       channel.close(); docs.close(); local.close();
     },
   };
+}
+
+type Result = { opId: string; status: "ok" } | { opId: string; status: "refused"; code: string; row: Row | null };
+
+/** At most 200 ops, and well under the 1 MB a request may have. */
+function firstBatch(ops: [IDBValidKey, Op][]) {
+  const encoder = new TextEncoder();
+  let bytes = 0;
+  return ops.slice(0, 200).filter(([, op], i) => (bytes += encoder.encode(JSON.stringify(op)).length) < 900_000 || i === 0);
 }

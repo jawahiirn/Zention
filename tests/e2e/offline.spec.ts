@@ -171,6 +171,23 @@ test("a reply lost on the way back does not repeat the change", async ({ browser
   expect(await serverRows(idOf(page))).toMatchObject([{ title: name }]);
 });
 
+test("a change the server refuses is replaced by the server's row, and said", async ({ page }) => {
+  await start(page);
+  await newNote(page, "Before");
+  await expect(status(page)).toHaveText("All changes synced");
+  await page.route("**/sync/push", async (route) => {
+    const { ops } = route.request().postDataJSON();
+    const id = ops[0].key;
+    const row = { id, title: "The server's", createdAt: 1, deleted: false, _at: { title: "0", createdAt: "0", deleted: "0" } };
+    await route.fulfill({ json: { results: ops.map((op: { opId: string }) => ({ opId: op.opId, status: "refused", code: "invalid", row })) } });
+  });
+  await title(page).fill("Not allowed");
+  await expect(title(page)).toHaveValue("The server's");
+  await expect(status(page)).toHaveText("Some changes were not saved to the server");
+  await page.reload();
+  await expect(title(page)).toHaveValue("The server's");
+});
+
 test("the notes module runs with only the core", async ({ page }) => {
   const errors: string[] = [];
   failOnErrors(page, errors);
