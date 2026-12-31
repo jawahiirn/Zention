@@ -57,3 +57,17 @@ test("a page can be moved inside another, and back to the top", async ({ page })
   await expect(page.getByRole("button", { name: /pages inside Garden/ })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Seeds" })).toBeVisible();
 });
+
+test("a favourite page is listed at the top", async ({ page }) => {
+  await page.goto("/");
+  await newPage(page, "Reading list");
+  const choose = async (name: string) => {
+    await page.getByRole("button", { name: "Page menu" }).click();
+    await page.getByRole("menuitem", { name }).click();
+  };
+  await choose("Add to favourites");
+  const favourites = page.getByRole("region", { name: "Favourites" });
+  await expect(favourites.getByRole("link", { name: "Reading list" })).toBeVisible();
+  await choose("Remove from favourites");
+  await expect(favourites).toHaveCount(0);
+});

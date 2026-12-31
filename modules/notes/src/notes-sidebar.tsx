@@ -1,7 +1,7 @@
 import { useCollection, useCore } from "@zention/core";
 import { Button, PageRow, PhoneBarNew } from "@zention/design";
 import { Lightbulb, Trash2 } from "lucide-react";
-import { NavLink, useNavigate } from "react-router";
+import { Link, NavLink, useNavigate } from "react-router";
 import { useIdeaBackfill } from "./idea-backfill.ts";
 import { useIdeas } from "./use-ideas.ts";
 import { PageList } from "./page-list.tsx";
@@ -39,8 +39,21 @@ export function NotesSidebar() {
         <span className="flex justify-between gap-2">Ideas{ideas > 0 && <span className="text-muted-foreground">{ideas}</span>}</span>
       </PageRow>
       {ready && none && <p className="px-2 text-muted-foreground">Your notes will appear here.</p>}
+      <Favourites pages={rows} />
       <PageList pages={rows} />
       <PageRow link={<NavLink to="/notes/trash" />} picture={<Trash2 aria-hidden="true" />}>Trash</PageRow>
     </div>
+  );
+}
+
+/** The pages someone wants at hand, wherever they sit in the tree. */
+function Favourites({ pages }: { pages: ({ id: string } & Partial<Note>)[] }) {
+  const tree = pageTree(pages);
+  const mine = pages.filter((p) => p.createdAt && p.favourite && !tree.trashed(p)).sort((a, b) => b.createdAt! - a.createdAt!);
+  return mine.length > 0 && (
+    <section aria-label="Favourites">
+      <h2 className="px-2 pb-1 font-sans text-xs text-muted-foreground">Favourites</h2>
+      <ul>{mine.map((p) => <li key={p.id}><PageRow link={<Link to={`/notes/${p.id}`} />}>{p.title || "Untitled"}</PageRow></li>)}</ul>
+    </section>
   );
 }

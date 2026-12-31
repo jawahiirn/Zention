@@ -11,7 +11,7 @@ import { pageTree } from "./tree.ts";
 import { IdeasPage } from "./ideas-page.tsx";
 import { TrashPage } from "./trash-page.tsx";
 
-export type Note = { title: string; createdAt: number; deleted: boolean; parentId?: string | null };
+export type Note = { title: string; createdAt: number; deleted: boolean; parentId?: string | null; favourite?: boolean };
 
 export function NotesPage() {
   const navigate = useNavigate();
@@ -49,7 +49,7 @@ function NotePage({ onDelete }: { onDelete: (id: string) => void }) {
     <article key={id}>
       <div className="flex items-center gap-2">
         <Input className="h-auto flex-1 rounded-none border-0 bg-transparent p-0 font-display text-3xl font-bold shadow-none md:text-4xl md:pointer-coarse:text-4xl dark:bg-transparent" data-writing aria-label="Title" placeholder="Untitled" value={note.title ?? ""} onChange={(e) => void write(id, { title: e.target.value })} />
-        <PageMenu onAddInside={() => void create(id)} onMove={() => setMoving(true)} onTrash={() => { void write(id, { deleted: true }); onDelete(id); navigate("/notes"); }} />
+        <PageMenu favourite={!!note.favourite} onFavourite={() => void write(id, { favourite: !note.favourite })} onAddInside={() => void create(id)} onMove={() => setMoving(true)} onTrash={() => { void write(id, { deleted: true }); onDelete(id); navigate("/notes"); }} />
       </div>
       <ListedEditor id={id} />
       <MoveDialog id={id} pages={rows} open={moving} onOpenChange={setMoving} onMove={(parentId) => void write(id, { parentId })} />

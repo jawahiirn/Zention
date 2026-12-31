@@ -8,6 +8,8 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2027-01-01
 
+**Favourites** (`feat/favourites`): added and removed from the page menu, listed above the other pages. In a shared workspace everyone sees the same ones. Checked: build and browser tests.
+
 **"Move to…"** (`feat/move-page`): a window from the page menu lists where a page can go: the top, or inside any other page. The design does not draw it, so its look is Claude's choice. Checked: build and a browser test.
 
 **Pages inside pages** (`feat/pages-inside`): "Add a page inside" in the page menu, and a list that folds. A page inside a trashed one goes and comes back with it. If two devices put two pages inside each other, both show at the top. Checked: build, unit tests and browser tests.
