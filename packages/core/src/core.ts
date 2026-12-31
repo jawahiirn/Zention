@@ -1,4 +1,5 @@
 import { openData, type CollectionDef, type Data, type DataStore } from "./data/data.ts";
+import type { Server } from "./data/server.ts";
 import { CORE_VERSION, type ActionDef, type BlockDef, type ModuleDef, type ModuleSource } from "./module.ts";
 
 export type ModuleState =
@@ -11,7 +12,7 @@ export type ActionResult<T = unknown> = { ok: true; value: T } | { ok: false; re
 export type Core = ReturnType<typeof createCore>;
 
 /** Opens the device's data and starts the core. Modules load in the background, each on its own. */
-export async function startCore(opts: { name: string; apiUrl: string | null; modules: ModuleSource[] }) {
+export async function startCore(opts: { name: string; server: Server | null; modules: ModuleSource[] }) {
   const core = createCore(await openData(opts), opts.modules);
   core.loadAll();
   return core;

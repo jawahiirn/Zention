@@ -1,11 +1,13 @@
 import { createCollection, type Collection, type NonSingleResult, type SyncConfig } from "@tanstack/db";
+import { Refused, Unreachable } from "../account.ts";
 import { makeCopy } from "./copy.ts";
 import { createDocs } from "./docs.ts";
 import { openLocalDb } from "./local-db.ts";
 import { applyOp, applyRow, createClock, type Fields, type Op, type Row } from "./merge.ts";
+import type { Server } from "./server.ts";
 
 export type CollectionDef = { name: string };
-/** `deviceOnly`: this build has no server, so nothing leaves the device. */
+/** `deviceOnly`: there is no server to sync with, so nothing leaves the device. */
 export type SyncStatus = { deviceOnly: boolean; online: boolean; waiting: number; error: string | null };
 export type Rows = Collection<Row, string> & NonSingleResult;
 
@@ -18,15 +20,16 @@ export type Data = Awaited<ReturnType<typeof openData>>;
 
 type Entry = DataStore & { name: string; show: (changes: ((get: (id: string) => Row | undefined) => Row)[]) => void };
 
-/** Without an `apiUrl` nothing is contacted. Changes stay queued, ready for when there is a server. */
-export async function openData(opts: { name: string; apiUrl: string | null }) {
+/** Without a `server` nothing is contacted. Changes stay queued, ready for when there is one. */
+export async function openData(opts: { name: string; server: Server | null }) {
+  const { server } = opts;
   const local = await openLocalDb(opts.name);
   const stamp = createClock(crypto.randomUUID().slice(0, 8));
   const channel = new BroadcastChannel(`${opts.name}:sync`);
   const stop = new AbortController();
   const entries = new Map<string, Entry>();
 
-  let status: SyncStatus = { deviceOnly: opts.apiUrl === null, online: false, waiting: 0, error: null };
+  let status: SyncStatus = { deviceOnly: server === null, online: false, waiting: 0, error: null };
   const listeners = new Set<() => void>();
   const setStatus = (next: Partial<SyncStatus>) => {
     const merged = { ...status, ...next };
@@ -36,7 +39,7 @@ export async function openData(opts: { name: string; apiUrl: string | null }) {
   };
   const share = (next: Partial<SyncStatus>) => { setStatus(next); channel.postMessage({ status: next }); };
 
-  const docs = createDocs({ dbName: opts.name, wsUrl: opts.apiUrl?.replace(/^http/, "ws") ?? null, local, onDirty: () => poke() });
+  const docs = createDocs({ dbName: opts.name, wsUrl: server?.textUrl ?? null, local, onDirty: () => poke() });
 
   function collection({ name }: CollectionDef): DataStore {
     const existing = entries.get(name);
@@ -109,7 +112,8 @@ export async function openData(opts: { name: string; apiUrl: string | null }) {
       if (stop.signal.aborted) return;
       const offline = e instanceof Unreachable;
       if (!offline) console.error("Sync failed", e);
-      share({ online: !offline, error: offline ? null : String(e), waiting: await waiting() });
+      const error = e instanceof Refused && e.code === "signed_out" ? "Sign in again to sync." : String(e);
+      share({ online: !offline, error: offline ? null : error, waiting: await waiting() });
     } finally { running = false; }
   }
 
@@ -119,7 +123,7 @@ export async function openData(opts: { name: string; apiUrl: string | null }) {
     for (;;) {
       const batch = (await local.ops()).slice(0, 200);
       if (!batch.length) return;
-      await request("/sync/push", { method: "POST", body: JSON.stringify({ ops: batch.map(([, op]) => op) }) });
+      await server!.request("POST", "/sync/push", { ops: batch.map(([, op]) => op) });
       await local.removeOps(batch.map(([key]) => key));
     }
   }
@@ -128,7 +132,7 @@ export async function openData(opts: { name: string; apiUrl: string | null }) {
     for (const entry of entries.values()) {
       for (let more = true; more; ) {
         const since = await local.position(entry.name);
-        const page = (await request(`/sync/pull?collection=${encodeURIComponent(entry.name)}&since=${since}`)) as { rows: Row[]; next: number; more: boolean };
+        const page = (await server!.request("GET", `/sync/pull?collection=${encodeURIComponent(entry.name)}&since=${since}`)) as { rows: Row[]; next: number; more: boolean };
         if (page.next !== since) {
           await local.saveRows(entry.name, page.rows, page.next);
           receive(entry.name, page.rows);
@@ -141,13 +145,6 @@ export async function openData(opts: { name: string; apiUrl: string | null }) {
 
   const receive = (name: string, rows: Row[]) => entries.get(name)?.show(rows.map((row) => (get) => applyRow(get(row.id), row)));
 
-  async function request(path: string, init?: RequestInit): Promise<unknown> {
-    const res = await fetch(opts.apiUrl + path, { ...init, headers: { "content-type": "application/json" }, signal: AbortSignal.any([stop.signal, AbortSignal.timeout(10000)]) })
-      .catch((cause: unknown) => { throw new Unreachable("The server could not be reached", { cause }); });
-    if (!res.ok) throw new Error(`Sync failed: the server answered ${res.status}`);
-    return res.json();
-  }
-
   channel.onmessage = ({ data }) => {
     if (data.poke && isSyncTab) void run();
     if (data.status) setStatus(data.status);
@@ -159,7 +156,7 @@ export async function openData(opts: { name: string; apiUrl: string | null }) {
   document.addEventListener("visibilitychange", onWake);
   const timer = setInterval(() => { if (isSyncTab) void run(); }, 3000);
 
-  if (opts.apiUrl !== null) void navigator.locks.request(`${opts.name}:sync`, { signal: stop.signal }, async () => {
+  if (server) void navigator.locks.request(`${opts.name}:sync`, { signal: stop.signal }, async () => {
     isSyncTab = true;
     void run();
     await new Promise((r) => stop.signal.addEventListener("abort", r, { once: true }));
@@ -179,5 +176,3 @@ export async function openData(opts: { name: string; apiUrl: string | null }) {
     },
   };
 }
-
-class Unreachable extends Error {}

@@ -23,7 +23,7 @@ test("one file holds every note: its row, deleted or not, and its text", async (
   const make = () => page.evaluate(async ({ core }) => {
     const { startCore } = await import(/* @vite-ignore */ core);
     const [{ name }] = (await indexedDB.databases()).filter((db) => !db.name!.includes(":"));
-    return (await startCore({ name, apiUrl: null, modules: [] })).makeCopy();
+    return (await startCore({ name, server: null, modules: [] })).makeCopy();
   }, { core }) as Promise<NotesCopy>;
 
   await expect(async () => {
