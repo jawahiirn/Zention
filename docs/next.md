@@ -102,15 +102,15 @@ Useful parts of the old backend: Google sign-in, workspaces, roles, invitations.
 
 ## Authentication as its own module (step 3)
 
-The owner decided this on 2026-12-31. Today the screens are in `apps/web/src/account`, and the token client is `packages/core/src/account.ts`. The names are the owner's: `auth` for the module, `session` for what stays in the core. The owner agreed the split on 2026-12-31. It is for this app only.
+The owner decided this on 2026-12-31. The screens were in `apps/web/src/account`, and the token client in the core was called `account`. The names are the owner's: `auth` for the module, `session` for what stays in the core. The owner agreed the split on 2026-12-31. It is for this app only.
 
 - `session`, in the core: who is signed in, renewing tokens, requests in their name, signing in and out (these change the cookies, so they take turns with renewing)
 - `modules/auth`: login and sign-up pages, the Google button, the account page with its device list, and the link in the navigation
 
 - [x] Explain the architecture to the owner, and agree how this is done. Agreed on 2026-12-31
-- [ ] Let a module add its own addresses (`/login`, `/signup`, `/account`) and something in the navigation. Today it gets one page under `/<its name>`
-- [ ] Rename `account` to `session` in the core. It stays there because syncing needs it too
-- [ ] Move the screens into `modules/auth`, with the device list and its requests
+- [x] Let a module add its own addresses (`/login`, `/signup`, `/account`) and something in the navigation. Today it gets one page under `/<its name>`
+- [x] Rename `account` to `session` in the core. It stays there because syncing needs it too
+- [x] Move the screens into `modules/auth`, with the device list and its requests
 
 ## Small fixes in this app
 
