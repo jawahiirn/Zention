@@ -28,6 +28,11 @@ What the app does not do yet:
 - It uses the first workspace a person owns. There is no way to switch.
 - Notes written before sign-in go to the first account that signs in on that device. The old storage is kept.
 
+## New screens and the copy: not checked
+
+- Nothing of the new screens has been looked at on a real phone, or signed in on the live site. Google sign-in was not tried on the new login screen.
+- A copy brings back notes that are gone from the device, not ones in the trash, nor words deleted from a note that still exists. When nothing is missing it offers no button, even if a page lost only its text.
+
 ## Skipped on purpose
 
 | What | Why |
