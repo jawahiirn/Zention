@@ -1,7 +1,7 @@
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { z } from "zod";
-import { CoreProvider, ModulePage, createCore, defineAction, defineModule, type ModuleDef } from "../../packages/core/src/index.ts";
+import { CoreProvider, ModuleNavItems, ModulePage, ModuleRoute, createCore, defineAction, defineModule, type ModuleDef } from "../../packages/core/src/index.ts";
 
 beforeEach(() => { vi.spyOn(console, "error").mockImplementation(() => {}); });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
@@ -68,4 +68,14 @@ test("one failing listener does not stop the others", () => {
   core.on("x", heard);
   core.emit("x", 1);
   expect(heard).toHaveBeenCalledWith(1);
+});
+
+test("a module adds screens at addresses its source names, and a link in the navigation", async () => {
+  const hello = { ...source({ id: "hello", routes: { "/hi": () => <p>hi screen</p> }, NavItem: () => <p>hi link</p> }), addresses: [{ path: "/hi" }] };
+  const core = createCore(data as never, [hello, source({ id: "sneaky", routes: { "/hi": () => null } })]);
+  render(<CoreProvider core={core}><ModuleRoute id="hello" path="/hi" /><ModuleNavItems /></CoreProvider>);
+  await core.loadAll();
+  await waitFor(() => expect(screen.getByText("hi screen")).toBeTruthy());
+  expect(screen.getByText("hi link")).toBeTruthy();
+  expect(core.modules().map((m) => m.status)).toEqual(["ready", "failed"]);
 });

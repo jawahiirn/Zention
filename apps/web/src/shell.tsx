@@ -1,4 +1,4 @@
-import { CoreProvider, ModulePage, useModules, useSyncStatus, type Core } from "@zention/core";
+import { CoreProvider, ModuleNavItems, ModulePage, ModuleRoute, useCore, useModules, useSyncStatus, type Core } from "@zention/core";
 import { buttonVariants, cn } from "@zention/design";
 import { NavLink, Navigate, Route, Routes, useParams } from "react-router";
 import { AccountLink, AccountPage, type AccountSetup } from "./account/account-page.tsx";
@@ -9,10 +9,16 @@ export const Shell = ({ core, signIn }: { core: Core; signIn: AccountSetup | nul
     <Routes>
       {signIn && <Route path="/login" element={<LoginPage {...signIn} />} />}
       {signIn && <Route path="/signup" element={<LoginPage {...signIn} isNew />} />}
+      {moduleRoutes(core, true)}
       <Route path="*" element={<Workspace signIn={signIn} />} />
     </Routes>
   </CoreProvider>
 );
+
+/** The addresses modules ask for, with or without the navigation around them. */
+const moduleRoutes = (core: Core, whole: boolean) => core.sources().flatMap((s) => (s.addresses ?? [])
+  .filter((a) => !!a.whole === whole)
+  .map((a) => <Route key={a.path} path={a.path} element={<ModuleRoute id={s.id} path={a.path} />} />));
 
 /** Everything with the navigation around it. */
 const Workspace = ({ signIn }: { signIn: AccountSetup | null }) => (
@@ -21,6 +27,7 @@ const Workspace = ({ signIn }: { signIn: AccountSetup | null }) => (
     <main className="min-h-0">
       <Routes>
         {signIn && <Route path="/account" element={<AccountPage account={signIn.account} />} />}
+        {moduleRoutes(useCore(), false)}
         <Route path="/:moduleId/*" element={<CurrentModule />} />
         <Route path="/" element={<Navigate to="/notes" replace />} />
       </Routes>
@@ -31,7 +38,8 @@ const Workspace = ({ signIn }: { signIn: AccountSetup | null }) => (
 const CurrentModule = () => <ModulePage id={useParams().moduleId!} />;
 
 function Navigation({ signIn }: { signIn: AccountSetup | null }) {
-  const modules = useModules();
+  const core = useCore();
+  const modules = useModules().filter((m) => core.sources().find((s) => s.id === m.id)?.tab !== false);
   return (
     <nav className="flex items-center gap-2 border-b bg-muted px-4 py-2" aria-label="Main">
       <span className="mr-2 font-semibold">Zention</span>
@@ -41,6 +49,7 @@ function Navigation({ signIn }: { signIn: AccountSetup | null }) {
         </NavLink>
       ))}
       <Status />
+      <ModuleNavItems />
       {signIn && <AccountLink account={signIn.account} />}
     </nav>
   );
