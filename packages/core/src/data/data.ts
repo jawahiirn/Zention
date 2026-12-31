@@ -18,6 +18,9 @@ export type DataStore = {
 };
 export type Data = Awaited<ReturnType<typeof openData>>;
 
+/** What the server has for one collection after our cursor. */
+type Changes = { rows: Row[]; next: string; more: boolean };
+
 type Entry = DataStore & { name: string; show: (changes: ((get: (id: string) => Row | undefined) => Row)[]) => void };
 
 /** Without a `server` nothing is contacted. Changes stay queued, ready for when there is one. */
@@ -128,17 +131,19 @@ export async function openData(opts: { name: string; server: Server | null }) {
     }
   }
 
+  /** One request covers every collection. It asks again while one of them has more. */
   async function pull() {
-    for (const entry of entries.values()) {
-      for (let more = true; more; ) {
-        const since = await local.position(entry.name);
-        const page = (await server!.request("GET", `/sync/pull?collection=${encodeURIComponent(entry.name)}&since=${since}`)) as { rows: Row[]; next: number; more: boolean };
-        if (page.next !== since) {
-          await local.saveRows(entry.name, page.rows, page.next);
-          receive(entry.name, page.rows);
-          channel.postMessage({ collection: entry.name, rows: page.rows });
-        }
-        more = page.more;
+    for (let more = entries.size > 0; more; ) {
+      const names = [...entries.keys()];
+      const cursors = Object.fromEntries(await Promise.all(names.map(async (name) => [name, await local.cursor(name)] as const)));
+      const { collections } = (await server!.request("POST", "/sync/pull", { cursors })) as { collections: Record<string, Changes> };
+      more = false;
+      for (const [name, { rows, next, more: rest }] of Object.entries(collections)) {
+        more ||= rest;
+        if (next === cursors[name]) continue;
+        await local.saveRows(name, rows, next);
+        receive(name, rows);
+        channel.postMessage({ collection: name, rows });
       }
     }
   }
