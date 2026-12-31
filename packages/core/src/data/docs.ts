@@ -89,17 +89,25 @@ export function createDocs(opts: { dbName: string; server: Server | null; local:
     let timer: ReturnType<typeof setTimeout> | undefined;
     let wait = 1000;
     let closed = false;
-    const again = () => {
-      provider?.destroy();
-      provider = null;
+    let next: (() => void) | null = null; // what to do when the wait is over
+    const later = (work: () => void) => {
       clearTimeout(timer);
-      if (!closed) timer = setTimeout(() => void start(), wait);
+      if (closed) return;
+      next = work;
+      timer = setTimeout(hurry, wait);
       wait = Math.min(wait * 2, 60_000);
+    };
+    /** Tries at once, when there is reason to think the trouble is over. */
+    const hurry = () => {
+      clearTimeout(timer);
+      const work = next;
+      next = null;
+      work?.();
     };
     const start = async () => {
       const full = await name();
       if (closed) return;
-      if (!full) return again();
+      if (!full) return later(() => void start());
       provider = new HocuspocusProvider({
         name: `${server!.workspaceId}/${full}`,
         document: ydoc,
@@ -107,13 +115,13 @@ export function createDocs(opts: { dbName: string; server: Server | null; local:
         awareness: null,
         token: () => server!.ticket(),
         onSynced: () => { wait = 1000; on.synced?.(); },
-        onAuthenticationFailed: () => queueMicrotask(again),
+        onAuthenticationFailed: () => later(() => void provider?.authenticate()),
         onStateless: ({ payload }) => on.message?.(payload),
       });
       provider.attach();
     };
     void start().catch((e) => console.error("Could not connect to the server", e));
-    return { provider: () => provider, close: () => { closed = true; clearTimeout(timer); provider?.destroy(); } };
+    return { provider: () => provider, hurry, close: () => { closed = true; clearTimeout(timer); provider?.destroy(); } };
   }
 
   /** One page's text, which is named by its row's collection and id. */
@@ -132,6 +140,8 @@ export function createDocs(opts: { dbName: string; server: Server | null; local:
       close: link.close,
       /** Sends what is new, and says whether the server has stored it, which is more than received it. */
       async store() {
+        // The row has been sent by now, if the page was refused for the lack of it.
+        link.hurry();
         const synced = () => !!link.provider()?.isSynced && !link.provider()!.hasUnsyncedChanges;
         if (!(await until(synced, 5000))) return false;
         const asked = crypto.randomUUID();

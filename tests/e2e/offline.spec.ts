@@ -219,6 +219,21 @@ test("text stays unsent until the server says it has stored it", async ({ page }
   await expect(status(page)).toHaveText("All changes synced", { timeout: 20_000 });
 });
 
+test("text of a page made while the server is away is sent soon after its row", async ({ page }) => {
+  // Requests fail, while the live connection stays up.
+  let cut = false;
+  await page.route("**/sync/**", (route) => (cut ? route.abort() : route.continue()));
+  await start(page);
+  cut = true;
+  await newNote(page, "Row comes later");
+  await text(page).click();
+  await page.keyboard.type("Text waits for it");
+  await page.waitForTimeout(8_000); // refused several times by now, and waiting longer each time
+  cut = false;
+  await page.evaluate(() => window.dispatchEvent(new Event("online")));
+  await expect(status(page)).toHaveText("All changes synced", { timeout: 6_000 });
+});
+
 test("the notes module runs with only the core", async ({ page }) => {
   const errors: string[] = [];
   failOnErrors(page, errors);

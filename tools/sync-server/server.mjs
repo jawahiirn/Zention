@@ -87,6 +87,11 @@ const server = new Server({
     } catch (e) { console.error(e); send(400, { error: String(e) }); }
     throw null; // tells Hocuspocus the request is answered
   },
+  // As the real API: a page's text is refused until its row has arrived.
+  async onAuthenticate({ documentName }) {
+    const [workspace, collection, key] = documentName.split("/");
+    if (collection !== "_changes" && !getRow.get(workspace, collection, key)) throw { reason: "unknown_row" };
+  },
   async onLoadDocument({ documentName, document }) {
     const saved = getDoc.get(documentName);
     if (saved) Y.applyUpdate(document, saved.state);
