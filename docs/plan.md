@@ -277,7 +277,7 @@ Sizes are relative, not time estimates. Each ends with something you can use or 
 
 Before milestone 3 goes live, close the backend gaps: turn off `synchronize`, restrict CORS, limit sign-in attempts, hide the API docs, add a licence.
 
-The new app replaced the old one on zention.netlify.app on 2026-12-29, at the owner's choice, before there is an API: it keeps notes on the device only. The old deploy (`598c6d9`) is still in Netlify and can be published again; its data stays in Convex and EdgeStore until the migration. `netlify.toml` holds the build settings. Automatic publishing is locked, so a push to `main` only makes a preview until someone publishes it in Netlify. The API cannot run as part of the static Netlify site, so it keeps its own host (Render today) and is released separately.
+The new app replaced the old one on zention.netlify.app on 2026-12-29, at the owner's choice, before there is an API: it keeps notes on the device only. The old deploy (`598c6d9`) is still in Netlify and can be published again; its data stays in Convex and EdgeStore until the migration. `netlify.toml` holds the build settings. Netlify publishes by itself only from a branch named `develop`, which does not exist on GitHub, so a push to `main` only makes a preview until someone publishes it in Netlify. The API cannot run as part of the static Netlify site, so it keeps its own host (Render today) and is released separately.
 
 ## 11. Data migration (Decided: all data, later)
 

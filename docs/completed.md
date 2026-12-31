@@ -4,6 +4,8 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2026-12-31
 
+**The base of the new design is on the live site** (`main@ae7a710`), published at the owner's request. Checked: the live site serves the new fonts and styles, `/login` opens, and `/api` still reaches the API.
+
 **Everything that can be pressed shows it** (`feat/design-hover`). This finishes the base of the new design.
 - Under the mouse, or a finger, filled buttons get darker and the others get the `accent` background. A button that opened a menu will keep it; the app has no menus yet.
 - Checked with the build, 47 unit tests and 9 browser tests, and by hovering in a test browser.
