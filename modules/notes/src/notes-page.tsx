@@ -3,6 +3,7 @@ import { Button, Input, Message } from "@zention/design";
 import { useState } from "react";
 import { Route, Routes, useNavigate, useParams } from "react-router";
 import { NoteEditor } from "./editor.tsx";
+import { useIdeaList } from "./idea-list.ts";
 
 export type Note = { title: string; createdAt: number; deleted: boolean };
 
@@ -39,7 +40,12 @@ function NotePage({ onDelete }: { onDelete: (id: string) => void }) {
         <Input className="h-auto flex-1 rounded-none border-0 bg-transparent p-0 font-display text-3xl font-bold shadow-none md:text-4xl md:pointer-coarse:text-4xl dark:bg-transparent" data-writing aria-label="Title" placeholder="Untitled" value={note.title ?? ""} onChange={(e) => void write(id, { title: e.target.value })} />
         <Button variant="ghost" onClick={() => { void write(id, { deleted: true }); onDelete(id); navigate("/notes"); }}>Delete</Button>
       </div>
-      <NoteEditor id={id} />
+      <ListedEditor id={id} />
     </article>
   );
+}
+
+/** The page's text, with its ideas kept in the list. */
+function ListedEditor({ id }: { id: string }) {
+  return <NoteEditor id={id} onText={useIdeaList(id)} />;
 }

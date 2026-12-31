@@ -7,11 +7,12 @@ import { useEffect, useMemo, useState } from "react";
 import { deviceProvider } from "./device-provider.ts";
 import { IdeaIdsPlugin } from "./ideas.ts";
 
-export function NoteEditor({ id }: { id: string }) {
+/** `onText` is told what the page says once it is open, and after every change. */
+export function NoteEditor({ id, onText }: { id: string; onText?: (value: unknown[]) => void }) {
   const doc = useDoc(id);
   const blocks = useBlocks();
   // A new set of blocks means a new editor. The text lives in the document, so nothing is lost.
-  return doc ? <Editor key={blocks.map((b) => b.type).join()} doc={doc} blocks={blocks} /> : null;
+  return doc ? <Editor key={blocks.map((b) => b.type).join()} doc={doc} blocks={blocks} onText={onText} /> : null;
 }
 
 /** Turns a block from any module into something this editor can show. */
@@ -45,7 +46,7 @@ export const createPlugins = (blocks: BlockDef[], doc: Pick<OpenDoc, "ydoc">) =>
 
 const TEXT = "min-h-[50vh] font-reading text-[1.0625rem] leading-7 outline-none [&_blockquote]:my-2 [&_blockquote]:border-l-3 [&_blockquote]:border-primary [&_blockquote]:pl-4 [&_h1]:mt-6 [&_h1]:text-2xl [&_h2]:mt-5 [&_h2]:text-xl [&_h3]:mt-4 [&_h3]:text-lg";
 
-function Editor({ doc, blocks }: { doc: OpenDoc; blocks: BlockDef[] }) {
+function Editor({ doc, blocks, onText }: { doc: OpenDoc; blocks: BlockDef[]; onText?: (value: unknown[]) => void }) {
   const [ready, setReady] = useState(false);
   const plugins = useMemo(() => createPlugins(blocks, doc), [blocks, doc]);
   const editor = usePlateEditor({ plugins, skipInitialization: true }, [plugins]);
@@ -59,6 +60,8 @@ function Editor({ doc, blocks }: { doc: OpenDoc; blocks: BlockDef[] }) {
     return () => { current = false; editor.getApi(YjsPlugin).yjs.destroy(); setReady(false); };
   }, [editor, doc.id]);
 
+  useEffect(() => { if (ready) onText?.(editor.children); }, [ready]);
+
   const insert = (type: string, data?: Record<string, unknown>) => {
     // Plate keeps paragraphs inside a quote. Bare text there gets rebuilt, which loses the cursor.
     const children = type === "blockquote" ? [{ type: "p", children: [{ text: "" }] }] : [{ text: "" }];
@@ -66,7 +69,7 @@ function Editor({ doc, blocks }: { doc: OpenDoc; blocks: BlockDef[] }) {
     editor.tf.focus();
   };
   return (
-    <Plate editor={editor}>
+    <Plate editor={editor} onValueChange={({ value }) => { if (ready) onText?.(value); }}>
       <div className="my-2 -ml-3 flex flex-wrap" role="toolbar" aria-label="Insert" inert={!ready} onMouseDown={(e) => e.preventDefault() /* keep typing in the text */}>
         <Button variant="ghost" size="sm" onClick={() => insert("h2")}>Heading</Button>
         <Button variant="ghost" size="sm" onClick={() => insert("blockquote")}>Quote</Button>

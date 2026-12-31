@@ -11,7 +11,7 @@ export default defineModule({
   Page: NotesPage,
   Sidebar: NotesSidebar,
   BarAction: NewNoteInBar,
-  collections: [{ name: "items" }],
+  collections: [{ name: "items" }, { name: "ideas" }],
   blocks: [{ type: "notes.idea", label: "Idea", initial: { stage: "Spark" }, View: IdeaBlock }],
   actions: [createNote],
 });

@@ -4,6 +4,8 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2027-01-01
 
+**A list of ideas** (`feat/idea-list`): each idea has a row of its own (`notes.ideas`), updated half a second after writing stops. Not seen anywhere yet. An idea is marked removed only if it was seen on the page and then went. Checked: unit tests.
+
 **Each idea has an id that stays** (`feat/idea-ids`). A pasted idea, or the second half of one split with Enter, gets a new one. So does an idea cut and pasted to move it. Checked: two unit tests.
 
 **Choose any stage** (`feat/stage-menu`): pressing an idea's stage opens a menu with all four, so it can go forward or back. Checked: build, tests and a browser test.
