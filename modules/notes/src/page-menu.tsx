@@ -1,4 +1,4 @@
-import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@zention/design";
+import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@zention/design";
 import { CornerUpRight, Ellipsis, FilePlus, Image, Shapes, Star, Trash2 } from "lucide-react";
 
 /** What can be done with the open page. */
@@ -14,7 +14,8 @@ export function PageMenu({ favourite, onFavourite, onAddInside, onMove, onCover,
         <DropdownMenuItem onSelect={onMove}><CornerUpRight aria-hidden="true" />Move to…</DropdownMenuItem>
         <DropdownMenuItem onSelect={onIcon}><Shapes aria-hidden="true" />Change icon</DropdownMenuItem>
         <DropdownMenuItem onSelect={onCover}><Image aria-hidden="true" />Change cover</DropdownMenuItem>
-        <DropdownMenuItem onSelect={onTrash}><Trash2 aria-hidden="true" />Move to trash</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="destructive" onSelect={onTrash}><Trash2 aria-hidden="true" />Move to trash</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
