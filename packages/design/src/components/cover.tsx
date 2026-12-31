@@ -1,0 +1,100 @@
+import * as React from "react"
+import { cn } from "cn"
+
+/*
+ * The drawn scenes a page can have at its top. They come with the app, so they work offline.
+ * A small piece of the same drawing is the page's picture in lists.
+ */
+
+const POTS = [
+  { x: 120, pot: "fill-cover-brick" },
+  { x: 260, pot: "fill-cover-lake" },
+  { x: 400, pot: "fill-marigold" },
+  { x: 540, pot: "fill-cover-brick" },
+  { x: 680, pot: "fill-cover-plum" },
+]
+
+/* Leaves fanning up from a pot, whose rim is at y = 180. */
+function Plant({ x, size }: { x: number; size: number }) {
+  return (
+    <g transform={`translate(${x} 180) scale(${size})`}>
+      {[-55, -20, 15, 50].map((angle, i) => (
+        <ellipse key={angle} cx="0" cy="-30" rx="11" ry="32" transform={`rotate(${angle})`} className={i % 2 ? "fill-cover-pine" : "fill-cover-moss"} />
+      ))}
+    </g>
+  )
+}
+
+const Balcony = () => (
+  <>
+    <rect width="800" height="260" className="fill-scene-sky" />
+    <circle cx="590" cy="72" r="34" className="fill-marigold" />
+    <path d="M0 140V96h90v30h80V78h70v62h120v-36h90v36h110V88h80v34h60V70h100v70Z" className="fill-scene-far" />
+    <rect y="232" width="800" height="28" className="fill-scene-ground" />
+    <path d="M0 150h800" strokeWidth="8" className="stroke-scene-wood" />
+    <path d={Array.from({ length: 27 }, (_, i) => `M${10 + i * 30} 150v82`).join("")} strokeWidth="4" className="stroke-scene-wood" />
+    {POTS.map(({ x, pot }) => (
+      <g key={x}>
+        <Plant x={x} size={1} />
+        <path d={`M${x - 30} 184h60l-8 50h-44Z`} className={pot} />
+        <rect x={x - 34} y="178" width="68" height="12" rx="3" className={pot} />
+      </g>
+    ))}
+  </>
+)
+
+const BOOKS: [x: number, height: number, width: number, colour: string][] = [
+  [70, 70, 22, "fill-cover-brick"], [96, 58, 18, "fill-cover-lake"], [118, 76, 26, "fill-cover-pine"], [148, 62, 16, "fill-marigold"],
+  [360, 66, 24, "fill-cover-plum"], [388, 74, 18, "fill-cover-moss"], [410, 54, 28, "fill-cover-lake"], [640, 72, 20, "fill-cover-brick"], [664, 64, 26, "fill-cover-pine"],
+]
+
+const Shelf = () => (
+  <>
+    <rect width="800" height="260" className="fill-scene-wall" />
+    {[110, 214].map((y) => <rect key={y} x="40" y={y} width="720" height="10" rx="3" className="fill-scene-wood" />)}
+    {BOOKS.map(([x, height, width, colour]) => <rect key={x} x={x} y={110 - height} width={width} height={height} rx="2" className={colour} />)}
+    {BOOKS.map(([x, height, width, colour]) => <rect key={x} x={730 - x} y={214 - height} width={width} height={height} rx="2" className={colour} />)}
+    <path d="M230 110l14-44h40l14 44Z" className="fill-marigold" />
+    <circle cx="530" cy="86" r="24" className="fill-cover-lake" />
+    <Plant x={250} size={0.8} />
+    <path d="M226 180h48l-6 34h-36Z" className="fill-cover-brick" />
+  </>
+)
+
+const Window = () => (
+  <>
+    <rect width="800" height="260" className="fill-scene-wall" />
+    <rect x="130" y="24" width="540" height="190" rx="28" className="fill-scene-sky" />
+    <circle cx="540" cy="80" r="26" className="fill-marigold" />
+    <path d="M130 160q110-70 230-10t200-20q60-20 110 10v46q0 28-28 28H158q-28 0-28-28Z" className="fill-scene-far" />
+    <path d="M130 186q140-40 270 0t270-6v6q0 28-28 28H158q-28 0-28-28Z" className="fill-cover-moss" />
+    <rect x="130" y="24" width="540" height="190" rx="28" fill="none" strokeWidth="12" className="stroke-scene-wood" />
+    <path d="M400 24v190" strokeWidth="8" className="stroke-scene-wood" />
+    <rect x="100" y="214" width="600" height="14" rx="4" className="fill-scene-wood" />
+    <path d="M190 184h38v22q0 8-8 8h-22q-8 0-8-8Z" className="fill-cover-brick" />
+  </>
+)
+
+const DRAWINGS = { balcony: Balcony, shelf: Shelf, window: Window }
+
+export type Scene = keyof typeof DRAWINGS
+export const SCENES: { scene: Scene; name: string }[] = [
+  { scene: "balcony", name: "Balcony" },
+  { scene: "shelf", name: "Shelf" },
+  { scene: "window", name: "Train window" },
+]
+
+/** The scene of that name, or nothing for a name this version of the app does not have. */
+export const sceneOf = (value: unknown): Scene | undefined => SCENES.find((s) => s.scene === value)?.scene
+
+/* It fills the box it is given, keeping the bottom of the drawing in view. Screen readers skip it. */
+function Cover({ scene, className, ...props }: React.ComponentProps<"svg"> & { scene: Scene }) {
+  const Drawing = DRAWINGS[scene]
+  return (
+    <svg data-slot="cover" data-scene={scene} viewBox="0 0 800 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" className={cn("block w-full", className)} {...props}>
+      <Drawing />
+    </svg>
+  )
+}
+
+export { Cover }

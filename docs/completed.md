@@ -8,6 +8,8 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2027-01-01
 
+**Three drawn scenes** (`feat/cover-scenes`): a balcony, a shelf and a train window, by day in light and at dusk in dark. Claude's own drawings after the design. Not on any page yet. Checked: build and a unit test.
+
 **Favourites** (`feat/favourites`): added and removed from the page menu, listed above the other pages. In a shared workspace everyone sees the same ones. Checked: build and browser tests.
 
 **"Move to…"** (`feat/move-page`): a window from the page menu lists where a page can go: the top, or inside any other page. The design does not draw it, so its look is Claude's choice. Checked: build and a browser test.

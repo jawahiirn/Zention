@@ -209,7 +209,7 @@ Milestone 3 without the editor. The split is Claude's proposal (2027-01-01). Pag
 - [x] Pages inside pages: "Add a page inside", a tree that folds, and a page inside a trashed page goes and comes back with it
 - [x] "Move to…": put a page inside another, or back at the top
 - [x] Favourites, at the top of the list
-- [ ] Three drawn scenes in `packages/design`, in light and dark
+- [x] Three drawn scenes in `packages/design`, in light and dark
 - [ ] "Change cover" in the page menu, and the cover above the title
 - [ ] A small piece of the cover beside each page in lists
 - [ ] Search titles and text, in a panel (Ctrl K)

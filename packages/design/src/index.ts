@@ -2,6 +2,7 @@ export { cn } from "cn";
 export * from "./components/alert.tsx";
 export * from "./components/badge.tsx";
 export * from "./components/button.tsx";
+export * from "./components/cover.tsx";
 export * from "./components/dialog.tsx";
 export * from "./components/disc.tsx";
 export * from "./components/dropdown-menu.tsx";
