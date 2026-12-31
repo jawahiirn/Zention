@@ -33,6 +33,7 @@ What we skipped on purpose, what does not work yet, and what nobody has checked.
 - Installing it as an app, and other browsers such as Edge or Safari.
 - Large amounts of notes, 1,000 or more.
 - Live connections on Render over many hours.
+- The design system's new pieces on a real phone, with a screen reader and with "reduce motion". Before the phone bar is used, `index.html` needs `viewport-fit=cover`, or it cannot know the phone's safe area.
 
 More technical ones are in section 13 of [plan.md](plan.md) and section 10 of [the contract](api/contract.md).
 
