@@ -6,6 +6,8 @@ Newest first.
 
 | Date | Before | Now | Why |
 |---|---|---|---|
+| 2027-01-01 | The logo, search, the save status and "+" were in the sidebar, and the status also on the page | One header across the top holds them; the sidebar is only for finding your way | the owner found it odd that the app had no header |
+| 2027-01-01 | Every theme but pine had a bright sidebar | Those sidebars are deep and quiet | the owner found them too bright |
 | 2026-12-31 | The screens come right after the design system; the sign-in module has no place in the order | The sign-in module comes between them | the owner wants those changes before the screens |
 | 2026-12-31 | The design comes first, then a copy of the notes; connecting to the API is step 5 | Sync first, then the rest of the design system, then the screens | the owner wants notes saved on the server, and on the device while offline |
 | 2026-12-31 | A shared component is added when a screen needs it | The design system is finished before the screens | the owner's choice, so that the screens go quickly |
@@ -29,6 +31,8 @@ Newest first.
 ## What holds now
 
 - The screens must match the drawings, with their eight colour themes and drawn page icons. A screen is done only after it was compared by eye with its drawing. *(Owner, 2027-01-01)*
+- Every screen has the app's header. On a phone it is on Pages and "You"; a page that fills the screen has the way back in its place. *(Owner, 2027-01-01; what is in it is Claude's proposal)*
+- Sidebars are dark, not bright; pine keeps its pale one. A theme's bright colour is only in small things there, such as the new-note button. *(Owner, 2027-01-01)*
 **The product**
 - Six goals: own editor, independent modules, offline, AI with MCP, closer to Notion, user themes. See section 2 of [plan.md](plan.md).
 - All old data will be moved, later.

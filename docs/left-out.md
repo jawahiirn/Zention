@@ -13,7 +13,6 @@ What we skipped on purpose, what does not work yet, and what nobody has checked.
 | Images, your own pictures as covers | the owner's decision. Pictures need file storage |
 | Lists, to-dos, code, tables and the "/" menu in the editor | milestone 3 |
 | Public sharing. Links from the old app no longer show their notes | the owner's decision, the API, and moving old data |
-| A screen for changing the theme. The parts for it exist | milestone 5 |
 | Notes from the old app | moving old data |
 
 ## Sync: not yet in the live app

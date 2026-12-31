@@ -1,5 +1,6 @@
 import { useCollection } from "@zention/core";
-import { Cover, Input, Message, iconOf } from "@zention/design";
+import { Button, Cover, Input, Message, cn, iconOf } from "@zention/design";
+import { Star } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Route, Routes, useLocation, useNavigate, useParams } from "react-router";
 import { NoteEditor } from "./editor.tsx";
@@ -66,12 +67,14 @@ function NotePage({ onDelete }: { onDelete: (id: string) => void }) {
   return (
     // The cover runs across the sheet; the writing under it keeps to a readable width.
     <article key={id} className="max-w-none!">
-      {scene && <Cover scene={scene} growth={growth} className="mb-6 h-32 w-full rounded-lg md:h-42" />}
-      <div className="mx-auto max-w-2xl">
-      <div className="flex items-center gap-2">
-        <Input className="h-auto flex-1 rounded-none border-0 bg-transparent p-0 font-display text-3xl font-bold shadow-none md:text-4xl md:pointer-coarse:text-4xl dark:bg-transparent" data-writing aria-label="Title" placeholder="Untitled" value={note.title ?? ""} onChange={(e) => void write(id, { title: e.target.value })} />
+      {/* Along the top of the sheet. The save status is in the shell's header. */}
+      <div className="-mt-2 mb-2 flex h-9 items-center justify-end gap-1">
+        <Button variant="ghost" size="icon" aria-label="Favourite" aria-pressed={!!note.favourite} onClick={() => void write(id, { favourite: !note.favourite })}><Star aria-hidden="true" className={cn(note.favourite && "fill-marigold text-marigold")} /></Button>
         <PageMenu onIcon={() => setPicking(true)} onCover={() => setChanging(true)} favourite={!!note.favourite} onFavourite={() => void write(id, { favourite: !note.favourite })} onAddInside={() => void create(id)} onMove={() => setMoving(true)} onTrash={() => { void write(id, { deleted: true }); onDelete(id); navigate("/notes"); }} />
       </div>
+      {scene && <Cover scene={scene} growth={growth} className="mb-6 h-32 w-full rounded-lg md:h-42" />}
+      <div className="mx-auto max-w-2xl">
+        <Input className="h-auto w-full rounded-none border-0 bg-transparent p-0 font-display text-3xl font-bold shadow-none md:text-4xl md:pointer-coarse:text-4xl dark:bg-transparent" data-writing aria-label="Title" placeholder="Untitled" value={note.title ?? ""} onChange={(e) => void write(id, { title: e.target.value })} />
       <ListedEditor id={id} />
       <IconDialog current={iconOf({ ...note, id })} open={picking} onOpenChange={setPicking} onChoose={(icon) => void write(id, { icon })} />
       <CoverDialog current={scene} open={changing} onOpenChange={setChanging} onChoose={(cover) => void write(id, { cover })} />

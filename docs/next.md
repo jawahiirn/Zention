@@ -20,7 +20,8 @@ The order of steps 5 to 7 is Claude's proposal. **The full editor comes last**, 
 
 The owner agreed on 2027-01-01, themes and page icons included. It comes before anything else left on this page. The editor is not part of it. **A part is ticked only after its screenshot was looked at beside the drawing.**
 
-- [x] The sidebar: logo and a small "+", "Pages" label, Trash, Settings, Account and the save status at the bottom
+- [x] The sidebar: "Pages" label, Trash, Settings and Account
+- [x] The app's header: logo, search, the save status and "New note"
 - [x] The cover runs across the whole sheet
 - [x] First visit: "Start with one page", with starters
 - [x] Phone: the bar with Pages, Search and You, the "You" screen, and "Continue writing"
@@ -29,9 +30,11 @@ The owner agreed on 2027-01-01, themes and page icons included. It comes before 
 - [x] A drawn icon for a page, chosen from its menu
 
 The parts above were worked from 5 of the 31 drawings. The other 26 follow, agreed on 2027-01-01, in this order. Editor parts (highlights, to-do lists, the "/" menu) stay for later.
-- [ ] Writing page, dark first: the balcony drawing as drawn, with its night version
-- [ ] Writing page: save status, star and page menu along the top of the sheet
-- [ ] Writing page: sidebar rows (Search with its keys at the right, the arrow at the end of a row, Account)
+- [x] Writing page, dark first: the balcony drawing as drawn, with its night version
+- [x] Writing page: star and page menu along the top of the sheet; the save status has moved to the header (no "Share" until public sharing is built)
+- [ ] Writing page: where the page is ("Pages / Balcony garden"), at the left of that row
+- [ ] Writing page: sidebar rows (the arrow at the end of a row, Account)
+- [ ] The app says both "page" and "note". Say "page" everywhere, as the drawings do
 - [ ] Page menu and the "Undo" message
 - [ ] Search
 - [ ] Ideas, then why an idea moved
