@@ -1,11 +1,12 @@
 import { useCollection } from "@zention/core";
-import { Cover, Input, Message } from "@zention/design";
+import { Cover, Input, Message, iconOf } from "@zention/design";
 import { useEffect, useState } from "react";
 import { Route, Routes, useLocation, useNavigate, useParams } from "react-router";
 import { NoteEditor } from "./editor.tsx";
 import { useIdeaList } from "./idea-list.ts";
 import { PageMenu } from "./page-menu.tsx";
 import { MoveDialog } from "./move-dialog.tsx";
+import { IconDialog } from "./icon-dialog.tsx";
 import { CoverDialog, coverOf, growthOf } from "./covers.tsx";
 import { useIdeas } from "./use-ideas.ts";
 import { useNewNote } from "./notes-sidebar.tsx";
@@ -15,7 +16,7 @@ import { TrashPage } from "./trash-page.tsx";
 import { FirstVisit } from "./first-visit.tsx";
 import { LAST_PAGE } from "./last-page.ts";
 
-export type Note = { title: string; createdAt: number; deleted: boolean; parentId?: string | null; favourite?: boolean; cover?: string | null };
+export type Note = { title: string; createdAt: number; deleted: boolean; parentId?: string | null; favourite?: boolean; cover?: string | null; icon?: string | null };
 
 export function NotesPage() {
   const navigate = useNavigate();
@@ -55,6 +56,7 @@ function NotePage({ onDelete }: { onDelete: (id: string) => void }) {
   const { ideas } = useIdeas();
   const [moving, setMoving] = useState(false);
   const [changing, setChanging] = useState(false);
+  const [picking, setPicking] = useState(false);
   useEffect(() => localStorage.setItem(LAST_PAGE, id), [id]);
   if (!ready) return null;
   if (!note) return <p className="text-muted-foreground">This note is not on this device.</p>;
@@ -68,9 +70,10 @@ function NotePage({ onDelete }: { onDelete: (id: string) => void }) {
       <div className="mx-auto max-w-2xl">
       <div className="flex items-center gap-2">
         <Input className="h-auto flex-1 rounded-none border-0 bg-transparent p-0 font-display text-3xl font-bold shadow-none md:text-4xl md:pointer-coarse:text-4xl dark:bg-transparent" data-writing aria-label="Title" placeholder="Untitled" value={note.title ?? ""} onChange={(e) => void write(id, { title: e.target.value })} />
-        <PageMenu onCover={() => setChanging(true)} favourite={!!note.favourite} onFavourite={() => void write(id, { favourite: !note.favourite })} onAddInside={() => void create(id)} onMove={() => setMoving(true)} onTrash={() => { void write(id, { deleted: true }); onDelete(id); navigate("/notes"); }} />
+        <PageMenu onIcon={() => setPicking(true)} onCover={() => setChanging(true)} favourite={!!note.favourite} onFavourite={() => void write(id, { favourite: !note.favourite })} onAddInside={() => void create(id)} onMove={() => setMoving(true)} onTrash={() => { void write(id, { deleted: true }); onDelete(id); navigate("/notes"); }} />
       </div>
       <ListedEditor id={id} />
+      <IconDialog current={iconOf({ ...note, id })} open={picking} onOpenChange={setPicking} onChoose={(icon) => void write(id, { icon })} />
       <CoverDialog current={scene} open={changing} onOpenChange={setChanging} onChoose={(cover) => void write(id, { cover })} />
       <MoveDialog id={id} pages={rows} open={moving} onOpenChange={setMoving} onMove={(parentId) => void write(id, { parentId })} />
       </div>

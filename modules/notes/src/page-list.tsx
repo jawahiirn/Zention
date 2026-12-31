@@ -1,7 +1,7 @@
 import { PageRow } from "@zention/design";
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router";
-import { CoverPiece } from "./covers.tsx";
+import { PagePicture } from "./covers.tsx";
 import type { Note } from "./notes-page.tsx";
 import { pageTree } from "./tree.ts";
 
@@ -27,7 +27,7 @@ export function PageList({ pages }: { pages: ({ id: string } & Partial<Note>)[] 
     const some = tree.inside(page.id).length > 0;
     return (
       <li key={page.id}>
-        <PageRow link={<NavLink to={`/notes/${page.id}`} />} picture={<CoverPiece page={page} />} depth={depth} open={open.has(page.id)} onToggle={some ? () => change([page.id], !open.has(page.id)) : undefined}>{page.title || "Untitled"}</PageRow>
+        <PageRow link={<NavLink to={`/notes/${page.id}`} />} picture={<PagePicture page={page} />} depth={depth} open={open.has(page.id)} onToggle={some ? () => change([page.id], !open.has(page.id)) : undefined}>{page.title || "Untitled"}</PageRow>
         {some && open.has(page.id) && <ul>{rows(page.id, depth + 1)}</ul>}
       </li>
     );

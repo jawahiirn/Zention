@@ -13,3 +13,4 @@ export * from "./components/page-row.tsx";
 export * from "./components/phone-bar.tsx";
 export * from "./components/save-status.tsx";
 export * from "./theme.ts";
+export * from "./components/page-icon.tsx";

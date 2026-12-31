@@ -3,7 +3,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle, Input, PageRow, 
 import { Search as Glass } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
-import { CoverPiece } from "./covers.tsx";
+import { PagePicture } from "./covers.tsx";
 import { pageText } from "./doc-ideas.ts";
 import { find } from "./find.ts";
 import type { Note } from "./notes-page.tsx";
@@ -71,7 +71,7 @@ function Finder({ pages, onClose }: { pages: Page[]; onClose: () => void }) {
           const page = tree.get(id)!;
           return (
             <li key={id}>
-              <PageRow className="h-auto py-1 pointer-coarse:h-auto" link={<button type="button" onClick={() => go(id)} />} picture={<CoverPiece page={page} />}>
+              <PageRow className="h-auto py-1 pointer-coarse:h-auto" link={<button type="button" onClick={() => go(id)} />} picture={<PagePicture page={page} />}>
                 <span className="block truncate">{page.title || "Untitled"}</span>
                 <span className="block truncate text-xs font-normal text-muted-foreground">{snippet}</span>
               </PageRow>

@@ -1,4 +1,4 @@
-import { Cover, Dialog, DialogContent, DialogDescription, DialogTitle, SCENES, sceneOf, type Growth, type Scene } from "@zention/design";
+import { Cover, Dialog, DialogContent, DialogDescription, DialogTitle, PageIcon, SCENES, iconOf, sceneOf, type Growth, type Scene } from "@zention/design";
 import { stageOf } from "./stages.tsx";
 
 /**
@@ -11,11 +11,8 @@ export function coverOf(page: { id: string; cover?: string | null }): Scene | un
   return sceneOf(page.cover) ?? SCENES[sum % SCENES.length]!.scene;
 }
 
-/** A small piece of a page's cover, for lists. A page without a cover keeps the space empty. */
-export function CoverPiece({ page }: { page: { id: string; cover?: string | null } }) {
-  const scene = coverOf(page);
-  return scene ? <Cover scene={scene} className="size-5 shrink-0 rounded-sm pointer-coarse:size-8" /> : <span className="size-5 shrink-0 pointer-coarse:size-8" />;
-}
+/** The drawing beside a page's name in lists. */
+export const PagePicture = ({ page }: { page: { id: string; icon?: string | null } }) => <PageIcon icon={iconOf(page)} />;
 
 /**
  * How far the cover has grown: just planted while every idea on the page is a spark, ripe when all are
