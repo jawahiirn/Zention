@@ -1,6 +1,6 @@
 import { useCollection } from "@zention/core";
 import { Cover, Input, Message } from "@zention/design";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Route, Routes, useLocation, useNavigate, useParams } from "react-router";
 import { NoteEditor } from "./editor.tsx";
 import { useIdeaList } from "./idea-list.ts";
@@ -13,6 +13,7 @@ import { pageTree } from "./tree.ts";
 import { IdeasPage } from "./ideas-page.tsx";
 import { TrashPage } from "./trash-page.tsx";
 import { FirstVisit } from "./first-visit.tsx";
+import { LAST_PAGE } from "./last-page.ts";
 
 export type Note = { title: string; createdAt: number; deleted: boolean; parentId?: string | null; favourite?: boolean; cover?: string | null };
 
@@ -54,6 +55,7 @@ function NotePage({ onDelete }: { onDelete: (id: string) => void }) {
   const { ideas } = useIdeas();
   const [moving, setMoving] = useState(false);
   const [changing, setChanging] = useState(false);
+  useEffect(() => localStorage.setItem(LAST_PAGE, id), [id]);
   if (!ready) return null;
   if (!note) return <p className="text-muted-foreground">This note is not on this device.</p>;
   if (pageTree(rows).trashed(note)) return <p className="text-muted-foreground">This page is in the trash.</p>;

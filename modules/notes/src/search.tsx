@@ -1,5 +1,5 @@
 import { useCore } from "@zention/core";
-import { Dialog, DialogContent, DialogDescription, DialogTitle, Input, PageRow } from "@zention/design";
+import { Dialog, DialogContent, DialogDescription, DialogTitle, Input, PageRow, PhoneBarItem } from "@zention/design";
 import { Search as Glass } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
@@ -12,9 +12,11 @@ import { pageTree } from "./tree.ts";
 type Page = { id: string } & Partial<Note>;
 
 /** The "Search" row, and Ctrl K from anywhere. */
-export function Search({ pages }: { pages: Page[] }) {
+export function Search({ pages, inBar }: { pages: Page[]; inBar?: boolean }) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
+    // A phone has a place in the bar instead; only the sidebar's listens for Ctrl K.
+    if (inBar) return;
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setOpen(true); }
     };
@@ -23,9 +25,11 @@ export function Search({ pages }: { pages: Page[] }) {
   }, []);
   return (
     <>
-      <PageRow link={<button type="button" onClick={() => setOpen(true)} />} picture={<Glass aria-hidden="true" />}>
-        <span className="flex justify-between gap-2">Search<span className="text-muted-foreground max-md:hidden">Ctrl K</span></span>
-      </PageRow>
+      {inBar ? <PhoneBarItem onClick={() => setOpen(true)}><Glass aria-hidden="true" />Search</PhoneBarItem> : (
+        <PageRow className="max-md:hidden" link={<button type="button" onClick={() => setOpen(true)} />} picture={<Glass aria-hidden="true" />}>
+          <span className="flex justify-between gap-2">Search<span className="text-muted-foreground">Ctrl K</span></span>
+        </PageRow>
+      )}
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="content-start max-md:h-[85dvh] md:top-24 md:w-140 md:translate-y-0">
           <DialogTitle>Search</DialogTitle>

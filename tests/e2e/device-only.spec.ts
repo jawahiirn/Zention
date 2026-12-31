@@ -58,8 +58,8 @@ test.describe("on a touch screen", () => {
     await page.getByRole("button", { name: "New note" }).tap();
     await page.getByRole("button", { name: "Idea" }).tap();
     await tall("Page menu", "Idea", /^Stage:/);
-    await page.getByRole("link", { name: "‹ Notes" }).tap();
-    await expect(page.getByRole("link", { name: "Untitled" })).toBeVisible();
+    await page.getByRole("link", { name: "‹ Pages" }).tap();
+    await expect(page.getByRole("link", { name: "Untitled", exact: true })).toBeVisible();
   });
 });
 

@@ -35,6 +35,10 @@ export type ModuleDef = {
   BarAction?: ComponentType;
   /** Beside the app's name at the top of the sidebar: a small button for the one thing the module starts. */
   HeaderAction?: ComponentType;
+  /** On a phone, a place of the module's own in that bar, such as search. */
+  BarItem?: ComponentType;
+  /** The module's part of a phone's "You" screen, such as who is signed in. */
+  You?: ComponentType;
   /** Shown at the end of the navigation. */
   NavItem?: ComponentType;
   collections?: CollectionDef[];

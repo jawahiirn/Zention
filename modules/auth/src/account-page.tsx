@@ -1,7 +1,7 @@
 import type { Session, User } from "@zention/core";
 import { Button, PageRow, buttonVariants, cn } from "@zention/design";
 import { useState, useSyncExternalStore } from "react";
-import { Navigate, NavLink } from "react-router";
+import { Navigate, NavLink, useLocation } from "react-router";
 import { Devices } from "./devices.tsx";
 
 export type AuthSetup = { session: Session; clientId: string };
@@ -10,8 +10,17 @@ export const useUser = (session: Session) => useSyncExternalStore(session.subscr
 
 export function AccountLink({ session }: { session: Session }) {
   const user = useUser(session);
+  // The "You" screen says all of this itself.
+  if (useLocation().pathname === "/you") return null;
   if (user) return <PageRow link={<NavLink to="/account" />}>Account</PageRow>;
   return <div className="flex gap-2"><NavLink to="/login" className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}>Log in</NavLink><NavLink to="/signup" className={cn(buttonVariants({ size: "sm" }))}>Sign up</NavLink></div>;
+}
+
+/** Who is signed in and where, or the way in. */
+export function AccountYou({ session }: { session: Session }) {
+  const user = useUser(session);
+  if (!user) return <div className="flex gap-2"><NavLink to="/login" className={cn(buttonVariants({ variant: "outline" }))}>Log in</NavLink><NavLink to="/signup" className={cn(buttonVariants())}>Sign up</NavLink></div>;
+  return <div className="grid gap-6"><SignedIn session={session} user={user} /><Devices key={user.id} session={session} /></div>;
 }
 
 export function AccountPage({ session }: { session: Session }) {

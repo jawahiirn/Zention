@@ -1,6 +1,6 @@
 export { startCore, createCore, type Core, type ModuleState, type ActionResult } from "./core.ts";
 export { CORE_VERSION, defineAction, defineModule, type ActionContext, type ActionDef, type BlockDef, type Address, type BlockProps, type ModuleDef, type ModuleSource } from "./module.ts";
-export { Boundary, CoreProvider, ModuleBarActions, ModuleHeaderActions, ModuleNavItems, ModulePage, ModuleRoute, ModuleSidebars, Problem, useBlocks, useCollection, useCore, useDoc, useModules, useSyncStatus } from "./react.tsx";
+export { Boundary, CoreProvider, ModuleBarActions, ModuleBarItems, ModuleYouParts, ModuleHeaderActions, ModuleNavItems, ModulePage, ModuleRoute, ModuleSidebars, Problem, useBlocks, useCollection, useCore, useDoc, useModules, useSyncStatus } from "./react.tsx";
 export { runAlone } from "./standalone.tsx";
 export { createSession, Refused, Unreachable, type Session, type User } from "./session.ts";
 export type { DataStore, SyncStatus } from "./data/data.ts";
