@@ -177,8 +177,9 @@ test("a change the server refuses is replaced by the server's row, and said", as
   await expect(status(page)).toHaveText("All changes synced");
   await page.route("**/sync/push", async (route) => {
     const { ops } = route.request().postDataJSON();
-    const id = ops[0].key;
-    const row = { id, title: "The server's", createdAt: 1, deleted: false, _at: { title: "0", createdAt: "0", deleted: "0" } };
+    const { key: id, at } = ops[0];
+    // Stamped like the refused change, so a late pull of the older real row does not replace it.
+    const row = { id, title: "The server's", createdAt: 1, deleted: false, _at: { title: at, createdAt: at, deleted: at } };
     await route.fulfill({ json: { results: ops.map((op: { opId: string }) => ({ opId: op.opId, status: "refused", code: "invalid", row })) } });
   });
   await title(page).fill("Not allowed");
