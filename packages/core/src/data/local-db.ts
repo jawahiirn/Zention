@@ -50,6 +50,13 @@ export async function openLocalDb(name: string) {
 
   return {
     rows: async (collection: string) => (await all<Row>("rows", IDBKeyRange.bound([collection], [collection, []]))).map(([, row]) => row),
+    /** Which collection a row is in. Page text is known only by the row's id. */
+    collectionOf: (id: string) =>
+      new Promise<string | null>((resolve, reject) => {
+        const req = db.transaction("rows").objectStore("rows").getAllKeys();
+        req.onsuccess = () => resolve((req.result as [string, string][]).find(([, key]) => key === id)?.[0] ?? null);
+        req.onerror = () => reject(req.error);
+      }),
     /** The rows of every collection, each with the name of its collection. */
     allRows: async () => (await all<Row>("rows")).map(([key, row]) => [(key as [string, string])[0], row] as const),
     /** Saves a change and queues it for sending in one step, so there is never one without the other. */
