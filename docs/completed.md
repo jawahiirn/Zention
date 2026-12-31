@@ -4,6 +4,8 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2026-12-31
 
+**The newest app is on the live site** (`main@3dcfcb0`). Checked: the live site serves the new build, opens signed in, and `/api` reaches the API. 50 unit tests and 10 browser tests passed first.
+
 **The app can put all notes into one file** (`feat/notes-copy-file`). Nothing in the app offers it yet.
 - `core.makeCopy()` gives the file's contents: format version 1, every row, deleted notes too, and the text of every page. Nothing about sign-in.
 - Checked with a browser test that writes notes and reads them back from the copy, besides the build and the other tests.
