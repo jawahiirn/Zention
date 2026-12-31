@@ -6,6 +6,7 @@ Newest first.
 
 | Date | Before | Now | Why |
 |---|---|---|---|
+| 2026-12-31 | The screens come right after the design system; the sign-in module has no place in the order | The sign-in module comes between them | the owner wants those changes before the screens |
 | 2026-12-31 | The design comes first, then a copy of the notes; connecting to the API is step 5 | Sync first, then the rest of the design system, then the screens | the owner wants notes saved on the server, and on the device while offline |
 | 2026-12-31 | A shared component is added when a screen needs it | The design system is finished before the screens | the owner's choice, so that the screens go quickly |
 | 2026-12-31 | The full editor is milestone 3, right after the four new features | The editor comes last, after everything else is built | once the editor starts, the owner will keep going until it matches Notion, which takes time |

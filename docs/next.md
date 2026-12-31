@@ -4,16 +4,17 @@
 
 ## The order
 
-The owner set steps 1 to 3 on 2026-12-31. Take the first unticked part of the first step that is not finished.
+The owner set steps 1 to 4 on 2026-12-31. Take the first unticked part of the first step that is not finished. **When a step is done, its work is merged and published, and the next one starts without asking.**
 
 1. **Sync:** notes reach the server, and wait on the device while offline
 2. **Finish the design system:** tokens and shared components, not screens. It touches other files than sync, so it can run beside it
-3. **Build the screens** with it, quickly
-4. **Finish "a copy you hold"**
-5. **All ideas in one place**, then **why an idea moved**
-6. **Pages** (milestone 3 without the editor), with covers, and then **a cover that grows**
+3. **Sign-in as its own module.** It starts when sync is done, since both change the same code. Before the screens, so the sign-in screens are restyled once, in their new home
+4. **Build the screens**, quickly
+5. **Finish "a copy you hold"**
+6. **All ideas in one place**, then **why an idea moved**
+7. **Pages** (milestone 3 without the editor), with covers, and then **a cover that grows**
 
-The order of steps 4 to 6 is Claude's proposal. **The full editor comes last**, after everything else on this page and in "After that". The owner decided this on 2026-12-31. Today's editor gets fixes only.
+The order of steps 5 to 7 is Claude's proposal. **The full editor comes last**, after everything else on this page and in "After that". The owner decided this on 2026-12-31. Today's editor gets fixes only.
 
 ## Sync (step 1)
 
@@ -99,7 +100,7 @@ On the owner's computer it is in `D:\Projects\Build\nestjs\zention-api`. It is o
 
 Useful parts of the old backend: Google sign-in, workspaces, roles, invitations. Not its passwords, guest role or token code: that keeps one refresh token per person, so signing in on a phone signs out the laptop.
 
-## Authentication as its own module
+## Authentication as its own module (step 3)
 
 The owner decided this on 2026-12-31. Today the screens are in `apps/web/src/account`, and the token client is `packages/core/src/account.ts`. The names are the owner's: `auth` for the module, `session` for what stays in the core. The split and the parts are Claude's proposal, for this app only.
 
@@ -116,7 +117,7 @@ The owner decided this on 2026-12-31. Today the screens are in `apps/web/src/acc
 - [x] Browser tests run in two worktrees at once: each checkout has ports of its own and reuses no server (`fix/e2e-own-ports`)
 - [ ] `packages/core/src/data/merge.ts` drops a field named like something every object has, such as `toString`, when the row already exists. The contract allows such names, and the API keeps them
 
-## Move to the new design (steps 2 and 3)
+## Move to the new design (steps 2 and 4)
 
 The owner decided this on 2026-12-30. It is work in this app only, so it can go on beside the API. What the design is, with its links: section 8 of [plan.md](plan.md). The order is Claude's proposal.
 
@@ -144,7 +145,7 @@ The owner wants it finished in the next pull request or phase. So it may be one 
 
 Not in it: the "/" menu and the format bar (editor), and the cover drawings (pages).
 
-**The screens (step 3)**
+**The screens (step 4)**
 - [ ] The disc in the Idea block, for its four stages
 - [ ] The save status in place of today's words
 - [ ] Desktop: the sidebar on the ground, and the sheet beside it. First explain to the owner how the shell's sidebar gets the list of notes from the Notes module, since the shell must not know about notes
@@ -163,11 +164,11 @@ Not in it: the "/" menu and the format bar (editor), and the cover drawings (pag
 
 **Done when** every screen the app has today matches the design in light and dark, on a phone and on a desktop, and changing the primary colour still changes all of them.
 
-## The four new features (steps 4 to 6)
+## The four new features (steps 5 to 7)
 
 The owner agreed to all four on 2026-12-30, the copy first among them. They are drawn in the [screens](https://claude.ai/artifact/661H7zxMqNtUPFoHPg8oJz). They are work in this app only. The order of the parts is Claude's proposal.
 
-**1. A copy you hold.** Its Settings page uses the new screen from step 3.
+**1. A copy you hold.** Its Settings page uses the new screen from step 4.
 - [x] Make one file with all notes, in `packages/core`. It says which version of the format it is, and holds nothing about sign-in
 - [ ] A Settings page with "Your notes": save a copy, and the date of the last one. If the new Settings screen is not there yet, a plain page
 - [ ] Read a copy and list what would come back, without changing anything. A damaged file, another program's file or a newer format is refused
