@@ -4,6 +4,8 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2027-01-01
 
+**First parts of the new screens** (`feat/save-status`, `feat/idea-disc`, `feat/undo-delete`): the save status has the disc, an idea's stage shows how full it is, and a deleted note can be brought back with "Undo". Checked: build, 62 unit tests, 16 browser tests. Merged; not yet published or looked at on the live site.
+
 **Sign-in is a module of its own** (`modules/auth`). Nothing looks different.
 - The login, sign-up and account pages, the Google button, the device list and its requests moved there. The core keeps the `session`.
 - A module can now have addresses of its own and a place in the navigation.
