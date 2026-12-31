@@ -66,12 +66,14 @@ test.describe("on a touch screen", () => {
 test("between a phone and a desktop the sidebar is folded away, and opens over the page", async ({ page }) => {
   await page.setViewportSize({ width: 900, height: 800 });
   await page.goto("/");
-  const newNote = page.getByRole("button", { name: "New note" });
-  await expect(newNote).toBeHidden();
+  // The header stays, whatever the sidebar does.
+  await expect(page.getByRole("button", { name: "New note" })).toBeVisible();
+  const trash = page.getByRole("link", { name: "Trash" });
+  await expect(trash).toBeHidden();
   await page.getByRole("button", { name: "Menu" }).click();
-  await newNote.click();
-  await expect(page.getByRole("textbox", { name: "Title" })).toBeVisible();
-  await expect(newNote).toBeHidden();
+  await trash.click();
+  await expect(page.getByRole("heading", { name: "Trash" })).toBeVisible();
+  await expect(trash).toBeHidden();
 });
 
 test("Settings saves a copy of the notes as a file, and says when", async ({ page }) => {
