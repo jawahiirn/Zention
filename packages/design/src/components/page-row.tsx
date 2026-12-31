@@ -31,6 +31,14 @@ function PageRow({ link, picture, depth = 0, open, onToggle, className, children
       )}
       {...props}
     >
+      <Slot.Root className="flex h-full min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-md px-2 text-left pointer-coarse:gap-3 [&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-4.5 [&>svg:not([class*='size-'])]:text-muted-foreground pointer-coarse:[&>svg:not([class*='size-'])]:size-5">
+        {React.cloneElement(
+          link ?? <button type="button" />,
+          undefined,
+          picture,
+          <span className="min-w-0 flex-1 truncate">{children}</span>
+        )}
+      </Slot.Root>
       {onToggle && (
         <button
           type="button"
@@ -42,14 +50,6 @@ function PageRow({ link, picture, depth = 0, open, onToggle, className, children
           <ChevronRight className={cn("size-4 transition-transform duration-quick", open && "rotate-90")} aria-hidden="true" />
         </button>
       )}
-      <Slot.Root className="flex h-full min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-md px-2 text-left pointer-coarse:gap-3 [&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-4.5 [&>svg:not([class*='size-'])]:text-muted-foreground pointer-coarse:[&>svg:not([class*='size-'])]:size-5">
-        {React.cloneElement(
-          link ?? <button type="button" />,
-          undefined,
-          picture,
-          <span className="truncate">{children}</span>
-        )}
-      </Slot.Root>
     </div>
   )
 }

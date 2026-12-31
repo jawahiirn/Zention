@@ -1,6 +1,7 @@
 import type { Session, User } from "@zention/core";
 import { Button, PageRow, buttonVariants, cn } from "@zention/design";
 import { useState, useSyncExternalStore } from "react";
+import { User as Person } from "lucide-react";
 import { Navigate, NavLink, useLocation } from "react-router";
 import { Devices } from "./devices.tsx";
 
@@ -12,7 +13,7 @@ export function AccountLink({ session }: { session: Session }) {
   const user = useUser(session);
   // The "You" screen says all of this itself.
   if (useLocation().pathname === "/you") return null;
-  if (user) return <PageRow link={<NavLink to="/account" />}>Account</PageRow>;
+  if (user) return <PageRow link={<NavLink to="/account" />} picture={<Person aria-hidden="true" />}>Account</PageRow>;
   return <div className="flex gap-2"><NavLink to="/login" className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}>Log in</NavLink><NavLink to="/signup" className={cn(buttonVariants({ size: "sm" }))}>Sign up</NavLink></div>;
 }
 
