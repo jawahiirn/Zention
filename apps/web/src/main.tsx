@@ -1,4 +1,4 @@
-import { createAccount, openServer, Problem, startCore } from "@zention/core";
+import { createAccount, dataName, followAccount, openServer, Problem, savedPlace, signedServer, startCore } from "@zention/core";
 import "@zention/design/styles.css";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
@@ -16,9 +16,20 @@ const apiUrl: string | null = import.meta.env.VITE_API_URL || (import.meta.env.D
 const clientId: string | undefined = import.meta.env.VITE_GOOGLE_CLIENT_ID;
 const signIn = clientId ? { clientId, account: createAccount({ name: "zention", apiUrl: "/api" }) } : null;
 
-const server = apiUrl === null ? null : openServer(apiUrl);
+// With a server and sign-in, each person has a workspace, and only it is synced, while they are
+// signed in. With a server alone, which is development and tests, everything is.
+const synced = apiUrl !== null && signIn ? signIn.account : null;
+const userId = synced?.user()?.id ?? null;
+const place = synced ? savedPlace("zention") : null;
+if (synced) followAccount({ name: "zention", account: synced, started: { place, userId }, prepare: async () => {}, restart: () => location.reload() });
 
-startCore({ name: "zention", server, modules }).then(
+// Page text connects to the API itself, since Netlify does not forward live connections.
+const textUrl: string = import.meta.env.VITE_TEXT_URL || "ws://localhost:3000/v1/text";
+const server = apiUrl === null ? null
+  : !synced ? openServer(apiUrl)
+  : place && place.userId === userId ? signedServer(synced, place.workspaceId, textUrl) : null;
+
+startCore({ name: dataName("zention", place), server, modules }).then(
   (core) => root.render(<BrowserRouter><Shell core={core} signIn={signIn} /></BrowserRouter>),
   (error) => {
     console.error(error);
