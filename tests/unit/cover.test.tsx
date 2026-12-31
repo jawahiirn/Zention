@@ -17,3 +17,7 @@ test("the balcony grows: small plants first, and ripe fruit at the end", () => {
   expect(draw(1).match(/<circle/g)).toHaveLength(1); // the sun
   expect(draw(2).match(/<circle/g)).toHaveLength(16);
 });
+
+test("every scene has three different steps", () => {
+  for (const { scene } of SCENES) expect(new Set(([0, 1, 2] as const).map((growth) => render(<Cover scene={scene} growth={growth} />).container.innerHTML.replace(/data-growth="."/, ""))).size).toBe(3);
+});

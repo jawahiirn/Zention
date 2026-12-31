@@ -8,6 +8,8 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2027-01-01
 
+**The other scenes grow too** (`feat/scenes-grow`): the shelf fills, then its lamp is lit and its plant flowers; through the train window the sun rises, then trees blossom. With this, steps 6 and 7 are built. Checked: build, unit tests, end-to-end tests and screenshots.
+
 **The cover follows the ideas** (`feat/cover-follows-ideas`): just planted while every idea on the page is a spark, ripe when all are done, grown in between or with no ideas. Only the cover on the page grows, not the small pieces in lists. Checked: build and a browser test.
 
 **A scene that grows** (`feat/cover-grows`): the balcony has small pots, full plants, and plants with ripe fruit. Nothing picks the step yet. Checked: build and unit tests.

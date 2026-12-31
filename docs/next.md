@@ -196,7 +196,7 @@ Risk: an idea's data is saved as one piece, so if two devices move the same idea
 **4. A cover that grows.** After the covers that come with the pages, and the list of ideas from feature 2.
 - [x] One drawn scene that grows in three steps, in light and dark
 - [x] The step follows the stages of the page's ideas
-- [ ] The other scenes grow too
+- [x] The other scenes grow too
 
 **Done when** a person can empty the browser and get every note back from their file, and the other three work offline.
 
