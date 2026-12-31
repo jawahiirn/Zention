@@ -1,10 +1,11 @@
 import { useCollection, useCore } from "@zention/core";
-import { Button, PageRow, PhoneBarNew } from "@zention/design";
+import { Button, Cover, PageRow, PhoneBarNew } from "@zention/design";
 import { Lightbulb, Plus, Trash2 } from "lucide-react";
 import { Link, NavLink, useNavigate } from "react-router";
 import { useIdeaBackfill } from "./idea-backfill.ts";
 import { useIdeas } from "./use-ideas.ts";
-import { CoverPiece } from "./covers.tsx";
+import { CoverPiece, coverOf } from "./covers.tsx";
+import { LAST_PAGE } from "./last-page.ts";
 import { Search } from "./search.tsx";
 import { PageList } from "./page-list.tsx";
 import { pageTree } from "./tree.ts";
@@ -34,6 +35,28 @@ export function NewNoteButton() {
 
 export const TrashLink = () => <PageRow link={<NavLink to="/notes/trash" />} picture={<Trash2 aria-hidden="true" />}>Trash</PageRow>;
 
+export function SearchInBar() {
+  return <Search pages={useCollection<Note>("items").rows} inBar />;
+}
+
+/** On a phone, the way back to the page last open. */
+function ContinueWriting({ pages }: { pages: ({ id: string } & Partial<Note>)[] }) {
+  const tree = pageTree(pages);
+  const here = pages.filter((p) => p.createdAt && !tree.trashed(p)).sort((a, b) => b.createdAt! - a.createdAt!);
+  const page = here.find((p) => p.id === localStorage.getItem(LAST_PAGE)) ?? here[0];
+  if (!page) return null;
+  const scene = coverOf(page);
+  return (
+    <Link to={`/notes/${page.id}`} className="block shrink-0 overflow-hidden rounded-lg bg-background md:hidden">
+      {scene && <Cover scene={scene} className="h-24 w-full" />}
+      <span className="block p-3">
+        <span className="block text-xs text-muted-foreground">Continue writing</span>
+        <span className="block truncate font-display font-bold">{page.title || "Untitled"}</span>
+      </span>
+    </Link>
+  );
+}
+
 /** Search, Ideas, favourites and the pages. */
 export function NotesSidebar() {
   const { rows, ready } = useCollection<Note>("items");
@@ -43,6 +66,7 @@ export function NotesSidebar() {
 
   return (
     <div className="flex flex-col gap-2">
+      <ContinueWriting pages={rows} />
       <Search pages={rows} />
       <PageRow link={<NavLink to="/notes/ideas" />} picture={<Lightbulb aria-hidden="true" />}>
         <span className="flex justify-between gap-2">Ideas{ideas > 0 && <span className="text-muted-foreground">{ideas}</span>}</span>

@@ -1,6 +1,6 @@
 import { CORE_VERSION, defineModule, type ModuleDef } from "@zention/core";
 import { createElement } from "react";
-import { AccountLink, AccountPage, type AuthSetup } from "./account-page.tsx";
+import { AccountLink, AccountPage, AccountYou, type AuthSetup } from "./account-page.tsx";
 import { LoginPage } from "./login-page.tsx";
 
 export type { AuthSetup };
@@ -16,4 +16,5 @@ export const authModule = (setup: AuthSetup): ModuleDef => defineModule({
     "/account": () => createElement(AccountPage, setup),
   },
   NavItem: () => createElement(AccountLink, setup),
+  You: () => createElement(AccountYou, setup),
 });

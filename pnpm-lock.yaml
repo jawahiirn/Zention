@@ -89,6 +89,9 @@ importers:
       '@zention/module-settings':
         specifier: workspace:*
         version: link:../../modules/settings
+      lucide-react:
+        specifier: ^1.96.0
+        version: 1.96.0(@types/react@19.3.4)(react@19.3.1)
       react:
         specifier: 19.3.1
         version: 19.3.1

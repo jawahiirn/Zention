@@ -1,5 +1,6 @@
-import { CoreProvider, ModuleBarActions, ModuleHeaderActions, ModuleNavItems, ModulePage, ModuleRoute, ModuleSidebars, useCore, useModules, useSyncStatus, type Core } from "@zention/core";
+import { CoreProvider, ModuleBarActions, ModuleBarItems, ModuleHeaderActions, ModuleNavItems, ModulePage, ModuleRoute, ModuleSidebars, ModuleYouParts, useCore, useModules, useSyncStatus, type Core } from "@zention/core";
 import { Button, PhoneBar, PhoneBarItem, SaveStatus, buttonVariants, cn } from "@zention/design";
+import { List, User } from "lucide-react";
 import { useState } from "react";
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useParams } from "react-router";
 
@@ -27,6 +28,8 @@ function Workspace() {
   const [first, ...deeper] = pathname.split("/").filter(Boolean);
   const current = modules.find((m) => m.id === first);
   const onList = current !== undefined && !deeper.length;
+  // A phone's bar is under the two places it goes between: the list, and "You".
+  const bar = onList || first === "you";
   // Between a phone and a desktop the sidebar is folded away. Going anywhere folds it again.
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
@@ -38,7 +41,7 @@ function Workspace() {
       <main className={cn("flex min-h-0 flex-col md:mt-2 md:flex-1 md:rounded-tl-xl md:bg-background", onList ? "max-md:order-first" : "flex-1 bg-background")}>
         {/* From a desktop's width the sidebar has the status, and the page starts at the top of the sheet. */}
         <div className={cn("flex items-center gap-3 px-4 py-3 md:px-6 lg:hidden", onList && "max-md:hidden")}>
-          {!onList && <Link to={current ? `/${current.id}` : "/"} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "-ml-2 md:hidden")}>‹ {current?.title ?? "Back"}</Link>}
+          {!bar && <Link to={current ? `/${current.id}` : "/"} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "-ml-2 md:hidden")}>‹ {current?.title ?? "Back"}</Link>}
           <Button variant="ghost" size="sm" className="-ml-2 hidden md:max-lg:inline-flex" aria-expanded={open} onClick={() => setOpenOn(open ? null : pathname)}>Menu</Button>
           <Status />
         </div>
@@ -46,14 +49,17 @@ function Workspace() {
         <div className={cn("min-h-0 flex-1", onList && "max-md:h-0 max-md:flex-none max-md:overflow-hidden")}>
           <Routes>
             {moduleRoutes(useCore(), false)}
+            <Route path="/you" element={<You />} />
             <Route path="/:moduleId/*" element={<CurrentModule />} />
             <Route path="/" element={<Navigate to="/notes" replace />} />
           </Routes>
         </div>
       </main>
-      {onList && (
+      {bar && (
         <PhoneBar>
-          {modules.map((m) => <PhoneBarItem key={m.id} asChild><NavLink to={`/${m.id}`}>{m.title}</NavLink></PhoneBarItem>)}
+          {modules.map((m) => <PhoneBarItem key={m.id} asChild><NavLink to={`/${m.id}`} end><List aria-hidden="true" />{m.title}</NavLink></PhoneBarItem>)}
+          <ModuleBarItems />
+          <PhoneBarItem asChild><NavLink to="/you"><User aria-hidden="true" />You</NavLink></PhoneBarItem>
           <ModuleBarActions />
         </PhoneBar>
       )}
@@ -62,6 +68,17 @@ function Workspace() {
 }
 
 const CurrentModule = () => <ModulePage id={useParams().moduleId!} />;
+
+/** A phone's place for what a desktop has at the bottom of the sidebar. */
+const You = () => (
+  <div className="h-full overflow-auto">
+    <div className="mx-auto grid max-w-xl gap-6 p-4 pb-28 sm:px-6">
+      <h1 className="text-3xl">You</h1>
+      <ModuleYouParts />
+      <div className="flex flex-col gap-1"><ModuleNavItems /></div>
+    </div>
+  </div>
+);
 
 /** The modules with a place of their own to go to. */
 function useTabs() {
@@ -74,8 +91,10 @@ function Sidebar({ modules, className }: { modules: ReturnType<typeof useTabs>; 
   return (
     <nav className={cn("flex min-h-0 flex-1 flex-col gap-4 overflow-auto px-3 py-4 max-md:pb-28 md:w-sidebar md:flex-none", className)} aria-label="Sidebar">
       <div className="flex flex-wrap items-center gap-2 pr-1 pl-2">
-        <img src="/icon.svg" alt="" className="size-6.5 rounded-sm" />
-        <span className="mr-auto font-display text-lg font-bold">Zention</span>
+        <img src="/icon.svg" alt="" className="size-6.5 rounded-sm max-md:hidden" />
+        <span className="mr-auto font-display text-lg font-bold max-md:hidden">Zention</span>
+        {/* A phone's list is named for what it lists. */}
+        <h1 className="mr-auto text-3xl md:hidden">{modules[0]?.title}</h1>
         {/* One module needs no tab: its own list is the sidebar. */}
         {modules.length > 1 && modules.map((m) => (
           <NavLink key={m.id} to={`/${m.id}`} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "max-md:hidden aria-[current=page]:bg-secondary aria-[current=page]:text-secondary-foreground")}>
@@ -85,7 +104,7 @@ function Sidebar({ modules, className }: { modules: ReturnType<typeof useTabs>; 
         <ModuleHeaderActions />
       </div>
       <ModuleSidebars />
-      <div className="mt-auto flex flex-col gap-1"><ModuleNavItems /></div>
+      <div className="mt-auto flex flex-col gap-1 max-md:hidden"><ModuleNavItems /></div>
       {/* On a phone it is under the name, and on a desktop at the bottom. */}
       <div className="px-2 max-md:order-first md:max-lg:hidden"><Status /></div>
     </nav>
