@@ -6,6 +6,7 @@ Newest first.
 
 | Date | Before | Now | Why |
 |---|---|---|---|
+| 2026-12-31 | The screens come right after the design system; the sign-in module has no place in the order | The sign-in module comes between them | the owner wants those changes before the screens |
 | 2026-12-31 | The design comes first, then a copy of the notes; connecting to the API is step 5 | Sync first, then the rest of the design system, then the screens | the owner wants notes saved on the server, and on the device while offline |
 | 2026-12-31 | A shared component is added when a screen needs it | The design system is finished before the screens | the owner's choice, so that the screens go quickly |
 | 2026-12-31 | The full editor is milestone 3, right after the four new features | The editor comes last, after everything else is built | once the editor starts, the owner will keep going until it matches Notion, which takes time |
@@ -33,7 +34,7 @@ Newest first.
 
 **The app**
 - Modules build on the core and design packages, and never use each other.
-- Authentication is a module of its own, named `auth`. What the core keeps for it is named `session`. *(The owner's choice, 2026-12-31. Not built yet)*
+- Authentication is a module of its own, named `auth`. What the core keeps for it is named `session`, and a module can have addresses and a navigation link of its own. *(The owner's choice and agreement, 2026-12-31. Not built yet)*
 - The editor is built on Plate. **Work on it starts after everything else is built.** *(The owner's choice, 2026-12-31)* Until then it stays as it is, apart from fixes. That pages, search and public sharing are not "the editor" is Claude's reading.
 - Shared components are shadcn and live only in `packages/design`.
 - Four new features are agreed: a copy of the notes that people keep themselves, all ideas in one place, why an idea moved, and a cover that grows. The copy comes first.
