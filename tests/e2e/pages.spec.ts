@@ -19,3 +19,22 @@ test("a deleted page is in the trash, and can be put back", async ({ page }) => 
   await expect(page.getByRole("textbox", { name: "Title" })).toHaveValue("Old plans");
   await expect(page.getByRole("link", { name: "Old plans" })).toBeVisible();
 });
+
+test("a page inside another folds with it, and goes to the trash and back with it", async ({ page }) => {
+  await page.goto("/");
+  await newPage(page, "Garden");
+  await page.getByRole("button", { name: "Page menu" }).click();
+  await page.getByRole("menuitem", { name: "Add a page inside" }).click();
+  await page.getByRole("textbox", { name: "Title" }).fill("Watering");
+  const child = page.getByRole("link", { name: "Watering" });
+  await page.getByRole("button", { name: "Hide pages inside Garden" }).click();
+  await expect(child).toHaveCount(0);
+  await page.getByRole("button", { name: "Show pages inside Garden" }).click();
+  await expect(child).toBeVisible();
+
+  await page.getByRole("link", { name: "Garden" }).click();
+  await trash(page);
+  await expect(child).toHaveCount(0);
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(child).toBeVisible();
+});

@@ -8,6 +8,8 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2027-01-01
 
+**Pages inside pages** (`feat/pages-inside`): "Add a page inside" in the page menu, and a list that folds. A page inside a trashed one goes and comes back with it. If two devices put two pages inside each other, both show at the top. Checked: build, unit tests and browser tests.
+
 **A page menu** (`feat/page-menu`): "Move to trash" is in a menu at the top of the page, in place of "Delete", with "Undo" as before. Checked: build and browser tests.
 
 **A Trash screen** (`feat/trash-screen`): "Trash" under the list shows deleted pages, each with "Put back". Nothing is erased; deleting for good is not built. Checked: build and a browser test.

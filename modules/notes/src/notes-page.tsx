@@ -5,10 +5,12 @@ import { Route, Routes, useNavigate, useParams } from "react-router";
 import { NoteEditor } from "./editor.tsx";
 import { useIdeaList } from "./idea-list.ts";
 import { PageMenu } from "./page-menu.tsx";
+import { useNewNote } from "./notes-sidebar.tsx";
+import { pageTree } from "./tree.ts";
 import { IdeasPage } from "./ideas-page.tsx";
 import { TrashPage } from "./trash-page.tsx";
 
-export type Note = { title: string; createdAt: number; deleted: boolean };
+export type Note = { title: string; createdAt: number; deleted: boolean; parentId?: string | null };
 
 export function NotesPage() {
   const navigate = useNavigate();
@@ -37,13 +39,15 @@ function NotePage({ onDelete }: { onDelete: (id: string) => void }) {
   const navigate = useNavigate();
   const { rows, ready, write } = useCollection<Note>("items");
   const note = rows.find((n) => n.id === id);
+  const create = useNewNote();
   if (!ready) return null;
-  if (!note || note.deleted) return <p className="text-muted-foreground">This note is not on this device.</p>;
+  if (!note) return <p className="text-muted-foreground">This note is not on this device.</p>;
+  if (pageTree(rows).trashed(note)) return <p className="text-muted-foreground">This page is in the trash.</p>;
   return (
     <article key={id}>
       <div className="flex items-center gap-2">
         <Input className="h-auto flex-1 rounded-none border-0 bg-transparent p-0 font-display text-3xl font-bold shadow-none md:text-4xl md:pointer-coarse:text-4xl dark:bg-transparent" data-writing aria-label="Title" placeholder="Untitled" value={note.title ?? ""} onChange={(e) => void write(id, { title: e.target.value })} />
-        <PageMenu onTrash={() => { void write(id, { deleted: true }); onDelete(id); navigate("/notes"); }} />
+        <PageMenu onAddInside={() => void create(id)} onTrash={() => { void write(id, { deleted: true }); onDelete(id); navigate("/notes"); }} />
       </div>
       <ListedEditor id={id} />
     </article>
