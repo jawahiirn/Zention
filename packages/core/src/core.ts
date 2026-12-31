@@ -51,6 +51,8 @@ export function createCore(data: Pick<Data, "collection" | "openDoc" | "makeCopy
     if (def.coreVersion !== CORE_VERSION) throw new Error(`"${def.id}" needs core version ${def.coreVersion}, this app has ${CORE_VERSION}.`);
     for (const named of [...(def.blocks ?? []).map((b) => b.type), ...(def.actions ?? []).map((a) => a.name)])
       if (!named.startsWith(`${def.id}.`)) throw new Error(`"${named}" must start with "${def.id}."`);
+    for (const path of Object.keys(def.routes ?? {}))
+      if (!source.addresses?.some((a) => a.path === path)) throw new Error(`"${def.id}" has a screen for "${path}", which its source does not name.`);
   }
 
   /** Modules can only reach collections they declared themselves. */
@@ -65,6 +67,7 @@ export function createCore(data: Pick<Data, "collection" | "openDoc" | "makeCopy
 
   return {
     modules: () => modules,
+    sources: () => sources,
     blocks: () => blocks,
     subscribe: (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; },
     load,

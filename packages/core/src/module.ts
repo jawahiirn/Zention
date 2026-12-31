@@ -27,6 +27,10 @@ export type ModuleDef = {
   coreVersion: number;
   /** Shown at /<id>/... The module handles everything below that address. */
   Page?: ComponentType;
+  /** Screens for the other addresses the module's source names, such as `/login`. */
+  routes?: Record<string, ComponentType>;
+  /** Shown at the end of the navigation. */
+  NavItem?: ComponentType;
   collections?: CollectionDef[];
   blocks?: BlockDef[];
   // biome-ignore lint: each action has its own input type
@@ -36,4 +40,15 @@ export type ModuleDef = {
 export const defineModule = (def: ModuleDef): ModuleDef => def;
 export const defineAction = <I extends z.ZodType, O>(def: ActionDef<I, O>): ActionDef<I, O> => def;
 
-export type ModuleSource = { id: string; title: string; load: () => Promise<{ default: ModuleDef }> };
+/** An address outside `/<id>`. `whole` means the screen has no navigation around it. */
+export type Address = { path: string; whole?: boolean };
+
+export type ModuleSource = {
+  id: string;
+  title: string;
+  /** Known before the module loads, so the app can say it is loading, or that it failed. */
+  addresses?: Address[];
+  /** `false` for a module without a page of its own, so it gets no tab. */
+  tab?: boolean;
+  load: () => Promise<{ default: ModuleDef }>;
+};

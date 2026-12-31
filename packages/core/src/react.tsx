@@ -66,6 +66,24 @@ export const Problem = ({ title, detail, retry }: { title: string; detail?: stri
   </Alert>
 );
 
+/** Shows the screen a module has for one of its addresses, whatever state that module is in. */
+export function ModuleRoute({ id, path }: { id: string; path: string }) {
+  const core = useCore();
+  const state = useModules().find((m) => m.id === id);
+  if (!state || state.status === "loading") return <p className="m-4 text-muted-foreground">Loading…</p>;
+  if (state.status === "failed") return <Problem title={`${state.title} could not start`} detail={state.error} retry={() => void core.load(id)} />;
+  const View = state.def.routes?.[path];
+  if (!View) return <Problem title={`${state.title} has no screen here`} />;
+  return <Boundary key={path} label={state.title}><ModuleContext value={id}><View /></ModuleContext></Boundary>;
+}
+
+/** What modules add to the navigation. One that fails leaves the others. */
+export const ModuleNavItems = () => useModules().map((m) => {
+  if (m.status !== "ready" || !m.def.NavItem) return null;
+  const { NavItem } = m.def;
+  return <Boundary key={m.id} label={m.title}><ModuleContext value={m.id}><NavItem /></ModuleContext></Boundary>;
+});
+
 /** Shows one module's page, whatever state that module is in. */
 export function ModulePage({ id }: { id: string }) {
   const core = useCore();
