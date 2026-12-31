@@ -5,6 +5,9 @@ import { join } from "node:path";
 import { API, APP, NOTES } from "./ports";
 
 /** Every test shares one server, so names must not repeat. */
+/** The stand-in's one workspace, the same the app uses. */
+const SYNC = `${API}/v1/workspaces/dev/sync`;
+
 const unique = (name: string) => `${name} ${Math.random().toString(36).slice(2, 8)}`;
 
 /** Playwright's offline switch leaves open WebSockets alone, so close those too. */
@@ -34,10 +37,11 @@ async function newNote(page: Page, name: string) {
 }
 async function serverRows(id: string) {
   const found = [];
-  for (let since = 0; ; ) {
-    const page = await (await fetch(`${API}/sync/pull?collection=notes.items&since=${since}`)).json();
+  for (let cursor: string | null = null; ; ) {
+    const res = await fetch(`${SYNC}/pull`, { method: "POST", body: JSON.stringify({ cursors: { "notes.items": cursor } }) });
+    const page = (await res.json()).collections["notes.items"];
     found.push(...page.rows.filter((r: { id: string }) => r.id === id));
-    since = page.next;
+    cursor = page.next;
     if (!page.more) return found;
   }
 }
@@ -202,7 +206,7 @@ test("opening more tabs while changes pour in does not stop syncing", async ({ b
   await start(first);
   const id = `feed-${crypto.randomUUID()}`;
   let n = 0;
-  const send = () => fetch(`${API}/sync/push`, {
+  const send = () => fetch(`${SYNC}/push`, {
     method: "POST",
     body: JSON.stringify({ ops: [{ opId: `${n}`, collection: "notes.items", key: id, at: `${Date.now().toString(36).padStart(9, "0")}-0000-feed`, fields: { title: `${id} ${++n}`, createdAt: Date.now(), deleted: false } }] }),
   });

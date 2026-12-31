@@ -8,11 +8,11 @@ export type Server = {
   textUrl: string;
 };
 
-/** A server without sign-in: the stand-in of development and tests. */
+/** A server without sign-in: the stand-in of development and tests. It has one workspace. */
 export const openServer = (url: string): Server => ({
   textUrl: url.replace(/^http/, "ws"),
   async request(method, path, body) {
-    const res = await fetch(url + path, {
+    const res = await fetch(`${url}/v1/workspaces/dev${path}`, {
       method,
       headers: { "content-type": "application/json" },
       body: body === undefined ? undefined : JSON.stringify(body),
@@ -24,5 +24,8 @@ export const openServer = (url: string): Server => ({
   },
 });
 
-/** The signed-in person's server: `request` is the account's, which signs and renews. */
-export const signedServer = (account: { request: Server["request"] }, textUrl: string): Server => ({ request: account.request, textUrl });
+/** A workspace of the signed-in person. `request` is the account's, which signs and renews. */
+export const signedServer = (account: { request: Server["request"] }, workspaceId: string, textUrl: string): Server => ({
+  textUrl,
+  request: (method, path, body) => account.request(method, `/v1/workspaces/${workspaceId}${path}`, body),
+});

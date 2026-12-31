@@ -10,35 +10,38 @@ import { applyOp } from "../../packages/core/src/data/merge.ts";
 const port = Number(process.env.PORT ?? 5190);
 const db = new DatabaseSync(process.env.DB ?? ":memory:");
 db.exec(`
-  CREATE TABLE IF NOT EXISTS rows (collection TEXT, key TEXT, seq INTEGER, row TEXT, PRIMARY KEY (collection, key));
-  CREATE INDEX IF NOT EXISTS rows_seq ON rows (collection, seq);
+  CREATE TABLE IF NOT EXISTS workspace_rows (workspace TEXT, collection TEXT, key TEXT, seq INTEGER, row TEXT, PRIMARY KEY (workspace, collection, key));
+  CREATE INDEX IF NOT EXISTS workspace_rows_seq ON workspace_rows (workspace, collection, seq);
   CREATE TABLE IF NOT EXISTS docs (name TEXT PRIMARY KEY, state BLOB);
 `);
-const getRow = db.prepare("SELECT row FROM rows WHERE collection = ? AND key = ?");
-const putRow = db.prepare("INSERT INTO rows VALUES (?1, ?2, ?3, ?4) ON CONFLICT DO UPDATE SET seq = ?3, row = ?4");
-const maxSeq = db.prepare("SELECT coalesce(max(seq), 0) AS n FROM rows");
-const since = db.prepare("SELECT seq, row FROM rows WHERE collection = ? AND seq > ? ORDER BY seq LIMIT 501");
+const getRow = db.prepare("SELECT row FROM workspace_rows WHERE workspace = ? AND collection = ? AND key = ?");
+const putRow = db.prepare("INSERT INTO workspace_rows VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT DO UPDATE SET seq = ?4, row = ?5");
+const maxSeq = db.prepare("SELECT coalesce(max(seq), 0) AS n FROM workspace_rows");
+const since = db.prepare("SELECT seq, row FROM workspace_rows WHERE workspace = ? AND collection = ? AND seq > ? ORDER BY seq LIMIT 501");
 const getDoc = db.prepare("SELECT state FROM docs WHERE name = ?");
 const putDoc = db.prepare("INSERT INTO docs VALUES (?1, ?2) ON CONFLICT DO UPDATE SET state = ?2");
 
-function push(ops) {
+function push(workspace, ops) {
   db.exec("BEGIN IMMEDIATE");
   try {
     for (const op of ops) {
-      const stored = getRow.get(op.collection, op.key);
+      const stored = getRow.get(workspace, op.collection, op.key);
       const before = stored && JSON.parse(stored.row);
       const after = applyOp(before, op);
       // An op that changes nothing was already applied.
-      if (after !== before) putRow.run(op.collection, op.key, maxSeq.get().n + 1, JSON.stringify(after));
+      if (after !== before) putRow.run(workspace, op.collection, op.key, maxSeq.get().n + 1, JSON.stringify(after));
     }
     db.exec("COMMIT");
   } catch (e) { db.exec("ROLLBACK"); throw e; }
 }
 
-function pull(collection, from) {
-  const found = since.all(collection, from);
-  const page = found.slice(0, 500);
-  return { rows: page.map((r) => JSON.parse(r.row)), next: page.at(-1)?.seq ?? from, more: found.length > page.length };
+function pull(workspace, cursors) {
+  return Object.fromEntries(Object.entries(cursors).map(([collection, cursor]) => {
+    const found = since.all(workspace, collection, Number(cursor ?? 0));
+    const page = found.slice(0, 500);
+    const next = String(page.at(-1)?.seq ?? cursor ?? 0);
+    return [collection, { rows: page.map((r) => JSON.parse(r.row)), next, more: found.length > page.length }];
+  }));
 }
 
 async function body(request) {
@@ -60,10 +63,11 @@ const server = new Server({
       });
       response.end(JSON.stringify(data));
     };
+    const [, workspace, action] = /^\/v1\/workspaces\/([^/]+)\/sync\/(push|pull)$/.exec(url.pathname) ?? [];
     try {
       if (request.method === "OPTIONS") send(200, {});
-      else if (request.method === "POST" && url.pathname === "/sync/push") { push((await body(request)).ops); send(200, { ok: true }); }
-      else if (url.pathname === "/sync/pull") send(200, pull(url.searchParams.get("collection"), Number(url.searchParams.get("since")) || 0));
+      else if (request.method === "POST" && action === "push") { push(workspace, (await body(request)).ops); send(200, { ok: true }); }
+      else if (request.method === "POST" && action === "pull") send(200, { collections: pull(workspace, (await body(request)).cursors) });
       else send(404, { error: "Not found" });
     } catch (e) { console.error(e); send(400, { error: String(e) }); }
     throw null; // tells Hocuspocus the request is answered

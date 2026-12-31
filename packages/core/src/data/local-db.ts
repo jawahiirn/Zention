@@ -59,15 +59,16 @@ export async function openLocalDb(name: string) {
         mergeInto(tx, op.collection, op.key, (current) => applyOp(current, op));
       }, "strict"),
     /** Saves rows from the server together with how far we have read. */
-    saveRows: (collection: string, rows: Row[], position: number) =>
+    saveRows: (collection: string, rows: Row[], cursor: string) =>
       write(["rows", "positions"], (tx) => {
         for (const row of rows) mergeInto(tx, collection, row.id, (current) => applyRow(current, row));
-        tx.objectStore("positions").put(position, collection);
+        tx.objectStore("positions").put(cursor, collection);
       }),
-    position: (collection: string) =>
-      new Promise<number>((resolve, reject) => {
+    /** How far we have read a collection, as the server worded it. `null` means not at all. */
+    cursor: (collection: string) =>
+      new Promise<string | null>((resolve, reject) => {
         const req = db.transaction("positions").objectStore("positions").get(collection);
-        req.onsuccess = () => resolve((req.result as number | undefined) ?? 0);
+        req.onsuccess = () => resolve(typeof req.result === "string" ? req.result : null);
         req.onerror = () => reject(req.error);
       }),
     ops: () => all<Op>("ops"),
