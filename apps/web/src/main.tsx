@@ -5,8 +5,10 @@ import { BrowserRouter } from "react-router";
 import { registerSW } from "virtual:pwa-register";
 import { modules } from "./modules.ts";
 import { Shell } from "./shell.tsx";
+import { UpdateNotice } from "./update-notice.tsx";
 
-registerSW({ immediate: true });
+// On its own, so that it is offered even when the app cannot start: the new version may be the cure.
+createRoot(document.body.appendChild(document.createElement("div"))).render(<UpdateNotice register={registerSW} />);
 const root = createRoot(document.getElementById("root")!);
 
 // A build with no API address keeps everything on the device. It must never fall back to localhost.

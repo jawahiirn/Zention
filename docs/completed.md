@@ -2,6 +2,10 @@
 
 Newest first. What is still to do is in [next.md](next.md).
 
+## 2027-01-01, later
+
+**The app offers a new version** instead of keeping the old one until every tab is closed. It also looks for one every hour while open. Checked with a unit test, and in Chrome against a built app: the notice appeared and Reload switched. A copy already open with the old app has to be closed once more.
+
 ## 2027-01-01
 
 **Changing a stage in a closed page** (`test/stage-from-outside`): tried with two devices writing at once, and found safe. What that means is in [decisions.md](decisions.md). Checked: three unit tests.
