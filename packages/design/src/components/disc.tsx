@@ -41,7 +41,7 @@ function Disc({ state, className, ...props }: React.ComponentProps<"svg"> & { st
               data-slot="disc-wedge"
               r="22.5" pathLength="6" transform="translate(9 9) rotate(-90) scale(0.1)"
               strokeWidth="45" strokeLinecap="butt" strokeDasharray={`${WEDGE[state]} 6`}
-              className="transition-[stroke-dasharray] duration-200 motion-reduce:transition-none"
+              className="transition-[stroke-dasharray] duration-fill"
             />
           )}
         </>

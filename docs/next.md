@@ -133,14 +133,14 @@ The owner decided this on 2026-12-30. It is work in this app only, so it can go 
 The owner wants it finished in the next pull request or phase. So it may be one pull request, even above 200 lines. The list is Claude's reading of the design system.
 
 - [x] The disc
-- [ ] The tokens still missing: five cover colours, the code font, the shadow of floating things, movement times, sidebar and page widths
-- [ ] Input with a label, help and error
-- [ ] Menu that opens from a button
-- [ ] Dialog, rising from the bottom on a phone
-- [ ] A message with "Undo"
-- [ ] Save status: the disc and its words
-- [ ] Page row
-- [ ] Phone bar
+- [x] The tokens still missing: five cover colours, the code font, the shadow of floating things, movement times, sidebar and page widths
+- [x] Input with a label, help and error
+- [x] Menu that opens from a button
+- [x] Dialog, rising from the bottom on a phone
+- [x] A message with "Undo"
+- [x] Save status: the disc and its words
+- [x] Page row
+- [x] Phone bar
 
 Not in it: the "/" menu and the format bar (editor), and the cover drawings (pages).
 

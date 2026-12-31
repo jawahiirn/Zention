@@ -55,6 +55,17 @@
   --highlight: light-dark(#f5dcb2, #5c4715);
   --marigold: #e5a92f;
   --ring: var(--primary);
+  /* the colours of covers and pages. The same in light and dark, and white text passes on each */
+  --cover-pine: #2f6f5e;
+  --cover-lake: #2f6c8f;
+  --cover-plum: #75527f;
+  --cover-brick: #a14e37;
+  --cover-moss: #66712c;
+  --cover-foreground: white;
+  /* what dims the page behind a dialog */
+  --overlay: light-dark(rgb(18 28 25 / 0.4), rgb(0 0 0 / 0.6));
+  /* only things that float have a shadow. light-dark() takes colours only, so it is written per colour */
+  --float-shadow: 0 1px 2px light-dark(rgb(18 28 25 / 0.08), rgb(0 0 0 / 0.4)), 0 12px 32px light-dark(rgb(18 28 25 / 0.14), rgb(0 0 0 / 0.5));
 }
 
 /* Layer 3: what components may use. Tailwind's own colours are removed, so bg-blue-500 does nothing. */
@@ -82,6 +93,14 @@
   --color-ring: var(--ring);
   --color-highlight: var(--highlight);
   --color-marigold: var(--marigold);
+  --color-overlay: var(--overlay);
+  --color-cover-pine: var(--cover-pine);
+  --color-cover-lake: var(--cover-lake);
+  --color-cover-plum: var(--cover-plum);
+  --color-cover-brick: var(--cover-brick);
+  --color-cover-moss: var(--cover-moss);
+  --color-cover-foreground: var(--cover-foreground);
+  --shadow-float: var(--float-shadow);
   /* corners grow with the thing: checkbox, button, block or menu, sheet. Discs use rounded-full */
   --radius-sm: calc(var(--zen-radius) / 3);
   --radius-md: calc(var(--zen-radius) * 2 / 3);
@@ -90,6 +109,15 @@
   --font-sans: var(--zen-font);
   --font-reading: var(--zen-reading-font);
   --font-display: var(--zen-display-font);
+  --font-mono: ui-monospace, "Cascadia Code", Menlo, monospace;
+}
+/* The fixed sizes of the layout (w-sidebar, max-w-page) and the times things move (duration-quick). */
+@theme {
+  --container-sidebar: 16.5rem;
+  --container-page: 42.5rem;
+  --transition-duration-quick: 150ms;
+  --transition-duration-fill: 200ms;
+  --transition-duration-sheet: 250ms;
 }
 /* The design's text sizes, under Tailwind's own names, so that components and class merging know them.
    xs: dates and hints, sm: rows and buttons, lg to 2xl: headings, 3xl and 4xl: page titles. */
@@ -122,8 +150,13 @@
 
 /* Keyboard focus: a line in background inside a line in foreground, so it shows on every colour.
    Not in a layer, so no component class can hide it. Writing fields (data-writing, and the editor)
-   show the caret only. */
-:focus-visible:not([contenteditable="true"], [data-writing]) {
+   show the caret only, and a menu's box nothing: the row inside it shows the focus. */
+:focus-visible:not([contenteditable="true"], [data-writing], [role="menu"]) {
   outline: 2px solid var(--background);
   box-shadow: 0 0 0 4px var(--foreground);
+}
+
+/* With "reduce motion" on, things simply appear. Not quite zero, so that "animation ended" is still told. */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
