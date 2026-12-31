@@ -178,7 +178,7 @@ The owner agreed to all four on 2026-12-30, the copy first among them. They are 
 What it cannot do: a copy joins with what is there, and the newest change wins. So it brings back notes that are gone from the device, but not a note in the trash, nor words deleted from a note that still exists. The file is not encrypted, so the page must say that anyone who has it can read it.
 
 **2. All ideas in one place**
-- [ ] Choose any stage from a menu. Today an idea only steps forward
+- [x] Choose any stage from a menu. Today an idea only steps forward
 - [ ] Give each idea an id that never changes. A pasted idea gets a new one
 - [ ] Keep a list of ideas for each page, updated shortly after writing stops
 - [ ] Fill that list once for the notes that already exist
