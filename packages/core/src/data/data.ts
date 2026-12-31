@@ -29,6 +29,10 @@ type Entry = DataStore & {
   replace: (id: string, row: Row | undefined) => void;
 };
 
+const FIRST_PAUSE_MS = 2_000;
+/** How often to ask when all is well, so that a free server can still go to sleep in between. */
+const QUIET_MS = 60_000;
+
 /** Without a `server` nothing is contacted. Changes stay queued, ready for when there is one. */
 export async function openData(opts: { name: string; server: Server | null }) {
   const { server } = opts;
@@ -129,13 +133,16 @@ export async function openData(opts: { name: string; server: Server | null }) {
     running = true;
     try {
       do { again = false; await push(); await pull(); await docs.flush(); } while (again && !stop.signal.aborted);
-      share({ online: true, error: null, waiting: await waiting() });
+      const left = await waiting();
+      share({ online: true, error: null, waiting: left });
+      if (left) retry(); else { pause = FIRST_PAUSE_MS; later(QUIET_MS); }
     } catch (e) {
       if (stop.signal.aborted) return;
       const offline = e instanceof Unreachable;
       if (!offline) console.error("Sync failed", e);
       const error = e instanceof Refused && e.code === "signed_out" ? "Sign in again to sync." : String(e);
       share({ online: !offline, error: offline ? null : error, waiting: await waiting() });
+      retry();
     } finally { running = false; }
   }
 
@@ -212,15 +219,28 @@ export async function openData(opts: { name: string; server: Server | null }) {
     if (data.replaced) replace(data.replaced.collection, data.replaced.id, data.replaced.row);
     if (data.op) entries.get(data.op.collection)?.show([(get) => applyOp(get(data.op.key), data.op)]);
   };
-  const onWake = () => poke();
+  // The server says when to look. We look anyway now and then, and after trouble ever more slowly.
+  let pause = FIRST_PAUSE_MS;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  function later(ms: number) {
+    clearTimeout(timer);
+    if (!stop.signal.aborted) timer = setTimeout(() => { if (isSyncTab) void run(); }, ms);
+  }
+  function retry() {
+    later(pause);
+    pause = Math.min(pause * 2, QUIET_MS);
+  }
+
+  const onWake = () => { pause = FIRST_PAUSE_MS; poke(); };
   window.addEventListener("online", onWake);
   document.addEventListener("visibilitychange", onWake);
-  const timer = setInterval(() => { if (isSyncTab) void run(); }, 3000);
 
   if (server) void navigator.locks.request(`${opts.name}:sync`, { signal: stop.signal }, async () => {
     isSyncTab = true;
     void run();
+    const unlisten = docs.listen(() => void run());
     await new Promise((r) => stop.signal.addEventListener("abort", r, { once: true }));
+    unlisten();
   }).catch(() => undefined);
 
   return {
@@ -230,7 +250,7 @@ export async function openData(opts: { name: string; server: Server | null }) {
     status: () => status,
     onStatus: (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; },
     close: () => {
-      stop.abort(); clearInterval(timer);
+      stop.abort(); clearTimeout(timer);
       window.removeEventListener("online", onWake);
       document.removeEventListener("visibilitychange", onWake);
       channel.close(); docs.close(); local.close();
