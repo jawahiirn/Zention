@@ -152,7 +152,7 @@ Not in it: the "/" menu and the format bar (editor), and the cover drawings (pag
 - [x] The sidebar folds away between 768 and 1024px
 - [x] Phone: the Pages screen, and a note that fills the screen
 - [x] Phone: the bar at the bottom
-- [ ] Login and sign up, with a picture or video and a few words beside the form, not plain shapes
+- [x] Login and sign up, with a picture or video and a few words beside the form, not plain shapes
 - [x] Signed in: Settings and Account in place of the Log in and Sign up buttons
 - [x] The Account screen
 - [x] The Settings screen
