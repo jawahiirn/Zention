@@ -17,7 +17,6 @@ What we skipped on purpose, what does not work yet, and what nobody has checked.
 
 ## Sync: not yet in the live app
 
-- **The newest build (`main@0569d0d`) is not published.** Netlify says production deploys are paused because the team used all its credits, and auto mode blocked the agent from pressing "Publish deploy". Nothing people see would change, since sync is off.
 - Our own backup of the database. **The owner has to say where it goes**: a copy on this computer, or an online store.
 - Turning sync on: the two settings `VITE_API_URL` and `VITE_TEXT_URL`, after the backup and the offline tests.
 - The whole set of offline tests has not run against the real API.
