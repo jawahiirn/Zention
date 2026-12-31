@@ -70,6 +70,8 @@ test("moving an idea asks what changed, and Esc skips it", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(why).toHaveCount(0);
   await stage.click();
+  await expect(page.getByRole("menu")).toContainText("How it got here");
+  await expect(page.getByRole("menu")).toContainText("Clay holds water longer");
   await page.getByRole("menuitemradio", { name: "Doing" }).click();
   await expect(why).toBeFocused();
   await page.keyboard.press("Escape");

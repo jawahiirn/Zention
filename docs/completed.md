@@ -8,6 +8,8 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2027-01-01
 
+**How it got here** (`feat/idea-history`): an idea's stage menu lists its lines, newest first, with the stage and the day. Checked: build and browser tests.
+
 **"What changed?"** (`feat/idea-moves`): after a stage changes, in the page or on the Ideas page, one line can say why. Enter saves it, Esc skips. Each line is a row of its own (`notes.moves`), so two devices moving the same idea offline lose neither. Not shown back yet. Checked: build and browser tests.
 
 **Change a stage on the Ideas page** (`feat/ideas-change-stage`): press the disc beside an idea. The page's text changes too, without opening it. With this, "all ideas in one place" is done. Checked: build, unit tests and a browser test.

@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import { Badge, Button, Disc, DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger, type DiscState } from "@zention/design";
 
 export const STAGES = ["Spark", "Shaping", "Doing", "Done"] as const;
@@ -12,7 +12,7 @@ export const stageOf = (value: unknown): Stage => STAGES.find((s) => s === value
 export const StageDisc = ({ stage }: { stage: Stage }) => <Disc state={DISCS[stage]} />;
 
 /** The stage of one idea. Press it to choose any other, forward or back. In a list the disc is enough. */
-export function StageMenu({ stage, onChange, label = `Stage: ${stage}. Change stage`, discOnly }: { stage: Stage; onChange: (stage: Stage) => void; label?: string; discOnly?: boolean }) {
+export function StageMenu({ stage, onChange, label = `Stage: ${stage}. Change stage`, discOnly, children }: { stage: Stage; onChange: (stage: Stage) => void; label?: string; discOnly?: boolean; children?: ReactNode }) {
   // After a change, the line that asks why takes the cursor, so it does not go back to the button.
   const changed = useRef(false);
   return (
@@ -33,6 +33,7 @@ export function StageMenu({ stage, onChange, label = `Stage: ${stage}. Change st
         <DropdownMenuRadioGroup value={stage} onValueChange={(next) => { if (next !== stage) { changed.current = true; onChange(stageOf(next)); } }}>
           {STAGES.map((s) => <DropdownMenuRadioItem key={s} value={s}><StageDisc stage={s} />{s}</DropdownMenuRadioItem>)}
         </DropdownMenuRadioGroup>
+        {children}
       </DropdownMenuContent>
     </DropdownMenu>
   );

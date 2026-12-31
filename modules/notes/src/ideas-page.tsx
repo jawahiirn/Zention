@@ -4,7 +4,7 @@ import { Button } from "@zention/design";
 import { StageMenu, stageOf, type Stage } from "./stages.tsx";
 import { useChangeStage } from "./use-change-stage.ts";
 import { useIdeas } from "./use-ideas.ts";
-import { WhyLine } from "./why-line.tsx";
+import { History, WhyLine } from "./why-line.tsx";
 
 // What is being worked on comes first.
 const ORDER: Stage[] = ["Doing", "Shaping", "Spark", "Done"];
@@ -31,7 +31,9 @@ export function IdeasPage() {
             <ul className="divide-y">
               {mine.map((idea) => (
                 <li key={idea.id} className="flex items-start gap-3 py-3">
-                  <StageMenu discOnly stage={stage} label={`Stage of ${idea.text}. Change stage`} onChange={(next) => void changeStage(idea, next).then(() => setAsking({ id: idea.id, stage: next }))} />
+                  <StageMenu discOnly stage={stage} label={`Stage of ${idea.text}. Change stage`} onChange={(next) => void changeStage(idea, next).then(() => setAsking({ id: idea.id, stage: next }))}>
+                    <History ideaId={idea.id} />
+                  </StageMenu>
                   <div className="min-w-0 flex-1">
                     <Link to={`/notes/${idea.noteId}`} className="block rounded-md hover:bg-accent active:bg-accent pointer-coarse:min-h-11">
                       <span className="block wrap-anywhere">{idea.text}</span>

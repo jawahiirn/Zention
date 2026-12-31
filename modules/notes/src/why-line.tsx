@@ -1,13 +1,44 @@
 import { useCollection } from "@zention/core";
-import { Button, Input } from "@zention/design";
+import { Button, DropdownMenuLabel, DropdownMenuSeparator, Input } from "@zention/design";
 import { useState } from "react";
-import type { Stage } from "./stages.tsx";
+import { StageDisc, stageOf, type Stage } from "./stages.tsx";
 
 /**
  * One line about why an idea moved. Each is a row of its own, so two devices moving the same idea
  * offline keep both lines.
  */
 export type Move = { ideaId: string; stage: Stage; line: string; at: number };
+
+/** The lines of every idea, the newest first. */
+export function useMoves() {
+  const { rows } = useCollection<Move>("moves");
+  return rows.filter((m) => m.ideaId && m.line).sort((a, b) => Number(b.at) - Number(a.at));
+}
+
+export const day = (at: unknown) => new Date(Number(at)).toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+
+/** How one idea got here, shown under the stages. Nothing is shown until there is a line. */
+export function History({ ideaId }: { ideaId: string }) {
+  const mine = useMoves().filter((m) => m.ideaId === ideaId);
+  if (!mine.length) return null;
+  return (
+    <>
+      <DropdownMenuSeparator />
+      <DropdownMenuLabel>How it got here</DropdownMenuLabel>
+      <ul className="max-w-64 px-2 pb-1">
+        {mine.map((m) => (
+          <li key={m.id} className="flex gap-2 py-1 text-sm">
+            <span className="mt-0.5"><StageDisc stage={stageOf(m.stage)} /></span>
+            <span className="min-w-0 wrap-anywhere">
+              <span className="block text-xs text-muted-foreground">{stageOf(m.stage)}, {day(m.at)}</span>
+              {m.line}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
 
 /** Asked after a stage changes. It can always be skipped: the stage is changed already. */
 export function WhyLine({ ideaId, stage, onDone }: { ideaId: string; stage: Stage; onDone: () => void }) {
