@@ -4,6 +4,14 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2027-01-01
 
+**Sign-in is a module of its own** (`modules/auth`). Nothing looks different.
+- The login, sign-up and account pages, the Google button, the device list and its requests moved there. The core keeps the `session`.
+- A module can now have addresses of its own and a place in the navigation.
+- The browser tests no longer read a local sign-in setting, which made them fail on this computer.
+- Checked with the build, 62 unit tests and 15 browser tests. Not tried with a real Google sign-in.
+
+## 2027-01-01
+
 **Sync is built, in the API and the app, and merged** (`feat/refusals-and-limits` to `feat/close-documents` in the API, `feat/sync-*` in the app). **The live app does not sync yet.** That is the last part, after the backup.
 - The API takes the contract's limits and refuses stamps too far ahead, gives tickets, saves page text, tells devices when rows change, and closes open pages when someone loses access.
 - The app signs its requests, keeps a workspace for each person, moves earlier notes into it, and syncs rows and page text the contract's way, with its clock rules.
