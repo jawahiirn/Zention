@@ -47,7 +47,7 @@ function Navigation({ signIn }: { signIn: AccountSetup | null }) {
 }
 
 function Status() {
-  const { deviceOnly, online, waiting, error } = useSyncStatus();
-  const text = deviceOnly ? "Saved on this device only" : error ? "Sync problem, will retry" : !online ? `Offline${waiting ? `, ${waiting} to send` : ""}` : waiting ? `Sending ${waiting}` : "All changes synced";
+  const { deviceOnly, online, waiting, refused, error } = useSyncStatus();
+  const text = deviceOnly ? "Saved on this device only" : error ? "Sync problem, will retry" : !online ? `Offline${waiting ? `, ${waiting} to send` : ""}` : refused ? "Some changes were not saved to the server" : waiting ? `Sending ${waiting}` : "All changes synced";
   return <span className={cn("ml-auto text-xs text-muted-foreground", error && "text-destructive")} role="status" title={error ?? undefined}>{text}</span>;
 }

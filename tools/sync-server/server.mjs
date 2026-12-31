@@ -21,18 +21,29 @@ const since = db.prepare("SELECT seq, row FROM workspace_rows WHERE workspace = 
 const getDoc = db.prepare("SELECT state FROM docs WHERE name = ?");
 const putDoc = db.prepare("INSERT INTO docs VALUES (?1, ?2) ON CONFLICT DO UPDATE SET state = ?2");
 
+// The refusals of the real API that the app must handle. Not all of its rules.
+function refusal(op) {
+  if (!Object.keys(op.fields).every((name) => /^[_a-zA-Z][a-zA-Z0-9]*$/.test(name))) return "invalid";
+  if (parseInt(op.at, 36) > Date.now() + 5 * 60_000) return "clock_ahead";
+}
+
 function push(workspace, ops) {
+  const results = [];
   db.exec("BEGIN IMMEDIATE");
   try {
     for (const op of ops) {
       const stored = getRow.get(workspace, op.collection, op.key);
       const before = stored && JSON.parse(stored.row);
+      const code = refusal(op);
+      results.push(code ? { opId: op.opId, status: "refused", code, row: before ?? null } : { opId: op.opId, status: "ok" });
+      if (code) continue;
       const after = applyOp(before, op);
       // An op that changes nothing was already applied.
       if (after !== before) putRow.run(workspace, op.collection, op.key, maxSeq.get().n + 1, JSON.stringify(after));
     }
     db.exec("COMMIT");
   } catch (e) { db.exec("ROLLBACK"); throw e; }
+  return results;
 }
 
 function pull(workspace, cursors) {
@@ -66,7 +77,7 @@ const server = new Server({
     const [, workspace, action] = /^\/v1\/workspaces\/([^/]+)\/sync\/(push|pull)$/.exec(url.pathname) ?? [];
     try {
       if (request.method === "OPTIONS") send(200, {});
-      else if (request.method === "POST" && action === "push") { push(workspace, (await body(request)).ops); send(200, { ok: true }); }
+      else if (request.method === "POST" && action === "push") { send(200, { results: push(workspace, (await body(request)).ops) }); }
       else if (request.method === "POST" && action === "pull") send(200, { collections: pull(workspace, (await body(request)).cursors) });
       else send(404, { error: "Not found" });
     } catch (e) { console.error(e); send(400, { error: String(e) }); }
