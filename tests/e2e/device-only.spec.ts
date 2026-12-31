@@ -1,3 +1,4 @@
+import { trash } from "./trash";
 import { expect, test } from "@playwright/test";
 import { DEVICE_ONLY } from "./ports";
 import { readFile } from "node:fs/promises";
@@ -56,7 +57,7 @@ test.describe("on a touch screen", () => {
     await tall("New note");
     await page.getByRole("button", { name: "New note" }).tap();
     await page.getByRole("button", { name: "Idea" }).tap();
-    await tall("Delete", "Idea", /^Stage:/);
+    await tall("Page menu", "Idea", /^Stage:/);
     await page.getByRole("link", { name: "‹ Notes" }).tap();
     await expect(page.getByRole("link", { name: "Untitled" })).toBeVisible();
   });
@@ -105,7 +106,7 @@ test("a deleted note can be brought back with Undo", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "New note" }).click();
   await page.getByRole("textbox", { name: "Title" }).fill("Brought back");
-  await page.getByRole("button", { name: "Delete" }).click();
+  await trash(page);
   await expect(page.getByRole("link", { name: "Brought back" })).toHaveCount(0);
   await page.getByRole("button", { name: "Undo" }).click();
   await expect(page.getByRole("textbox", { name: "Title" })).toHaveValue("Brought back");

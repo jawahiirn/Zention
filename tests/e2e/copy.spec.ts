@@ -1,3 +1,4 @@
+import { trash } from "./trash";
 import { expect, test } from "@playwright/test";
 import { resolve } from "node:path";
 import type { NotesCopy } from "../../packages/core/src/index.ts";
@@ -55,7 +56,7 @@ test("one file holds every note: its row, deleted or not, and its text", async (
   const id = page.url().split("/").pop()!;
   await page.getByRole("button", { name: "New note" }).click();
   await page.getByRole("textbox", { name: "Title" }).fill("Thrown away");
-  await page.getByRole("button", { name: "Delete" }).click();
+  await trash(page);
 
   // A second core on the same storage, as a freshly opened app would be, with no module running.
   const make = () => page.evaluate(async ({ core }) => {

@@ -1,3 +1,4 @@
+import { trash } from "./trash";
 import { expect, test, type Page } from "@playwright/test";
 import { DEVICE_ONLY } from "./ports";
 
@@ -11,7 +12,7 @@ async function newPage(page: Page, title: string) {
 test("a deleted page is in the trash, and can be put back", async ({ page }) => {
   await page.goto("/");
   await newPage(page, "Old plans");
-  await page.getByRole("button", { name: "Delete" }).click();
+  await trash(page);
   await page.getByRole("link", { name: "Trash" }).click();
   await page.reload();
   await page.getByRole("button", { name: "Put back Old plans" }).click();

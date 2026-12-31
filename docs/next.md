@@ -205,7 +205,7 @@ Risk: an idea's data is saved as one piece, so if two devices move the same idea
 Milestone 3 without the editor. The split is Claude's proposal (2027-01-01). Pages stay in the collection `notes.items`, with new fields; nothing moves, and the contract does not change. Every part is work in this app only.
 
 - [x] A Trash screen: see deleted pages and bring one back
-- [ ] A page menu, with "Move to trash" in place of the "Delete" button
+- [x] A page menu, with "Move to trash" in place of the "Delete" button
 - [ ] Pages inside pages: "Add a page inside", a tree that folds, and a page inside a trashed page goes and comes back with it
 - [ ] "Move to…": put a page inside another, or back at the top
 - [ ] Favourites, at the top of the list

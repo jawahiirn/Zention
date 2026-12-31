@@ -1,9 +1,10 @@
 import { useCollection } from "@zention/core";
-import { Button, Input, Message } from "@zention/design";
+import { Input, Message } from "@zention/design";
 import { useState } from "react";
 import { Route, Routes, useNavigate, useParams } from "react-router";
 import { NoteEditor } from "./editor.tsx";
 import { useIdeaList } from "./idea-list.ts";
+import { PageMenu } from "./page-menu.tsx";
 import { IdeasPage } from "./ideas-page.tsx";
 import { TrashPage } from "./trash-page.tsx";
 
@@ -11,7 +12,7 @@ export type Note = { title: string; createdAt: number; deleted: boolean };
 
 export function NotesPage() {
   const navigate = useNavigate();
-  const { write } = useCollection<Note>("items");
+  const { rows, write } = useCollection<Note>("items");
   // The note just deleted, while "Undo" is offered. It lives here because deleting leaves the note's page.
   const [deleted, setDeleted] = useState<string | null>(null);
   const undo = () => { void write(deleted!, { deleted: false }); navigate(`/notes/${deleted}`); setDeleted(null); };
@@ -26,7 +27,7 @@ export function NotesPage() {
           <Route path="*" element={<p className="text-muted-foreground">Open a note, or start a new one.</p>} />
         </Routes>
       </section>
-      <Message open={deleted !== null} onOpenChange={(open) => { if (!open) setDeleted(null); }} onUndo={undo}>Note deleted</Message>
+      <Message open={deleted !== null} onOpenChange={(open) => { if (!open) setDeleted(null); }} onUndo={undo}>{rows.find((n) => n.id === deleted)?.title || "Untitled"} moved to trash</Message>
     </div>
   );
 }
@@ -42,7 +43,7 @@ function NotePage({ onDelete }: { onDelete: (id: string) => void }) {
     <article key={id}>
       <div className="flex items-center gap-2">
         <Input className="h-auto flex-1 rounded-none border-0 bg-transparent p-0 font-display text-3xl font-bold shadow-none md:text-4xl md:pointer-coarse:text-4xl dark:bg-transparent" data-writing aria-label="Title" placeholder="Untitled" value={note.title ?? ""} onChange={(e) => void write(id, { title: e.target.value })} />
-        <Button variant="ghost" onClick={() => { void write(id, { deleted: true }); onDelete(id); navigate("/notes"); }}>Delete</Button>
+        <PageMenu onTrash={() => { void write(id, { deleted: true }); onDelete(id); navigate("/notes"); }} />
       </div>
       <ListedEditor id={id} />
     </article>
