@@ -34,7 +34,7 @@ function Workspace() {
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
   return (
-    <div className="flex h-dvh flex-col bg-sidebar md:flex-row">
+    <div className="group flex h-dvh flex-col bg-sidebar md:flex-row">
       <Sidebar modules={modules} className={cn(!onList && "max-md:hidden", open ? "md:max-lg:fixed md:max-lg:inset-y-0 md:max-lg:left-0 md:max-lg:z-30 md:max-lg:bg-sidebar md:max-lg:shadow-float" : "md:max-lg:hidden")} />
       {/* A press beside the open sidebar folds it. The button under it does the same for a keyboard. */}
       {open && <div className="fixed inset-0 z-20 hidden md:max-lg:block" aria-hidden="true" onClick={() => setOpenOn(null)} />}
@@ -105,8 +105,8 @@ function Sidebar({ modules, className }: { modules: ReturnType<typeof useTabs>; 
       </div>
       <ModuleSidebars />
       <div className="mt-auto flex flex-col gap-1 max-md:hidden"><ModuleNavItems /></div>
-      {/* On a phone it is under the name, and on a desktop at the bottom. */}
-      <div className="px-2 max-md:order-first md:max-lg:hidden"><Status /></div>
+      {/* On a phone it is under the name, and on a desktop at the bottom, unless the page shows it. */}
+      <div className="px-2 max-md:order-first md:max-lg:hidden lg:group-has-data-page-status:hidden"><Status /></div>
     </nav>
   );
 }

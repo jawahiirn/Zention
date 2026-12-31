@@ -29,8 +29,8 @@ The owner agreed on 2027-01-01, themes and page icons included. It comes before 
 - [x] A drawn icon for a page, chosen from its menu
 
 The parts above were worked from 5 of the 31 drawings. The other 26 follow, agreed on 2027-01-01, in this order. Editor parts (highlights, to-do lists, the "/" menu) stay for later.
-- [ ] Writing page, dark first: the balcony drawing as drawn, with its night version
-- [ ] Writing page: save status, star and page menu along the top of the sheet
+- [x] Writing page, dark first: the balcony drawing as drawn, with its night version
+- [x] Writing page: save status, star and page menu along the top of the sheet (no "Share" until public sharing is built)
 - [ ] Writing page: sidebar rows (Search with its keys at the right, the arrow at the end of a row, Account)
 - [ ] Page menu and the "Undo" message
 - [ ] Search
