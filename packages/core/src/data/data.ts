@@ -1,5 +1,5 @@
 import { createCollection, type Collection, type NonSingleResult, type SyncConfig } from "@tanstack/db";
-import { Refused, Unreachable } from "../account.ts";
+import { Refused, Unreachable } from "../session.ts";
 import { makeCopy } from "./copy.ts";
 import { createDocs } from "./docs.ts";
 import { openLocalDb } from "./local-db.ts";

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { createAccount, Unreachable, type Account } from "../../packages/core/src/account.ts";
+import { createSession, Unreachable, type Session } from "../../packages/core/src/session.ts";
 
 const ada = { id: "1", email: "ada@example.com", name: "Ada" };
 const refused = (status: number, code: string) => Response.json({ error: { code, message: code } }, { status });
@@ -8,8 +8,8 @@ const done = () => new Response(null, { status: 204 });
 /** A small stand-in for the API. `expired` is what the access cookie would be. */
 let api: { expired: boolean; signedIn: boolean; down: boolean };
 let calls: string[];
-let open: Account[];
-const account = () => { const a = createAccount({ name: "t", apiUrl: "/api" }); open.push(a); return a; };
+let open: Session[];
+const account = () => { const a = createSession({ name: "t", apiUrl: "/api" }); open.push(a); return a; };
 
 beforeEach(() => {
   api = { expired: false, signedIn: true, down: false };

@@ -1,9 +1,9 @@
-import type { Account, Device } from "@zention/core";
+import type { Session, Device } from "@zention/core";
 import { Badge, Button } from "@zention/design";
 import { useCallback, useEffect, useState } from "react";
 
 /** Where the person is signed in. Each device can be signed out without touching the others. */
-export function Devices({ account }: { account: Account }) {
+export function Devices({ account }: { account: Session }) {
   const [devices, setDevices] = useState<Device[] | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);

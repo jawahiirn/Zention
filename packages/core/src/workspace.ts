@@ -1,4 +1,4 @@
-import type { Account, User } from "./account.ts";
+import type { Session, User } from "./session.ts";
 
 /** The workspace whose data this device shows, and whose it is. */
 export type Place = { userId: string; workspaceId: string };
@@ -17,7 +17,7 @@ export function savedPlace(name: string): Place | null {
 export const dataName = (name: string, place: Place | null) => (place ? `${name}-${place.workspaceId}` : name);
 
 /** The person's own workspace: the first they own, made if there is none. Needs the server. */
-export function enterWorkspace(name: string, account: Pick<Account, "request">, user: User): Promise<Place> {
+export function enterWorkspace(name: string, account: Pick<Session, "request">, user: User): Promise<Place> {
   // One tab at a time, so that two tabs do not make two workspaces.
   return navigator.locks.request(`${name}:workspace`, async () => {
     const saved = savedPlace(name);
@@ -37,9 +37,9 @@ const RETRY_MS = 10_000;
  * Keeps the page on the signed-in person's workspace: when that is not what it was started with,
  * finds it, lets `prepare` move things over, and asks for a restart.
  */
-export function followAccount(opts: {
+export function followSession(opts: {
   name: string;
-  account: Pick<Account, "request" | "user" | "subscribe">;
+  account: Pick<Session, "request" | "user" | "subscribe">;
   /** What the page was started with: the place, and who was signed in. */
   started: { place: Place | null; userId: string | null };
   prepare: (place: Place) => Promise<void>;

@@ -1,7 +1,7 @@
 export type User = { id: string; email: string; name: string };
 /** One signed-in device. `lastUsedAt` can be about 10 minutes behind. */
 export type Device = { id: string; device: string; createdAt: string; lastUsedAt: string; current: boolean };
-export type Account = ReturnType<typeof createAccount>;
+export type Session = ReturnType<typeof createSession>;
 
 /** The server did not answer. That counts as offline, never as signed out. */
 export class Unreachable extends Error {}
@@ -24,7 +24,7 @@ export function offsetFrom(res: Response): number | null {
  * The tokens are in cookies that no script can read, so this never sees them. It remembers only the
  * person, which keeps the app usable offline. Signing out never touches what is written on the device.
  */
-export function createAccount({ name, apiUrl }: { name: string; apiUrl: string }) {
+export function createSession({ name, apiUrl }: { name: string; apiUrl: string }) {
   const userKey = `${name}:user`;
   const renewedKey = `${name}:renewed`;
   const listeners = new Set<() => void>();

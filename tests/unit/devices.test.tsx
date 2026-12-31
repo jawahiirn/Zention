@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 import { Devices } from "../../apps/web/src/account/devices.tsx";
-import type { Account, Device } from "../../packages/core/src/index.ts";
+import type { Session, Device } from "../../packages/core/src/index.ts";
 
 afterEach(cleanup);
 const device = (id: string, name: string, current = false): Device => ({ id, device: name, current, createdAt: "2026-12-29T10:00:00Z", lastUsedAt: "2026-12-29T10:00:00Z" });
@@ -13,7 +13,7 @@ function show() {
     signOutDevice: vi.fn(async (id: string) => { list = list.filter((d) => d.id !== id); }),
     signOutOthers: vi.fn(async () => { list = list.filter((d) => d.current); }),
   };
-  render(<Devices account={account as unknown as Account} />);
+  render(<Devices account={account as unknown as Session} />);
   return account;
 }
 const count = () => screen.queryAllByRole("listitem").length;

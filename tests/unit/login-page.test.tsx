@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-libra
 import { MemoryRouter } from "react-router";
 import { afterEach, expect, test, vi } from "vitest";
 import { Shell } from "../../apps/web/src/shell.tsx";
-import { createCore, Refused, type Account, type User } from "../../packages/core/src/index.ts";
+import { createCore, Refused, type Session, type User } from "../../packages/core/src/index.ts";
 
 let give: (token: string) => void;
 vi.mock("../../apps/web/src/account/google.ts", () => ({ showGoogleButton: async (_: HTMLElement, __: string, ___: boolean, onToken: typeof give) => { give = onToken; } }));
@@ -20,7 +20,7 @@ function open(path: string, { user = null as User | null, hidden = false } = {})
     signIn: vi.fn(async () => { user = ada; listeners.forEach((l) => l()); }),
     devices: async () => [],
   };
-  const signIn = hidden ? null : { account: account as unknown as Account, clientId: "x" };
+  const signIn = hidden ? null : { account: account as unknown as Session, clientId: "x" };
   render(<MemoryRouter initialEntries={[path]}><Shell core={createCore(data as never, [])} signIn={signIn} /></MemoryRouter>);
   return account;
 }
