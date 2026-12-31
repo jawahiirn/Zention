@@ -8,10 +8,11 @@ What we skipped on purpose, what does not work yet, and what nobody has checked.
 |---|---|
 | Sign-in, and the same notes on every device | milestone 2 |
 | Backup. **Clearing the browser's data deletes the notes** | "A copy you hold" in [next.md](next.md), then syncing |
-| Getting a deleted note back. It is kept in the data, but there is no trash screen | milestone 3 |
-| Pages inside pages, icons, covers, images, search | milestone 3 |
+| Deleting a page for good. The trash only puts pages back | the owner's go-ahead, and the API |
+| The trash, pages inside pages, favourites, covers, search and the Ideas page. All are built, in `main` | the next publish on Netlify |
+| Icons for pages, images, your own pictures as covers | the owner's decision. Pictures need file storage |
 | Lists, to-dos, code, tables and the "/" menu in the editor | milestone 3 |
-| Public sharing. Links from the old app no longer show their notes | milestone 3, and moving old data |
+| Public sharing. Links from the old app no longer show their notes | the owner's decision, the API, and moving old data |
 | A screen for changing the theme. The parts for it exist | milestone 5 |
 | Notes from the old app | moving old data |
 
@@ -32,6 +33,13 @@ What the app does not do yet:
 
 - Nothing of the new screens has been looked at on a real phone, or signed in on the live site. Google sign-in was not tried on the new login screen.
 - A copy brings back notes that are gone from the device, not ones in the trash, nor words deleted from a note that still exists. When nothing is missing it offers no button, even if a page lost only its text.
+
+## Ideas and pages: not checked, and not built
+
+- Nothing has been tried on a real phone, signed in against the real API, or with a screen reader.
+- The drawings also show a "Continue writing" card and a star button on the phone. Not built.
+- On a phone, search is a row in the list of pages, not in the bottom bar.
+- Pages live in `notes.items`, with the fields `parentId`, `favourite` and `cover`. [The contract](api/contract.md) calls pages `pages.items`: the API refuses loops only there, and there `cover` is a file id, not the name of a drawn scene. To settle before the API handles pages.
 
 ## Skipped on purpose
 
