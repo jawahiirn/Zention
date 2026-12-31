@@ -4,8 +4,11 @@ import { offsetFrom, Refused, Unreachable } from "../account.ts";
 export type Server = {
   /** A request to the sync endpoints. Throws `Unreachable` or `Refused`. */
   request: (method: string, path: string, body?: unknown) => Promise<unknown>;
-  /** Where page text is synced. */
+  /** Where page text is synced, and in which workspace. */
   textUrl: string;
+  workspaceId: string;
+  /** What opens the live connection, where cookies do not travel. */
+  ticket: () => Promise<string>;
   /** The server's time minus ours, from its last answer. `null` before the first one. */
   clockOffset: () => number | null;
 };
@@ -15,6 +18,8 @@ export function openServer(url: string): Server {
   let offset: number | null = null;
   return {
   textUrl: url.replace(/^http/, "ws"),
+  workspaceId: "dev",
+  ticket: async () => "dev",
   clockOffset: () => offset,
   async request(method, path, body) {
     const res = await fetch(`${url}/v1/workspaces/dev${path}`, {
@@ -32,8 +37,22 @@ export function openServer(url: string): Server {
 }
 
 /** A workspace of the signed-in person. `request` is the account's, which signs and renews. */
-export const signedServer = (account: Pick<Server, "request" | "clockOffset">, workspaceId: string, textUrl: string): Server => ({
-  textUrl,
-  clockOffset: account.clockOffset,
-  request: (method, path, body) => account.request(method, `/v1/workspaces/${workspaceId}${path}`, body),
-});
+export function signedServer(account: Pick<Server, "request" | "clockOffset">, workspaceId: string, textUrl: string): Server {
+  // One ticket opens every document until it ends, after 5 minutes.
+  let ticket: Promise<string> | null = null;
+  let ends = 0;
+  return {
+    textUrl,
+    workspaceId,
+    clockOffset: account.clockOffset,
+    request: (method, path, body) => account.request(method, `/v1/workspaces/${workspaceId}${path}`, body),
+    ticket() {
+      if (ticket && Date.now() < ends) return ticket;
+      // By our own clock, with a minute to spare.
+      ends = Date.now() + 4 * 60_000;
+      ticket = account.request("POST", "/v1/auth/socket-ticket").then((answer) => (answer as { ticket: string }).ticket);
+      ticket.catch(() => { ticket = null; });
+      return ticket;
+    },
+  };
+}

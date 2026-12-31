@@ -90,6 +90,13 @@ const server = new Server({
     if (saved) Y.applyUpdate(document, saved.state);
   },
   async onStoreDocument({ documentName, document }) { putDoc.run(documentName, Y.encodeStateAsUpdate(document)); },
+  // As the real API: a device asks, and is answered when the text is stored.
+  async onStateless({ connection, document, payload }) {
+    const { type, id } = JSON.parse(payload);
+    if (type !== "store") return;
+    putDoc.run(document.name, Y.encodeStateAsUpdate(document));
+    connection.sendStateless(JSON.stringify({ type: "stored", id }));
+  },
 });
 await server.listen();
 console.log(`Sync server for development on http://localhost:${port}`);

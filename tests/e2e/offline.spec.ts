@@ -203,6 +203,22 @@ test("a device with its clock an hour ahead is corrected, and its changes arrive
   expect(parseInt(row._at.title, 36)).toBeLessThan(Date.now() + 60_000);
 });
 
+test("text stays unsent until the server says it has stored it", async ({ page }) => {
+  // The server's answers to "store this" are held back.
+  let hold = true;
+  await page.routeWebSocket(new RegExp(new URL(API).host), (ws) => {
+    const server = ws.connectToServer();
+    server.onMessage((message) => { if (!hold || !Buffer.from(message).includes('"stored"')) ws.send(message); });
+  });
+  await page.goto("/notes");
+  await newNote(page, "Waiting for the disk");
+  await text(page).click();
+  await page.keyboard.type("Not safe yet");
+  await expect(status(page)).toContainText("Sending 1");
+  hold = false;
+  await expect(status(page)).toHaveText("All changes synced", { timeout: 20_000 });
+});
+
 test("the notes module runs with only the core", async ({ page }) => {
   const errors: string[] = [];
   failOnErrors(page, errors);

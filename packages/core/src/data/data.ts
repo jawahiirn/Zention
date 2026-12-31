@@ -51,7 +51,7 @@ export async function openData(opts: { name: string; server: Server | null }) {
   };
   const share = (next: Partial<SyncStatus>) => { setStatus(next); channel.postMessage({ status: next }); };
 
-  const docs = createDocs({ dbName: opts.name, wsUrl: server?.textUrl ?? null, local, onDirty: () => poke() });
+  const docs = createDocs({ dbName: opts.name, server, local, onDirty: () => poke() });
 
   function collection({ name }: CollectionDef): DataStore {
     const existing = entries.get(name);
