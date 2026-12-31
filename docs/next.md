@@ -97,7 +97,7 @@ The owner decided this on 2026-12-30. It is work in this app only, so it can go 
 - [x] A background under the mouse on everything that can be pressed. A button keeps it while its menu is open
 
 **The disc**
-- [ ] The disc itself, in `packages/design`
+- [x] The disc itself, in `packages/design`
 - [ ] The disc in the Idea block, for its four stages
 - [ ] The disc beside "Saved on this device only" and the other save messages
 
