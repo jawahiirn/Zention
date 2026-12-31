@@ -18,6 +18,12 @@ export const ideasIn = (nodes: unknown[]): Found[] => (nodes as Node[]).flatMap(
   return typeof id === "string" ? [{ id, text: textOf(node).trim(), stage: stageOf(node.data?.stage) }] : [];
 });
 
+/** The ideas whose row does not yet say what the page says. */
+export const behind = (rows: ({ id: string } & Partial<Idea>)[], noteId: string, found: Found[]) => found.filter(({ id, text, stage }) => {
+  const row = rows.find((r) => r.id === id);
+  return row?.noteId !== noteId || row.text !== text || row.stage !== stage || row.removed !== false;
+});
+
 const PAUSE_MS = 500;
 
 /**
@@ -38,10 +44,7 @@ export function useIdeaList(noteId: string) {
     const { rows, ready, write } = list.current;
     if (!ready) { waiting.timer = setTimeout(save, PAUSE_MS); return; }
     pending.current = null;
-    for (const { id, text, stage } of waiting.found) {
-      const row = rows.find((r) => r.id === id);
-      if (row?.noteId !== noteId || row.text !== text || row.stage !== stage || row.removed) void write(id, { noteId, text, stage, removed: false });
-    }
+    for (const { id, text, stage } of behind(rows, noteId, waiting.found)) void write(id, { noteId, text, stage, removed: false });
     const now = new Set(waiting.found.map((f) => f.id));
     for (const id of seen.current) if (!now.has(id)) void write(id, { removed: true });
     seen.current = now;

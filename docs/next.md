@@ -181,7 +181,7 @@ What it cannot do: a copy joins with what is there, and the newest change wins. 
 - [x] Choose any stage from a menu. Today an idea only steps forward
 - [x] Give each idea an id that never changes. A pasted idea gets a new one
 - [x] Keep a list of ideas for each page, updated shortly after writing stops
-- [ ] Fill that list once for the notes that already exist
+- [x] Fill that list once for the notes that already exist
 - [ ] The Ideas page: read the list by stage, and open an idea's page
 - [ ] Try out changing a stage in a page that is not open, and write down whether it is safe
 - [ ] Change the stage on the Ideas page, if it is

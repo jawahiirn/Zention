@@ -1,6 +1,7 @@
 import { useCollection, useCore } from "@zention/core";
 import { Button, PageRow, PhoneBarNew } from "@zention/design";
 import { NavLink, useNavigate } from "react-router";
+import { useIdeaBackfill } from "./idea-backfill.ts";
 import type { Note } from "./notes-page.tsx";
 
 function useNewNote() {
@@ -23,6 +24,7 @@ export function NewNoteInBar() {
 export function NotesSidebar() {
   const create = useNewNote();
   const { rows, ready } = useCollection<Note>("items");
+  useIdeaBackfill();
   const notes = rows.filter((n) => n.createdAt && !n.deleted).sort((a, b) => b.createdAt! - a.createdAt!);
 
   return (
