@@ -37,6 +37,8 @@ test("a theme and dark are chosen in Settings and stay after reloading", async (
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "burgundy");
   await expect(page.locator("html")).toHaveAttribute("data-mode", "dark");
+  // The sheet and the ground behind it both take the theme, not only its name on the page.
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(36, 26, 28)");
   await expect(page.getByText("0 pages on this device.")).toBeVisible();
 });
 

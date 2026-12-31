@@ -2,6 +2,12 @@
 
 Newest first. What is still to do is in [next.md](next.md).
 
+## 2027-01-01, matching the drawings
+
+The sidebar, the full-width cover, the first-visit screen, the phone's Pages, Search and You, the eight colour themes, the look settings and drawn page icons. Checked with the build, unit and browser tests, and screenshots at desktop and phone width beside the drawings. Comparing them found two faults, both fixed: a theme did not reach the sheet, and the wide cover cropped its drawing.
+- Not as drawn: "Plan something" starts a page with headings, since to-do lists come with the editor. The devices on "You" and the phone screens signed in were not looked at. Of the themes, only burgundy was looked at in the app. A page's first icon follows from its id, not from what it is about.
+- Nothing was tried on a real phone.
+
 ## 2027-01-01, later
 
 **The app offers a new version** instead of keeping the old one until every tab is closed. It also looks for one every hour while open. Checked with a unit test, and in Chrome against a built app: the notice appeared and Reload switched. A copy already open with the old app has to be closed once more.
