@@ -47,3 +47,6 @@ export function saveLook(look: Look) {
   localStorage.setItem(LOOK, JSON.stringify(look));
   applyLook(look);
 }
+
+/** Where the colour picker of "Make your own" starts: pine. */
+export const OWN_COLOUR = "#2f6f5e";
