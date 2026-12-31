@@ -2,6 +2,10 @@
 
 Newest first. What is still to do is in [next.md](next.md).
 
+## 2027-01-01, later
+
+**The app offers a new version** instead of keeping the old one until every tab is closed. It also looks for one every hour while open. Checked with a unit test, and in Chrome against a built app: the notice appeared and Reload switched. A copy already open with the old app has to be closed once more.
+
 ## 2027-01-01
 
 **Change a stage on the Ideas page** (`feat/ideas-change-stage`): press the disc beside an idea. The page's text changes too, without opening it. With this, "all ideas in one place" is done. Checked: build, unit tests and a browser test.
