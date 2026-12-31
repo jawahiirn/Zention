@@ -6,6 +6,23 @@ import type { LocalDb } from "./local-db.ts";
 export type OpenDoc = { id: string; ydoc: Y.Doc; ready: Promise<void>; release: () => void };
 
 const FROM_TAB = Symbol("other-tab");
+const docPrefix = (dbName: string) => `${dbName}:doc:`;
+
+/** The text of every page saved on this device, open or not. Nothing is sent anywhere. */
+export async function savedDocs(dbName: string) {
+  const prefix = docPrefix(dbName);
+  const found: [id: string, update: Uint8Array][] = [];
+  for (const { name } of await indexedDB.databases()) {
+    if (!name?.startsWith(prefix)) continue;
+    const ydoc = new Y.Doc();
+    const disk = new IndexeddbPersistence(name, ydoc);
+    await disk.whenSynced;
+    found.push([name.slice(prefix.length), Y.encodeStateAsUpdate(ydoc)]);
+    await disk.destroy();
+    ydoc.destroy();
+  }
+  return found;
+}
 
 /** Page text. Saved on the device first, merged with the server and other tabs whenever possible. */
 export function createDocs(opts: { dbName: string; wsUrl: string | null; local: LocalDb; onDirty: () => void }) {
@@ -19,7 +36,7 @@ export function createDocs(opts: { dbName: string; wsUrl: string | null; local: 
     if (existing) { existing.users += 1; return existing; }
 
     const ydoc = new Y.Doc();
-    const disk = new IndexeddbPersistence(`${opts.dbName}:doc:${id}`, ydoc);
+    const disk = new IndexeddbPersistence(docPrefix(opts.dbName) + id, ydoc);
     const provider = socket && new HocuspocusProvider({ name: id, document: ydoc, websocketProvider: socket, awareness: null });
     provider?.attach();
     const tabs = new BroadcastChannel(`${opts.dbName}:doc:${id}`);

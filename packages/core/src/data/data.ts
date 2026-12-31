@@ -1,4 +1,5 @@
 import { createCollection, type Collection, type NonSingleResult, type SyncConfig } from "@tanstack/db";
+import { makeCopy } from "./copy.ts";
 import { createDocs } from "./docs.ts";
 import { openLocalDb } from "./local-db.ts";
 import { applyOp, applyRow, createClock, type Fields, type Op, type Row } from "./merge.ts";
@@ -167,6 +168,7 @@ export async function openData(opts: { name: string; apiUrl: string | null }) {
   return {
     collection,
     openDoc: docs.open,
+    makeCopy: () => makeCopy(opts.name, local),
     status: () => status,
     onStatus: (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; },
     close: () => {
