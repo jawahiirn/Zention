@@ -1,11 +1,12 @@
 import { expect, test } from "@playwright/test";
 import { resolve } from "node:path";
 import type { NotesCopy } from "../../packages/core/src/index.ts";
+import { NOTES } from "./ports";
 
 // Nothing in the app makes a copy yet, so this asks the core itself, loaded by the Notes dev server,
 // for a copy of what is in a real browser's storage.
 const core = `/@fs/${resolve("packages/core/src/index.ts").replaceAll("\\", "/")}`;
-test.use({ baseURL: "http://localhost:5281" });
+test.use({ baseURL: NOTES });
 
 test("one file holds every note: its row, deleted or not, and its text", async ({ page }) => {
   await page.goto("/");
