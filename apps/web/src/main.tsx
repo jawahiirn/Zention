@@ -1,4 +1,4 @@
-import { createAccount, dataName, followAccount, openServer, Problem, savedPlace, signedServer, startCore } from "@zention/core";
+import { createAccount, dataName, followAccount, moveNotes, openServer, Problem, savedPlace, signedServer, startCore } from "@zention/core";
 import "@zention/design/styles.css";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
@@ -21,7 +21,7 @@ const signIn = clientId ? { clientId, account: createAccount({ name: "zention", 
 const synced = apiUrl !== null && signIn ? signIn.account : null;
 const userId = synced?.user()?.id ?? null;
 const place = synced ? savedPlace("zention") : null;
-if (synced) followAccount({ name: "zention", account: synced, started: { place, userId }, prepare: async () => {}, restart: () => location.reload() });
+if (synced) followAccount({ name: "zention", account: synced, started: { place, userId }, prepare: (to) => moveNotes("zention", dataName("zention", to)), restart: () => location.reload() });
 
 // Page text connects to the API itself, since Netlify does not forward live connections.
 const textUrl: string = import.meta.env.VITE_TEXT_URL || "ws://localhost:3000/v1/text";

@@ -24,6 +24,16 @@ export async function savedDocs(dbName: string) {
   return found;
 }
 
+/** Adds to a page's saved text, without opening it in the app. */
+export async function saveDoc(dbName: string, id: string, update: Uint8Array) {
+  const ydoc = new Y.Doc();
+  const disk = new IndexeddbPersistence(docPrefix(dbName) + id, ydoc);
+  await disk.whenSynced;
+  Y.applyUpdate(ydoc, update);
+  await disk.destroy();
+  ydoc.destroy();
+}
+
 /** Page text. Saved on the device first, merged with the server and other tabs whenever possible. */
 export function createDocs(opts: { dbName: string; wsUrl: string | null; local: LocalDb; onDirty: () => void }) {
   const socket = opts.wsUrl === null ? null : new HocuspocusProviderWebsocket({ url: opts.wsUrl, delay: 500, minDelay: 500, maxDelay: 3000 });
