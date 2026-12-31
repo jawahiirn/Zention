@@ -1,5 +1,5 @@
 import { CoreProvider, ModuleNavItems, ModulePage, ModuleRoute, useCore, useModules, useSyncStatus, type Core } from "@zention/core";
-import { buttonVariants, cn } from "@zention/design";
+import { SaveStatus, buttonVariants, cn } from "@zention/design";
 import { NavLink, Navigate, Route, Routes, useParams } from "react-router";
 
 export const Shell = ({ core }: { core: Core }) => (
@@ -50,7 +50,5 @@ function Navigation() {
 }
 
 function Status() {
-  const { deviceOnly, online, waiting, refused, error } = useSyncStatus();
-  const text = deviceOnly ? "Saved on this device only" : error ? "Sync problem, will retry" : !online ? `Offline${waiting ? `, ${waiting} to send` : ""}` : refused ? "Some changes were not saved to the server" : waiting ? `Sending ${waiting}` : "All changes synced";
-  return <span className={cn("ml-auto text-xs text-muted-foreground", error && "text-destructive")} role="status" title={error ?? undefined}>{text}</span>;
+  return <SaveStatus className="ml-auto" {...useSyncStatus()} />;
 }

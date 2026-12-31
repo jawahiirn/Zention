@@ -49,7 +49,7 @@ test("a message offers Undo only when there is something to undo", () => {
 
 test("the save status says where the writing is, in the design's words", () => {
   const synced = { deviceOnly: false, online: true, waiting: 0, error: null };
-  const cases = [{ deviceOnly: true }, { waiting: 3 }, { online: false, waiting: 3 }, { online: false }, {}, { error: "boom" }];
+  const cases = [{ deviceOnly: true }, { waiting: 3 }, { online: false, waiting: 3 }, { online: false }, {}, { error: "boom" }, { refused: 1, waiting: 2 }];
   const seen = cases.map((change) => {
     const { container, unmount } = render(<SaveStatus {...synced} {...change} />);
     const shown = [container.textContent, container.querySelector("svg")!.getAttribute("data-state")];
@@ -63,6 +63,7 @@ test("the save status says where the writing is, in the design's words", () => {
     ["Offline", "dashed"],
     ["All changes synced", "full"],
     ["Sync problem, will retry", "problem"],
+    ["Some changes were not saved to the server", "problem"],
   ]);
 });
 
