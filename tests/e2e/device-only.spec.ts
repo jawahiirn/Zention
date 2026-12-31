@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { DEVICE_ONLY } from "./ports";
+import { readFile } from "node:fs/promises";
+
+const text = async (file: { path(): Promise<string> }) => readFile(await file.path(), "utf8");
 
 // The build that goes online before there is an API.
 test.use({ baseURL: DEVICE_ONLY });
@@ -68,6 +71,20 @@ test("between a phone and a desktop the sidebar is folded away, and opens over t
   await newNote.click();
   await expect(page.getByRole("textbox", { name: "Title" })).toBeVisible();
   await expect(newNote).toBeHidden();
+});
+
+test("Settings saves a copy of the notes as a file, and says when", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New note" }).click();
+  await page.getByRole("textbox", { name: "Title" }).fill("In the file");
+  await page.getByRole("link", { name: "Settings" }).click();
+  await expect(page.getByText("You have not saved a copy yet.")).toBeVisible();
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Save a copy" }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toMatch(/^zention-notes-\d{4}-\d{2}-\d{2}\.json$/);
+  expect(await text(file)).toContain("In the file");
+  await expect(page.getByText(/^Last copy saved /)).toBeVisible();
 });
 
 test("a deleted note can be brought back with Undo", async ({ page }) => {

@@ -153,9 +153,9 @@ Not in it: the "/" menu and the format bar (editor), and the cover drawings (pag
 - [x] Phone: the Pages screen, and a note that fills the screen
 - [x] Phone: the bar at the bottom
 - [ ] Login and sign up, with a picture or video and a few words beside the form, not plain shapes
-- [ ] Signed in: Settings and Account in place of the Log in and Sign up buttons
+- [x] Signed in: Settings and Account in place of the Log in and Sign up buttons
 - [ ] The Account screen
-- [ ] The Settings screen
+- [x] The Settings screen
 - [x] "Undo" after deleting a note
 
 **With the pages**, because the features do not exist yet: covers and their drawings, search, and the page menu.
@@ -170,7 +170,7 @@ The owner agreed to all four on 2026-12-30, the copy first among them. They are 
 
 **1. A copy you hold.** Its Settings page uses the new screen from step 4.
 - [x] Make one file with all notes, in `packages/core`. It says which version of the format it is, and holds nothing about sign-in
-- [ ] A Settings page with "Your notes": save a copy, and the date of the last one. If the new Settings screen is not there yet, a plain page
+- [x] A Settings page with "Your notes": save a copy, and the date of the last one. If the new Settings screen is not there yet, a plain page
 - [ ] Read a copy and list what would come back, without changing anything. A damaged file, another program's file or a newer format is refused
 - [ ] Bring back what is missing. Tested by emptying the browser and restoring, and by restoring twice
 - [ ] The "Open a copy" window: the list, Cancel, and the button that brings the notes back

@@ -4,6 +4,8 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2027-01-01
 
+**Settings, with "Your notes"** (`feat/settings`): a copy of every note can be saved as a file, with the date of the last one. Signed in, the sidebar has Settings and Account instead of Log in and Sign up; Settings is there signed out too, since the copy needs no account. Checked: build, 62 unit tests, 18 browser tests.
+
 **The sidebar folds away between a phone and a desktop** (`feat/sidebar-folds`), and opens over the page from a "Menu" button. The design does not draw tablets, so its look is Claude's choice. Checked: build, 62 unit tests, 17 browser tests.
 
 **The phone screens** (`feat/phone-screens`): the list fills the screen with a bar at the bottom, and a note fills the screen with a way back. Search and "You" in the bar come with their own screens. Checked: build, 62 unit tests, 16 browser tests, and screenshots at phone width. Not tried on a real phone.

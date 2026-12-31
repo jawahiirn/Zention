@@ -81,7 +81,7 @@ function Sidebar({ modules, className }: { modules: ReturnType<typeof useTabs>; 
         ))}
       </div>
       <ModuleSidebars />
-      <div className="mt-auto flex items-center gap-2"><ModuleNavItems /></div>
+      <div className="mt-auto flex flex-col gap-1"><ModuleNavItems /></div>
     </nav>
   );
 }

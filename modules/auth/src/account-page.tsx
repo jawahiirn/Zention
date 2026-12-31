@@ -1,5 +1,5 @@
 import type { Session, User } from "@zention/core";
-import { Button, buttonVariants, cn } from "@zention/design";
+import { Button, PageRow, buttonVariants, cn } from "@zention/design";
 import { useState, useSyncExternalStore } from "react";
 import { Navigate, NavLink } from "react-router";
 import { Devices } from "./devices.tsx";
@@ -10,8 +10,8 @@ export const useUser = (session: Session) => useSyncExternalStore(session.subscr
 
 export function AccountLink({ session }: { session: Session }) {
   const user = useUser(session);
-  if (user) return <NavLink to="/account" className={cn(buttonVariants({ variant: "outline", size: "sm" }))}>{user.name}</NavLink>;
-  return <><NavLink to="/login" className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}>Log in</NavLink><NavLink to="/signup" className={cn(buttonVariants({ size: "sm" }))}>Sign up</NavLink></>;
+  if (user) return <PageRow link={<NavLink to="/account" />}>Account</PageRow>;
+  return <div className="flex gap-2"><NavLink to="/login" className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}>Log in</NavLink><NavLink to="/signup" className={cn(buttonVariants({ size: "sm" }))}>Sign up</NavLink></div>;
 }
 
 export function AccountPage({ session }: { session: Session }) {

@@ -47,7 +47,7 @@ test("signing up opens the app, and a refusal can be tried again", async () => {
   expect(await screen.findByText(/has not confirmed/)).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Try again" }));
   act(() => give("token"));
-  expect(await screen.findByRole("link", { name: "Ada" })).toBeTruthy();
+  expect(await screen.findByRole("link", { name: "Account" })).toBeTruthy();
   expect(screen.queryByRole("heading", { name: "Create your account" })).toBeNull();
 });
 
@@ -56,7 +56,7 @@ test("signed out, the account page asks to log in; signed in, the login page is 
   await heading("Welcome back");
   cleanup();
   open("/login", { user: ada });
-  await waitFor(() => expect(screen.getByRole("link", { name: "Ada" })).toBeTruthy());
+  await waitFor(() => expect(screen.getByRole("link", { name: "Account" })).toBeTruthy());
 });
 
 test("without a client id there is no way to these pages", () => {

@@ -86,6 +86,9 @@ importers:
       '@zention/module-notes':
         specifier: workspace:*
         version: link:../../modules/notes
+      '@zention/module-settings':
+        specifier: workspace:*
+        version: link:../../modules/settings
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -152,6 +155,21 @@ importers:
       zod:
         specifier: ^4.6.7
         version: 4.6.7
+
+  modules/settings:
+    dependencies:
+      '@zention/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@zention/design':
+        specifier: workspace:*
+        version: link:../../packages/design
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      react-router:
+        specifier: ^8.5.5
+        version: 8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
   packages/core:
     dependencies:
