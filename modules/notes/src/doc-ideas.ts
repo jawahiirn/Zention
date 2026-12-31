@@ -1,5 +1,6 @@
 import * as Y from "yjs";
 import type { Found } from "./idea-list.ts";
+import type { Stage } from "./stages.tsx";
 import { IDEA } from "./ideas.ts";
 import { stageOf } from "./stages.tsx";
 
@@ -20,3 +21,10 @@ export const ideasInDoc = (ydoc: Y.Doc): Found[] => ideasUnder(content(ydoc)).ma
   if (id !== data.id) block.setAttribute("data", { ...data, id } as never);
   return { id, text: textOf(block).trim(), stage: stageOf(data.stage) };
 });
+
+/** Changes an idea's stage as the editor would. `false` if the idea is not in this text. */
+export function setStageInDoc(ydoc: Y.Doc, ideaId: string, stage: Stage): boolean {
+  const block = ideasUnder(content(ydoc)).find((b) => (b.getAttribute("data") as { id?: unknown } | undefined)?.id === ideaId);
+  if (block) block.setAttribute("data", { ...(block.getAttribute("data") as object), stage } as never);
+  return !!block;
+}

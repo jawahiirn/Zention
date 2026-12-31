@@ -38,6 +38,8 @@ Newest first.
 - A module hands the shell its own part of the sidebar, such as its list of pages, so the shell knows nothing about notes. *(The owner agreed, 2027-01-01)*
 - The editor is built on Plate. **Work on it starts after everything else is built.** *(The owner's choice, 2026-12-31)* Until then it stays as it is, apart from fixes. That pages, search and public sharing are not "the editor" is Claude's reading.
 - Shared components are shadcn and live only in `packages/design`.
+- **A page's text stays the truth about its ideas.** Each idea also has a row (`notes.ideas`), so the Ideas page need not open every page. *(Claude's choice, 2027-01-01)*
+- **Changing a stage from outside the page is safe**, tried on 2027-01-01: it writes one value of the idea's block, so words typed on another device meanwhile are kept. If two devices change the stage, one wins. A page whose text is not on the device is left alone. *(Tested by Claude, `tests/unit/stage-from-outside.test.tsx`)*
 - Four new features are agreed: a copy of the notes that people keep themselves, all ideas in one place, why an idea moved, and a cover that grows. The copy comes first.
 - Everything that can be pressed shows it when the mouse is over it, and a second choice such as Cancel looks like a button.
 - The whole app moves to the new design system, in tiny parts. What it is: section 8 of [plan.md](plan.md). The parts and the order: [next.md](next.md).
