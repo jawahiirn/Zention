@@ -33,6 +33,8 @@ export type ModuleDef = {
   Sidebar?: ComponentType;
   /** On a phone, in the bar under the list: the one thing the module starts. */
   BarAction?: ComponentType;
+  /** Beside the app's name at the top of the sidebar: a small button for the one thing the module starts. */
+  HeaderAction?: ComponentType;
   /** Shown at the end of the navigation. */
   NavItem?: ComponentType;
   collections?: CollectionDef[];

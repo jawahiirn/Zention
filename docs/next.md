@@ -20,7 +20,7 @@ The order of steps 5 to 7 is Claude's proposal. **The full editor comes last**, 
 
 The owner agreed on 2027-01-01, themes and page icons included. It comes before anything else left on this page. The editor is not part of it. **A part is ticked only after its screenshot was looked at beside the drawing.**
 
-- [ ] The sidebar: logo and a small "+", "Pages" label, Trash, Settings, Account and the save status at the bottom
+- [x] The sidebar: logo and a small "+", "Pages" label, Trash, Settings, Account and the save status at the bottom
 - [ ] The cover runs across the whole sheet
 - [ ] First visit: "Start with one page", with starters
 - [ ] Phone: the bar with Pages, Search and You, the "You" screen, and "Continue writing"

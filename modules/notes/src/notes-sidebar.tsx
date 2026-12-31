@@ -1,6 +1,6 @@
 import { useCollection, useCore } from "@zention/core";
 import { Button, PageRow, PhoneBarNew } from "@zention/design";
-import { Lightbulb, Trash2 } from "lucide-react";
+import { Lightbulb, Plus, Trash2 } from "lucide-react";
 import { Link, NavLink, useNavigate } from "react-router";
 import { useIdeaBackfill } from "./idea-backfill.ts";
 import { useIdeas } from "./use-ideas.ts";
@@ -26,9 +26,15 @@ export function NewNoteInBar() {
   return <PhoneBarNew aria-label="New note" onClick={() => void create()} />;
 }
 
-/** The notes, newest first, and the button that starts one. */
-export function NotesSidebar() {
+export function NewNoteButton() {
   const create = useNewNote();
+  return <Button size="icon" className="max-md:hidden" aria-label="New note" onClick={() => void create()}><Plus aria-hidden="true" /></Button>;
+}
+
+export const TrashLink = () => <PageRow link={<NavLink to="/notes/trash" />} picture={<Trash2 aria-hidden="true" />}>Trash</PageRow>;
+
+/** Search, Ideas, favourites and the pages. */
+export function NotesSidebar() {
   const { rows, ready } = useCollection<Note>("items");
   useIdeaBackfill();
   const ideas = useIdeas().ideas.length;
@@ -36,15 +42,18 @@ export function NotesSidebar() {
 
   return (
     <div className="flex flex-col gap-2">
-      <Button className="shrink-0 max-md:hidden" onClick={() => void create()}>New note</Button>
       <Search pages={rows} />
       <PageRow link={<NavLink to="/notes/ideas" />} picture={<Lightbulb aria-hidden="true" />}>
         <span className="flex justify-between gap-2">Ideas{ideas > 0 && <span className="text-muted-foreground">{ideas}</span>}</span>
       </PageRow>
       {ready && none && <p className="px-2 text-muted-foreground">Your notes will appear here.</p>}
       <Favourites pages={rows} />
-      <PageList pages={rows} />
-      <PageRow link={<NavLink to="/notes/trash" />} picture={<Trash2 aria-hidden="true" />}>Trash</PageRow>
+      {!none && (
+        <section aria-label="Pages">
+          <h2 className="px-2 pb-1 font-sans text-xs text-muted-foreground">Pages</h2>
+          <PageList pages={rows} />
+        </section>
+      )}
     </div>
   );
 }

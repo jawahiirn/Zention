@@ -1,4 +1,4 @@
-import { CoreProvider, ModuleBarActions, ModuleNavItems, ModulePage, ModuleRoute, ModuleSidebars, useCore, useModules, useSyncStatus, type Core } from "@zention/core";
+import { CoreProvider, ModuleBarActions, ModuleHeaderActions, ModuleNavItems, ModulePage, ModuleRoute, ModuleSidebars, useCore, useModules, useSyncStatus, type Core } from "@zention/core";
 import { Button, PhoneBar, PhoneBarItem, SaveStatus, buttonVariants, cn } from "@zention/design";
 import { useState } from "react";
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useParams } from "react-router";
@@ -36,7 +36,8 @@ function Workspace() {
       {/* A press beside the open sidebar folds it. The button under it does the same for a keyboard. */}
       {open && <div className="fixed inset-0 z-20 hidden md:max-lg:block" aria-hidden="true" onClick={() => setOpenOn(null)} />}
       <main className={cn("flex min-h-0 flex-col md:mt-2 md:flex-1 md:rounded-tl-xl md:bg-background", onList ? "max-md:order-first" : "flex-1 bg-background")}>
-        <div className="flex items-center gap-3 px-4 py-3 md:px-6">
+        {/* From a desktop's width the sidebar has the status, and the page starts at the top of the sheet. */}
+        <div className={cn("flex items-center gap-3 px-4 py-3 md:px-6 lg:hidden", onList && "max-md:hidden")}>
           {!onList && <Link to={current ? `/${current.id}` : "/"} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "-ml-2 md:hidden")}>‹ {current?.title ?? "Back"}</Link>}
           <Button variant="ghost" size="sm" className="-ml-2 hidden md:max-lg:inline-flex" aria-expanded={open} onClick={() => setOpenOn(open ? null : pathname)}>Menu</Button>
           <Status />
@@ -72,16 +73,21 @@ function useTabs() {
 function Sidebar({ modules, className }: { modules: ReturnType<typeof useTabs>; className?: string }) {
   return (
     <nav className={cn("flex min-h-0 flex-1 flex-col gap-4 overflow-auto px-3 py-4 max-md:pb-28 md:w-sidebar md:flex-none", className)} aria-label="Sidebar">
-      <div className="flex flex-wrap items-center gap-1 px-2">
+      <div className="flex flex-wrap items-center gap-2 pr-1 pl-2">
+        <img src="/icon.svg" alt="" className="size-6.5 rounded-sm" />
         <span className="mr-auto font-display text-lg font-bold">Zention</span>
-        {modules.map((m) => (
+        {/* One module needs no tab: its own list is the sidebar. */}
+        {modules.length > 1 && modules.map((m) => (
           <NavLink key={m.id} to={`/${m.id}`} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "max-md:hidden aria-[current=page]:bg-secondary aria-[current=page]:text-secondary-foreground")}>
             {m.title}{m.status === "failed" && <small> (not working)</small>}
           </NavLink>
         ))}
+        <ModuleHeaderActions />
       </div>
       <ModuleSidebars />
       <div className="mt-auto flex flex-col gap-1"><ModuleNavItems /></div>
+      {/* On a phone it is under the name, and on a desktop at the bottom. */}
+      <div className="px-2 max-md:order-first md:max-lg:hidden"><Status /></div>
     </nav>
   );
 }

@@ -78,13 +78,15 @@ export function ModuleRoute({ id, path }: { id: string; path: string }) {
 }
 
 /** A piece each module may add to the app around the pages. One that fails leaves the others. */
-const useParts = (part: "NavItem" | "Sidebar" | "BarAction") => useModules().map((m) => {
+const useParts = (part: "NavItem" | "Sidebar" | "BarAction" | "HeaderAction") => useModules().map((m) => {
   const Part = m.status === "ready" ? m.def[part] : undefined;
   return Part && <Boundary key={m.id} label={m.title}><ModuleContext value={m.id}><Part /></ModuleContext></Boundary>;
 });
 
 /** What modules add to the navigation. */
 export const ModuleNavItems = () => useParts("NavItem");
+/** What modules add beside the app's name. */
+export const ModuleHeaderActions = () => useParts("HeaderAction");
 /** What modules add to the sidebar. */
 export const ModuleSidebars = () => useParts("Sidebar");
 /** What modules add to the phone's bar. */
