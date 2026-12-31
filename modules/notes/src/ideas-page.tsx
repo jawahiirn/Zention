@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { Button } from "@zention/design";
-import { StageDisc, stageOf, type Stage } from "./stages.tsx";
+import { StageMenu, stageOf, type Stage } from "./stages.tsx";
+import { useChangeStage } from "./use-change-stage.ts";
 import { useIdeas } from "./use-ideas.ts";
 
 // What is being worked on comes first.
@@ -11,6 +12,7 @@ const ORDER: Stage[] = ["Doing", "Shaping", "Spark", "Done"];
 export function IdeasPage() {
   const { ideas, ready } = useIdeas();
   const [showDone, setShowDone] = useState(false);
+  const changeStage = useChangeStage();
   if (!ready) return null;
   const done = ideas.filter((i) => stageOf(i.stage) === "Done").length;
 
@@ -26,7 +28,7 @@ export function IdeasPage() {
             <ul className="divide-y">
               {mine.map((idea) => (
                 <li key={idea.id} className="flex items-start gap-3 py-3">
-                  <span className="mt-0.5"><StageDisc stage={stage} /></span>
+                  <StageMenu discOnly stage={stage} label={`Stage of ${idea.text}. Change stage`} onChange={(next) => void changeStage(idea, next)} />
                   <Link to={`/notes/${idea.noteId}`} className="min-w-0 flex-1 rounded-md hover:bg-accent active:bg-accent pointer-coarse:min-h-11">
                     <span className="block wrap-anywhere">{idea.text}</span>
                     <span className="block truncate text-xs text-muted-foreground">{idea.pageTitle}</span>

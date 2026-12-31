@@ -184,7 +184,7 @@ What it cannot do: a copy joins with what is there, and the newest change wins. 
 - [x] Fill that list once for the notes that already exist
 - [x] The Ideas page: read the list by stage, and open an idea's page
 - [x] Try out changing a stage in a page that is not open, and write down whether it is safe
-- [ ] Change the stage on the Ideas page, if it is
+- [x] Change the stage on the Ideas page, if it is
 
 **3. Why an idea moved.** After the first two parts of feature 2.
 - [ ] One optional line, "What changed?", when the stage changes

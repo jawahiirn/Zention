@@ -4,6 +4,8 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2027-01-01
 
+**Change a stage on the Ideas page** (`feat/ideas-change-stage`): press the disc beside an idea. The page's text changes too, without opening it. With this, "all ideas in one place" is done. Checked: build, unit tests and a browser test.
+
 **Changing a stage in a closed page** (`test/stage-from-outside`): tried with two devices writing at once, and found safe. What that means is in [decisions.md](decisions.md). Checked: three unit tests.
 
 **The Ideas page** (`feat/ideas-page`): every idea by stage, with the page it is on, reached from "Ideas" at the top of the list. Done ones are folded away. The drawn phone screen has tabs for the stages; this uses the same grouped list as the desktop. Checked: build, unit tests and a browser test.

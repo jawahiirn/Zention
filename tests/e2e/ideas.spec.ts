@@ -43,3 +43,15 @@ test("all ideas are in one place, by stage, and open their page", async ({ page 
   await page.getByRole("link", { name: /Herbs by the door/ }).click();
   await expect(page.getByRole("textbox", { name: "Title" })).toHaveValue("Balcony garden");
 });
+
+test("a stage changed on the Ideas page is changed in the page too", async ({ page }) => {
+  await page.goto("/");
+  await newIdea(page, "Balcony garden", "Herbs by the door");
+  await page.getByRole("link", { name: /^Ideas/ }).click();
+  await page.getByRole("button", { name: "Stage of Herbs by the door. Change stage" }).click();
+  await page.getByRole("menuitemradio", { name: "Doing" }).click();
+  await expect(page.getByRole("region", { name: "Doing" })).toContainText("Herbs by the door");
+  await page.reload();
+  await page.getByRole("link", { name: /Herbs by the door/ }).click();
+  await expect(page.getByRole("button", { name: /^Stage:/ })).toHaveText("Doing");
+});
