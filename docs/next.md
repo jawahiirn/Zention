@@ -196,9 +196,25 @@ Risk: an idea's data is saved as one piece, so if two devices move the same idea
 **4. A cover that grows.** After the covers that come with the pages, and the list of ideas from feature 2.
 - [ ] One drawn scene that grows in three steps, in light and dark
 - [ ] The step follows the stages of the page's ideas
-- [ ] More scenes
+- [ ] The other scenes grow too
 
 **Done when** a person can empty the browser and get every note back from their file, and the other three work offline.
+
+## Pages (step 7)
+
+Milestone 3 without the editor. The split is Claude's proposal (2027-01-01). Pages stay in the collection `notes.items`, with new fields; nothing moves, and the contract does not change. Every part is work in this app only.
+
+- [ ] A Trash screen: see deleted pages and bring one back
+- [ ] A page menu, with "Move to trash" in place of the "Delete" button
+- [ ] Pages inside pages: "Add a page inside", a tree that folds, and a page inside a trashed page goes and comes back with it
+- [ ] "Move to…": put a page inside another, or back at the top
+- [ ] Favourites, at the top of the list
+- [ ] Three drawn scenes in `packages/design`, in light and dark
+- [ ] "Change cover" in the page menu, and the cover above the title
+- [ ] A small piece of the cover beside each page in lists
+- [ ] Search titles and text, in a panel (Ctrl K)
+
+**Not in this split, because each needs the owner:** public sharing, deleting for good, pictures of your own as covers, and page icons.
 
 ## After that
 
