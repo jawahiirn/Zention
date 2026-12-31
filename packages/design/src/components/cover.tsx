@@ -3,17 +3,9 @@ import { cn } from "cn"
 
 /*
  * The drawn scenes a page can have at its top. They come with the app, so they work offline.
- * A scene is 800 wide and repeats to both sides, so that a wide cover shows more of it and never a
+ * A wide cover shows more of a scene and never a
  * bigger piece. A wide box cuts off the top, so everything that matters is drawn below y = 60.
  */
-
-const POTS = [
-  { x: 80, pot: "fill-cover-brick" },
-  { x: 240, pot: "fill-cover-lake" },
-  { x: 400, pot: "fill-marigold" },
-  { x: 560, pot: "fill-cover-brick" },
-  { x: 720, pot: "fill-cover-plum" },
-]
 
 /* Leaves fanning up from a pot, whose rim is at y = 180. */
 function Plant({ x, size }: { x: number; size: number }) {
@@ -28,24 +20,46 @@ function Plant({ x, size }: { x: number; size: number }) {
 
 /* How far a scene has grown: just planted, grown, or ripe. */
 export type Growth = 0 | 1 | 2
+type Drawing = { growth: Growth }
 
-/* `beside` is a repeat to one side: there is only one sun. */
-type Drawing = { growth: Growth; beside?: boolean }
+/* The balcony's pots: where the rim is, half its width, the size of its leaves, and their two greens. */
+const POTS: [x: number, top: number, half: number, leaf: number, pot: keyof typeof POT, greens: [string, string], fruit?: [number, number][]][] = [
+  [-290, 184, 39, 50, "lake", ["fill-cover-pine", "fill-leaf"]],
+  [-90, 196, 32, 39, "marigold", ["fill-leaf-moss", "fill-cover-moss"]],
+  [150, 182, 39, 52, "brick", ["fill-leaf", "fill-cover-pine"], [[-32, -54], [22, -70], [40, -34], [-10, -28]]],
+  [330, 198, 30, 31, "lake", ["fill-leaf-moss", "fill-cover-moss"]],
+  [446, 192, 33, 42, "marigold", ["fill-cover-pine", "fill-leaf"]],
+  [660, 178, 43, 58, "brick", ["fill-cover-moss", "fill-cover-pine"], [[-38, -58], [30, -74], [44, -32], [-12, -28]]],
+  [880, 194, 32, 40, "lake", ["fill-cover-moss", "fill-leaf"]],
+  [1080, 182, 40, 52, "marigold", ["fill-leaf", "fill-cover-pine"]],
+]
+const POT = { lake: ["fill-cover-lake", "fill-rim-lake"], brick: ["fill-cover-brick", "fill-rim-brick"], marigold: ["fill-marigold", "fill-rim-marigold"] }
+/* Just planted, grown, ripe. */
+const SIZE = [0.5, 0.78, 1]
+const RAILS = Array.from({ length: 107 }, (_, i) => `M${-1190 + i * 30} 142v80`).join("")
 
-const Balcony = ({ growth, beside }: Drawing) => (
+/* Drawn far past both sides, so a wide cover shows more balcony. By day there is a sun, and at dusk a moon. */
+const Balcony = ({ growth }: Drawing) => (
   <>
-    <rect y="-300" width="800" height="560" className="fill-scene-sky" />
-    {!beside && <circle cx="590" cy="98" r="26" className="fill-marigold" />}
-    <path d="M0 140V96h90v30h80V78h70v62h120v-36h90v36h110V88h80v34h60V70h100v70Z" className="fill-scene-far" />
-    <rect y="232" width="800" height="28" className="fill-scene-ground" />
-    <path d="M0 150h800" strokeWidth="8" className="stroke-scene-wood" />
-    <path d={Array.from({ length: 25 }, (_, i) => `M${16 + i * 32} 150v82`).join("")} strokeWidth="4" className="stroke-scene-wood" />
-    {POTS.map(({ x, pot }) => (
+    <rect x="-1200" y="-600" width="3200" height="860" className="fill-scene-sky" />
+    <circle cx="560" cy="86" r="46" className="fill-scene-sun" />
+    <circle cx="560" cy="64" r="26" className="fill-scene-moon" />
+    <path d="M-1200 128h810V74h100v54h150V96h80v32h150V84h110v44h70V62h96v66h120v-28h84v28h310V80h90v48h110V58h84v70h636v132H-1200Z" className="fill-scene-far" />
+    <path d="M112 98h16v16h-16zM150 98h16v16h-16zM288 78h16v16h-16zM326 78h16v16h-16zM288 104h16v16h-16z" className="fill-scene-window" />
+    <rect x="-1200" y="222" width="3200" height="38" className="fill-scene-ground" />
+    <path d="M-1200 142h3200" strokeWidth="8" className="stroke-scene-rail" />
+    <path d={RAILS} strokeWidth="3" className="stroke-scene-rail" />
+    {POTS.map(([x, top, half, leaf, pot, greens, fruit]) => (
       <g key={x}>
-        <Plant x={x} size={growth ? 1 : 0.4} />
-        {growth === 2 && [[-18, 134], [14, 120], [20, 152]].map(([dx, y]) => <circle key={y} cx={x + dx!} cy={y} r="8" className="fill-cover-brick" />)}
-        <path d={`M${x - 30} 184h60l-8 50h-44Z`} className={pot} />
-        <rect x={x - 34} y="178" width="68" height="12" rx="3" className={pot} />
+        <g transform={`translate(${x} ${top}) scale(${SIZE[growth]})`}>
+          {[-62, -34, -10, 16, 40, 66].map((angle, i) => {
+            const ry = i % 2 ? leaf : leaf * 0.8
+            return <ellipse key={angle} cy={-ry} rx={ry * 0.4} ry={ry} transform={`rotate(${angle})`} className={greens[i % 2]} />
+          })}
+          {growth === 2 && fruit?.map(([dx, dy]) => <circle key={dx} cx={dx} cy={dy} r="8" className="fill-fruit" />)}
+        </g>
+        <path d={`M${x - half} ${top}h${half * 2}L${x + half * 0.72} 244h${-half * 1.44}Z`} className={POT[pot][0]} />
+        <rect x={x - half - 4} y={top - 4} width={half * 2 + 8} height="14" rx="3" className={POT[pot][1]} />
       </g>
     ))}
   </>
@@ -110,9 +124,11 @@ export const sceneOf = (value: unknown): Scene | undefined => SCENES.find((s) =>
 /* It fills the box it is given, keeping the bottom of the drawing in view. Screen readers skip it. */
 function Cover({ scene, growth = 1, className, ...props }: React.ComponentProps<"svg"> & { scene: Scene; growth?: Growth }) {
   const Drawing = DRAWINGS[scene]
+  // The balcony is drawn wide. The other scenes are 800 across and repeat to both sides.
+  const wide = scene === "balcony"
   return (
-    <svg data-slot="cover" data-scene={scene} data-growth={growth} viewBox="0 60 800 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" className={cn("block w-full", className)} {...props}>
-      {[-800, 0, 800].map((x) => <g key={x} transform={`translate(${x} 0)`}><Drawing growth={growth} beside={x !== 0} /></g>)}
+    <svg data-slot="cover" data-scene={scene} data-growth={growth} viewBox={wide ? "0 0 800 260" : "0 60 800 200"} preserveAspectRatio="xMidYMax meet" aria-hidden="true" className={cn("block w-full", className)} {...props}>
+      {wide ? <Drawing growth={growth} /> : [-800, 0, 800].map((x) => <g key={x} transform={`translate(${x} 0)`}><Drawing growth={growth} /></g>)}
     </svg>
   )
 }
