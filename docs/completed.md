@@ -4,6 +4,8 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2027-01-01
 
+**The Account screen** (`feat/account-screen`): who is signed in, signing out, and the list of devices, laid out as drawn. Checked: build and tests. Not looked at signed in on a real account.
+
 **Settings, with "Your notes"** (`feat/settings`): a copy of every note can be saved as a file, with the date of the last one. Signed in, the sidebar has Settings and Account instead of Log in and Sign up; Settings is there signed out too, since the copy needs no account. Checked: build, 62 unit tests, 18 browser tests.
 
 **The sidebar folds away between a phone and a desktop** (`feat/sidebar-folds`), and opens over the page from a "Menu" button. The design does not draw tablets, so its look is Claude's choice. Checked: build, 62 unit tests, 17 browser tests.

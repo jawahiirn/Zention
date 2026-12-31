@@ -31,9 +31,9 @@ export function Devices({ session }: { session: Session }) {
     <section className="grid gap-3">
       <h2 className="text-lg">Where you are signed in</h2>
       {!devices && !problem && <p className="text-muted-foreground">Loading…</p>}
-      <ul className="grid gap-2">
+      <ul className="divide-y border-y">
         {devices?.map((d) => (
-          <li key={d.id} className="flex items-center gap-3 rounded-md border p-3">
+          <li key={d.id} className="flex items-center gap-4 py-3">
             <div className="mr-auto">
               <p>{d.device} {d.current && <Badge variant="secondary">This device</Badge>}</p>
               <p className="text-xs text-muted-foreground">Last used {new Date(d.lastUsedAt).toLocaleString()}</p>

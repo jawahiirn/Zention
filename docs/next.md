@@ -154,7 +154,7 @@ Not in it: the "/" menu and the format bar (editor), and the cover drawings (pag
 - [x] Phone: the bar at the bottom
 - [ ] Login and sign up, with a picture or video and a few words beside the form, not plain shapes
 - [x] Signed in: Settings and Account in place of the Log in and Sign up buttons
-- [ ] The Account screen
+- [x] The Account screen
 - [x] The Settings screen
 - [x] "Undo" after deleting a note
 

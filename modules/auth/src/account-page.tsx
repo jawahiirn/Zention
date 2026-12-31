@@ -17,19 +17,22 @@ export function AccountLink({ session }: { session: Session }) {
 export function AccountPage({ session }: { session: Session }) {
   const user = useUser(session);
   if (!user) return <Navigate to="/login" replace />;
-  return <div className="mx-auto grid max-w-lg gap-8 p-6"><SignedIn session={session} user={user} /><Devices key={user.id} session={session} /></div>;
+  return <div className="h-full overflow-auto"><div className="mx-auto grid max-w-xl gap-8 p-4 sm:px-6"><h1 className="text-3xl">Account</h1><SignedIn session={session} user={user} /><Devices key={user.id} session={session} /></div></div>;
 }
 
 function SignedIn({ session, user }: { session: Session; user: User }) {
   const [problem, setProblem] = useState<string | null>(null);
   const signOut = () => { setProblem(null); session.signOut().catch((e: Error) => setProblem(`You are still signed in. ${e.message}`)); };
   return (
-    <section className="grid justify-items-start gap-2">
-      <h1 className="text-2xl">{user.name}</h1>
-      <p className="text-muted-foreground">{user.email}</p>
+    <section className="flex flex-wrap items-center gap-4">
+      <span className="grid size-14 shrink-0 place-items-center rounded-full bg-primary font-display text-xl font-bold text-primary-foreground" aria-hidden="true">{user.name.slice(0, 1).toUpperCase()}</span>
+      <div className="min-w-0 flex-1 basis-40">
+        <p className="truncate font-medium">{user.name}</p>
+        <p className="truncate text-sm text-muted-foreground">{user.email}</p>
+      </div>
       <Button variant="outline" onClick={signOut}>Sign out</Button>
-      <p className="text-sm text-muted-foreground">Signs out this device only. Your notes stay on it.</p>
-      {problem && <p role="alert" className="text-destructive">{problem}</p>}
+      <p className="basis-full text-sm text-muted-foreground">Signs out this device only. Your notes stay on it.</p>
+      {problem && <p role="alert" className="basis-full text-destructive">{problem}</p>}
     </section>
   );
 }
