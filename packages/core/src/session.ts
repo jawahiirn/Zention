@@ -1,6 +1,4 @@
 export type User = { id: string; email: string; name: string };
-/** One signed-in device. `lastUsedAt` can be about 10 minutes behind. */
-export type Device = { id: string; device: string; createdAt: string; lastUsedAt: string; current: boolean };
 export type Session = ReturnType<typeof createSession>;
 
 /** The server did not answer. That counts as offline, never as signed out. */
@@ -103,10 +101,6 @@ export function createSession({ name, apiUrl }: { name: string; apiUrl: string }
     }),
     /** Ends this device's session only. Needs the server, since only it can remove the cookies. */
     signOut: () => alone(async () => { await send("POST", "/v1/auth/sign-out"); setUser(null); }),
-
-    devices: async () => ((await request("GET", "/v1/me/sessions")) as { sessions: Device[] }).sessions,
-    signOutDevice: async (id: string) => { await request("DELETE", `/v1/me/sessions/${encodeURIComponent(id)}`); },
-    signOutOthers: async () => { await request("DELETE", "/v1/me/sessions"); },
 
     close: () => window.removeEventListener("storage", onStorage),
   };

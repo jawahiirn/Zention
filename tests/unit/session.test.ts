@@ -9,7 +9,7 @@ const done = () => new Response(null, { status: 204 });
 let api: { expired: boolean; signedIn: boolean; down: boolean };
 let calls: string[];
 let open: Session[];
-const account = () => { const a = createSession({ name: "t", apiUrl: "/api" }); open.push(a); return a; };
+const session = () => { const a = createSession({ name: "t", apiUrl: "/api" }); open.push(a); return a; };
 
 beforeEach(() => {
   api = { expired: false, signedIn: true, down: false };
@@ -31,50 +31,50 @@ beforeEach(() => {
 afterEach(() => { open.forEach((a) => a.close()); vi.unstubAllGlobals(); });
 
 test("signing in is remembered on the device, signing out is too", async () => {
-  const a = account();
+  const a = session();
   expect(a.user()).toBeNull();
   await a.signIn("google-token");
-  expect(account().user()).toEqual(ada);
+  expect(session().user()).toEqual(ada);
   await a.signOut();
-  expect([a.user(), account().user()]).toEqual([null, null]);
+  expect([a.user(), session().user()]).toEqual([null, null]);
 });
 
 test("an expired token is renewed once and the request repeated", async () => {
   api.expired = true;
-  await expect(account().devices()).resolves.toEqual([]);
+  await expect(session().request("GET", "/v1/me/sessions")).resolves.toEqual({ sessions: [] });
   expect(calls).toEqual(["GET /api/v1/me/sessions", "POST /api/v1/auth/refresh", "GET /api/v1/me/sessions"]);
 });
 
 test("many requests in two tabs renew only once", async () => {
   api.expired = true;
-  const [one, two] = [account(), account()];
-  await Promise.all([one.devices(), one.devices(), two.devices(), two.devices()]);
+  const [one, two] = [session(), session()];
+  await Promise.all([one.request("GET", "/v1/me/sessions"), one.request("GET", "/v1/me/sessions"), two.request("GET", "/v1/me/sessions"), two.request("GET", "/v1/me/sessions")]);
   expect(calls.filter((c) => c.endsWith("/refresh"))).toHaveLength(1);
 });
 
 test("a session ended elsewhere signs this device out", async () => {
-  const a = account();
+  const a = session();
   await a.signIn("google-token");
   api.signedIn = false;
-  await expect(a.devices()).rejects.toMatchObject({ code: "signed_out" });
+  await expect(a.request("GET", "/v1/me/sessions")).rejects.toMatchObject({ code: "signed_out" });
   expect(a.user()).toBeNull();
 });
 
 test("no answer, or a broken server, never signs anyone out", async () => {
-  const a = account();
+  const a = session();
   await a.signIn("google-token");
   api.down = true;
-  await expect(a.devices()).rejects.toBeInstanceOf(Unreachable);
+  await expect(a.request("GET", "/v1/me/sessions")).rejects.toBeInstanceOf(Unreachable);
   await expect(a.signOut()).rejects.toBeInstanceOf(Unreachable);
   for (const answer of [new Response("", { status: 502 }), new Response("<html>")]) {
     vi.mocked(fetch).mockResolvedValueOnce(answer);
-    await expect(a.devices()).rejects.toBeInstanceOf(Unreachable);
+    await expect(a.request("GET", "/v1/me/sessions")).rejects.toBeInstanceOf(Unreachable);
   }
   expect(a.user()).toEqual(ada);
 });
 
 test("signing in or out in another tab counts here too", async () => {
-  const a = account();
+  const a = session();
   const heard = vi.fn();
   a.subscribe(heard);
   localStorage.setItem("t:user", JSON.stringify(ada));

@@ -10,7 +10,7 @@ const PAUSE_MS = 3_000;
 type Step = { at: "button" } | { at: "waiting"; slow: boolean } | { at: "failed"; message: string };
 
 /** Google's button, and what happens after it is pressed. */
-export function SignIn({ account, clientId, isNew }: { account: Session; clientId: string; isNew: boolean }) {
+export function SignIn({ session, clientId, isNew }: { session: Session; clientId: string; isNew: boolean }) {
   const button = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState<Step>({ at: "button" });
 
@@ -26,7 +26,7 @@ export function SignIn({ account, clientId, isNew }: { account: Session; clientI
     const start = Date.now();
     setStep({ at: "waiting", slow: false });
     for (;;) {
-      try { return await account.signIn(token); } catch (e) {
+      try { return await session.signIn(token); } catch (e) {
         if (!(e instanceof Unreachable) || Date.now() - start > GIVE_UP_AFTER_MS) return setStep({ at: "failed", message: e instanceof Error ? e.message : String(e) });
         setStep({ at: "waiting", slow: true });
         await new Promise((r) => setTimeout(r, PAUSE_MS));
