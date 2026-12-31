@@ -5,6 +5,7 @@ import { Route, Routes, useNavigate, useParams } from "react-router";
 import { NoteEditor } from "./editor.tsx";
 import { useIdeaList } from "./idea-list.ts";
 import { IdeasPage } from "./ideas-page.tsx";
+import { TrashPage } from "./trash-page.tsx";
 
 export type Note = { title: string; createdAt: number; deleted: boolean };
 
@@ -20,6 +21,7 @@ export function NotesPage() {
       <section className="p-4 *:mx-auto *:max-w-2xl sm:px-6">
         <Routes>
           <Route path="ideas" element={<IdeasPage />} />
+          <Route path="trash" element={<TrashPage />} />
           <Route path=":noteId" element={<NotePage onDelete={setDeleted} />} />
           <Route path="*" element={<p className="text-muted-foreground">Open a note, or start a new one.</p>} />
         </Routes>

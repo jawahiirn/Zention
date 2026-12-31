@@ -8,6 +8,8 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2027-01-01
 
+**A Trash screen** (`feat/trash-screen`): "Trash" under the list shows deleted pages, each with "Put back". Nothing is erased; deleting for good is not built. Checked: build and a browser test.
+
 **The latest line on the Ideas page** (`feat/ideas-latest-line`): under each idea, why it last moved. With this, "why an idea moved" is done. Checked: build and browser tests.
 
 **How it got here** (`feat/idea-history`): an idea's stage menu lists its lines, newest first, with the stage and the day. Checked: build and browser tests.

@@ -1,6 +1,6 @@
 import { useCollection, useCore } from "@zention/core";
 import { Button, PageRow, PhoneBarNew } from "@zention/design";
-import { Lightbulb } from "lucide-react";
+import { Lightbulb, Trash2 } from "lucide-react";
 import { NavLink, useNavigate } from "react-router";
 import { useIdeaBackfill } from "./idea-backfill.ts";
 import { useIdeas } from "./use-ideas.ts";
@@ -38,6 +38,7 @@ export function NotesSidebar() {
       </PageRow>
       {ready && !notes.length && <p className="px-2 text-muted-foreground">Your notes will appear here.</p>}
       <ul>{notes.map((n) => <li key={n.id}><PageRow link={<NavLink to={`/notes/${n.id}`} />}>{n.title || "Untitled"}</PageRow></li>)}</ul>
+      <PageRow link={<NavLink to="/notes/trash" />} picture={<Trash2 aria-hidden="true" />}>Trash</PageRow>
     </div>
   );
 }
