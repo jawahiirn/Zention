@@ -18,7 +18,7 @@ export async function startCore(opts: { name: string; server: Server | null; mod
   return core;
 }
 
-export function createCore(data: Pick<Data, "collection" | "openDoc" | "makeCopy" | "readCopy" | "restoreCopy" | "status" | "onStatus">, sources: ModuleSource[]) {
+export function createCore(data: Pick<Data, "collection" | "openDoc" | "readDoc" | "makeCopy" | "readCopy" | "restoreCopy" | "status" | "onStatus">, sources: ModuleSource[]) {
   let modules: ModuleState[] = sources.map(({ id, title }) => ({ id, title, status: "loading" }));
   let blocks: BlockDef[] = [];
   const listeners = new Set<() => void>();
@@ -74,6 +74,7 @@ export function createCore(data: Pick<Data, "collection" | "openDoc" | "makeCopy
     loadAll: () => Promise.all(sources.map((s) => load(s.id))),
     collectionFor,
     openDoc: data.openDoc,
+    readDoc: data.readDoc,
     makeCopy: data.makeCopy,
     readCopy: data.readCopy,
     restoreCopy: data.restoreCopy,

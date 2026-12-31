@@ -5,6 +5,7 @@ import { Link, NavLink, useNavigate } from "react-router";
 import { useIdeaBackfill } from "./idea-backfill.ts";
 import { useIdeas } from "./use-ideas.ts";
 import { CoverPiece } from "./covers.tsx";
+import { Search } from "./search.tsx";
 import { PageList } from "./page-list.tsx";
 import { pageTree } from "./tree.ts";
 import type { Note } from "./notes-page.tsx";
@@ -36,6 +37,7 @@ export function NotesSidebar() {
   return (
     <div className="flex flex-col gap-2">
       <Button className="shrink-0 max-md:hidden" onClick={() => void create()}>New note</Button>
+      <Search pages={rows} />
       <PageRow link={<NavLink to="/notes/ideas" />} picture={<Lightbulb aria-hidden="true" />}>
         <span className="flex justify-between gap-2">Ideas{ideas > 0 && <span className="text-muted-foreground">{ideas}</span>}</span>
       </PageRow>

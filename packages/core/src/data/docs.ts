@@ -179,7 +179,24 @@ export function createDocs(opts: { dbName: string; server: Server | null; local:
     }
   }
 
+  /** A copy of the page's text as saved on this device, without connecting it to anything. */
+  async function read(id: string) {
+    const name = docPrefix(opts.dbName) + id;
+    const ydoc = new Y.Doc();
+    const live = open.get(id);
+    if (live) {
+      await live.ready;
+      Y.applyUpdate(ydoc, Y.encodeStateAsUpdate(live.ydoc));
+    } else if ((await indexedDB.databases()).some((db) => db.name === name)) {
+      const disk = new IndexeddbPersistence(name, ydoc);
+      await disk.whenSynced;
+      await disk.destroy();
+    }
+    return ydoc;
+  }
+
   return {
+    read,
     open: (id: string): OpenDoc => acquire(id),
     listen,
     flush,

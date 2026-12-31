@@ -276,6 +276,7 @@ export async function openData(opts: { name: string; server: Server | null }) {
   return {
     collection,
     openDoc: docs.open,
+    readDoc: docs.read,
     makeCopy: () => makeCopy(opts.name, local),
     restoreCopy,
     readCopy: async (text: string) => {

@@ -88,3 +88,17 @@ test("a page has a drawn cover, which can be changed or taken off", async ({ pag
   await choose("No cover");
   await expect(cover).toHaveCount(0);
 });
+
+test("Ctrl K finds a page by its words, and opens it", async ({ page }) => {
+  await page.goto("/");
+  await newPage(page, "Seeds to order");
+  await page.getByLabel("Note text").click();
+  await page.keyboard.type("Basil and parsley");
+  await newPage(page, "Reading list");
+  await page.keyboard.press("Control+k");
+  await page.getByRole("searchbox", { name: "Search for" }).fill("parsley");
+  await expect(page.getByRole("list", { name: "Found" })).toContainText("Seeds to order");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("textbox", { name: "Title" })).toHaveValue("Seeds to order");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});

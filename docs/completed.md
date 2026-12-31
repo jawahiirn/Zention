@@ -8,6 +8,8 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2027-01-01
 
+**Search** (`feat/search`): "Search" at the top of the list, or Ctrl K, finds pages by title or words and opens one. It reads what is saved on the device, so it works offline; a page never opened here has no words to search. The core gained a way to read a page's text without connecting it. Checked: build, unit tests and browser tests.
+
 **A piece of the cover beside each page** (`feat/row-pictures`), in the list and the favourites. Checked: build, browser tests and a screenshot at phone width.
 
 **Covers on pages** (`feat/page-covers`): every page has one of the three drawings above its title, as the design says of a page without its own picture. "Change cover" in the page menu picks another, or none. Pictures of your own are not built. Checked: build, a browser test and screenshots.
