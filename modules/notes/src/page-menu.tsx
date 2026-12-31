@@ -1,8 +1,8 @@
 import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@zention/design";
-import { Ellipsis, FilePlus, Trash2 } from "lucide-react";
+import { CornerUpRight, Ellipsis, FilePlus, Trash2 } from "lucide-react";
 
 /** What can be done with the open page. */
-export function PageMenu({ onAddInside, onTrash }: { onAddInside: () => void; onTrash: () => void }) {
+export function PageMenu({ onAddInside, onMove, onTrash }: { onAddInside: () => void; onMove: () => void; onTrash: () => void }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -10,6 +10,7 @@ export function PageMenu({ onAddInside, onTrash }: { onAddInside: () => void; on
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onSelect={onAddInside}><FilePlus aria-hidden="true" />Add a page inside</DropdownMenuItem>
+        <DropdownMenuItem onSelect={onMove}><CornerUpRight aria-hidden="true" />Move to…</DropdownMenuItem>
         <DropdownMenuItem onSelect={onTrash}><Trash2 aria-hidden="true" />Move to trash</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

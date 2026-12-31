@@ -5,7 +5,10 @@ import { DEVICE_ONLY } from "./ports";
 test.use({ baseURL: DEVICE_ONLY });
 
 async function newPage(page: Page, title: string) {
+  const before = page.url();
   await page.getByRole("button", { name: "New note" }).click();
+  await page.waitForURL((url) => url.href !== before);
+  await expect(page.getByRole("textbox", { name: "Title" })).toHaveValue("");
   await page.getByRole("textbox", { name: "Title" }).fill(title);
 }
 
@@ -37,4 +40,20 @@ test("a page inside another folds with it, and goes to the trash and back with i
   await expect(child).toHaveCount(0);
   await page.getByRole("button", { name: "Undo" }).click();
   await expect(child).toBeVisible();
+});
+
+test("a page can be moved inside another, and back to the top", async ({ page }) => {
+  await page.goto("/");
+  await newPage(page, "Garden");
+  await newPage(page, "Seeds");
+  const move = async (to: string) => {
+    await page.getByRole("button", { name: "Page menu" }).click();
+    await page.getByRole("menuitem", { name: "Move to…" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: to }).click();
+  };
+  await move("Garden");
+  await expect(page.getByRole("button", { name: "Hide pages inside Garden" })).toBeVisible();
+  await move("The top");
+  await expect(page.getByRole("button", { name: /pages inside Garden/ })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Seeds" })).toBeVisible();
 });

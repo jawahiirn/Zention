@@ -8,6 +8,8 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2027-01-01
 
+**"Move to…"** (`feat/move-page`): a window from the page menu lists where a page can go: the top, or inside any other page. The design does not draw it, so its look is Claude's choice. Checked: build and a browser test.
+
 **Pages inside pages** (`feat/pages-inside`): "Add a page inside" in the page menu, and a list that folds. A page inside a trashed one goes and comes back with it. If two devices put two pages inside each other, both show at the top. Checked: build, unit tests and browser tests.
 
 **A page menu** (`feat/page-menu`): "Move to trash" is in a menu at the top of the page, in place of "Delete", with "Undo" as before. Checked: build and browser tests.
