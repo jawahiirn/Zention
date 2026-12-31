@@ -80,6 +80,9 @@ importers:
       '@zention/design':
         specifier: workspace:*
         version: link:../../packages/design
+      '@zention/module-auth':
+        specifier: workspace:*
+        version: link:../../modules/auth
       '@zention/module-notes':
         specifier: workspace:*
         version: link:../../modules/notes
@@ -95,6 +98,24 @@ importers:
       workbox-window:
         specifier: ^7.4.1
         version: 7.4.1
+
+  modules/auth:
+    dependencies:
+      '@zention/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@zention/design':
+        specifier: workspace:*
+        version: link:../../packages/design
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
+      react-router:
+        specifier: ^8.5.5
+        version: 8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
   modules/notes:
     dependencies:

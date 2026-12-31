@@ -14,11 +14,11 @@ const apiUrl: string | null = import.meta.env.VITE_API_URL || (import.meta.env.D
 
 // Sign-in is out of sight until this is set. See .env.example.
 const clientId: string | undefined = import.meta.env.VITE_GOOGLE_CLIENT_ID;
-const signIn = clientId ? { clientId, account: createSession({ name: "zention", apiUrl: "/api" }) } : null;
+const signIn = clientId ? { clientId, session: createSession({ name: "zention", apiUrl: "/api" }) } : null;
 
 // With a server and sign-in, each person has a workspace, and only it is synced, while they are
 // signed in. With a server alone, which is development and tests, everything is.
-const synced = apiUrl !== null && signIn ? signIn.account : null;
+const synced = apiUrl !== null && signIn ? signIn.session : null;
 const userId = synced?.user()?.id ?? null;
 const place = synced ? savedPlace("zention") : null;
 if (synced) followSession({ name: "zention", account: synced, started: { place, userId }, prepare: (to) => moveNotes("zention", dataName("zention", to)), restart: () => location.reload() });
@@ -29,8 +29,8 @@ const server = apiUrl === null ? null
   : !synced ? openServer(apiUrl)
   : place && place.userId === userId ? signedServer(synced, place.workspaceId, textUrl) : null;
 
-startCore({ name: dataName("zention", place), server, modules }).then(
-  (core) => root.render(<BrowserRouter><Shell core={core} signIn={signIn} /></BrowserRouter>),
+startCore({ name: dataName("zention", place), server, modules: modules(signIn) }).then(
+  (core) => root.render(<BrowserRouter><Shell core={core} /></BrowserRouter>),
   (error) => {
     console.error(error);
     root.render(<Problem title="Zention could not open its storage on this device" detail={String(error)} retry={() => location.reload()} />);

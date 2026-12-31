@@ -1,9 +1,10 @@
-import type { Session, Device } from "@zention/core";
+import type { Session } from "@zention/core";
 import { Badge, Button } from "@zention/design";
 import { useCallback, useEffect, useState } from "react";
+import { listDevices, signOutDevice, signOutOthers, type Device } from "./sessions.ts";
 
 /** Where the person is signed in. Each device can be signed out without touching the others. */
-export function Devices({ account }: { account: Session }) {
+export function Devices({ session }: { session: Session }) {
   const [devices, setDevices] = useState<Device[] | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -18,12 +19,12 @@ export function Devices({ account }: { account: Session }) {
       setProblem(e instanceof Error ? e.message : String(e));
     }
     try {
-      setDevices(await account.devices());
+      setDevices(await listDevices(session));
     } catch (e) {
       setProblem(e instanceof Error ? e.message : String(e));
     }
     setBusy(false);
-  }, [account]);
+  }, [session]);
   useEffect(() => void run(), [run]);
 
   return (
@@ -37,11 +38,11 @@ export function Devices({ account }: { account: Session }) {
               <p>{d.device} {d.current && <Badge variant="secondary">This device</Badge>}</p>
               <p className="text-xs text-muted-foreground">Last used {new Date(d.lastUsedAt).toLocaleString()}</p>
             </div>
-            {!d.current && <Button variant="outline" size="sm" disabled={busy} aria-label={`Sign out ${d.device}`} onClick={() => void run(() => account.signOutDevice(d.id))}>Sign out</Button>}
+            {!d.current && <Button variant="outline" size="sm" disabled={busy} aria-label={`Sign out ${d.device}`} onClick={() => void run(() => signOutDevice(session, d.id))}>Sign out</Button>}
           </li>
         ))}
       </ul>
-      {devices && devices.length > 1 && <Button variant="outline" className="justify-self-start" disabled={busy} onClick={() => void run(account.signOutOthers)}>Sign out all other devices</Button>}
+      {devices && devices.length > 1 && <Button variant="outline" className="justify-self-start" disabled={busy} onClick={() => void run(() => signOutOthers(session))}>Sign out all other devices</Button>}
       {devices && devices.length > 1 && <p className="text-sm text-muted-foreground">A device you sign out stops within 10 minutes. What was written on it stays there.</p>}
       {problem && <div role="alert" className="grid justify-items-start gap-2"><p className="text-destructive">{problem}</p><Button variant="outline" size="sm" onClick={() => void run()}>Try again</Button></div>}
     </section>
