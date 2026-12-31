@@ -1,0 +1,43 @@
+import { useState } from "react";
+import { Link } from "react-router";
+import { Button } from "@zention/design";
+import { StageDisc, stageOf, type Stage } from "./stages.tsx";
+import { useIdeas } from "./use-ideas.ts";
+
+// What is being worked on comes first.
+const ORDER: Stage[] = ["Doing", "Shaping", "Spark", "Done"];
+
+/** All ideas in one place, by stage. Those that are done stay folded away until asked for. */
+export function IdeasPage() {
+  const { ideas, ready } = useIdeas();
+  const [showDone, setShowDone] = useState(false);
+  if (!ready) return null;
+  const done = ideas.filter((i) => stageOf(i.stage) === "Done").length;
+
+  return (
+    <article className="flex flex-col gap-6">
+      <h1 className="text-3xl font-bold md:text-4xl">Ideas</h1>
+      {!ideas.length && <p className="text-muted-foreground">Add an idea block to a page, and it is listed here.</p>}
+      {ORDER.filter((stage) => stage !== "Done" || showDone).map((stage) => {
+        const mine = ideas.filter((i) => stageOf(i.stage) === stage);
+        return mine.length > 0 && (
+          <section key={stage} aria-label={stage}>
+            <h2 className="flex gap-2 text-lg">{stage}<span className="text-muted-foreground">{mine.length}</span></h2>
+            <ul className="divide-y">
+              {mine.map((idea) => (
+                <li key={idea.id} className="flex items-start gap-3 py-3">
+                  <span className="mt-0.5"><StageDisc stage={stage} /></span>
+                  <Link to={`/notes/${idea.noteId}`} className="min-w-0 flex-1 rounded-md hover:bg-accent active:bg-accent pointer-coarse:min-h-11">
+                    <span className="block wrap-anywhere">{idea.text}</span>
+                    <span className="block truncate text-xs text-muted-foreground">{idea.pageTitle}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+      {done > 0 && <Button variant="ghost" className="self-start" aria-expanded={showDone} onClick={() => setShowDone(!showDone)}>{showDone ? "Hide" : "Show"} {done} that {done === 1 ? "is" : "are"} done</Button>}
+    </article>
+  );
+}

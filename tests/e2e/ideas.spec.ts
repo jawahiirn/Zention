@@ -26,3 +26,20 @@ test("an idea's stage can be chosen from a menu, forward or back", async ({ page
   await expect(stage).toHaveText("Shaping");
   await expect(page.getByLabel("Note text")).toContainText("Clay pots");
 });
+
+test("all ideas are in one place, by stage, and open their page", async ({ page }) => {
+  await page.goto("/");
+  await newIdea(page, "Balcony garden", "Herbs by the door");
+  await newIdea(page, "Kitchen shelves", "Hooks under the shelf");
+  await page.getByRole("button", { name: /^Stage:/ }).click();
+  await page.getByRole("menuitemradio", { name: "Done" }).click();
+
+  await page.getByRole("link", { name: /^Ideas/ }).click();
+  await expect(page.getByRole("region", { name: "Spark" })).toContainText("Herbs by the door");
+  await expect(page.getByText("Hooks under the shelf")).toHaveCount(0);
+  await page.getByRole("button", { name: "Show 1 that is done" }).click();
+  await expect(page.getByRole("region", { name: "Done" })).toContainText("Kitchen shelves");
+
+  await page.getByRole("link", { name: /Herbs by the door/ }).click();
+  await expect(page.getByRole("textbox", { name: "Title" })).toHaveValue("Balcony garden");
+});
