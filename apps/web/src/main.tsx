@@ -1,4 +1,4 @@
-import { createAccount, Problem, startCore } from "@zention/core";
+import { createAccount, openServer, Problem, startCore } from "@zention/core";
 import "@zention/design/styles.css";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
@@ -16,7 +16,9 @@ const apiUrl: string | null = import.meta.env.VITE_API_URL || (import.meta.env.D
 const clientId: string | undefined = import.meta.env.VITE_GOOGLE_CLIENT_ID;
 const signIn = clientId ? { clientId, account: createAccount({ name: "zention", apiUrl: "/api" }) } : null;
 
-startCore({ name: "zention", apiUrl, modules }).then(
+const server = apiUrl === null ? null : openServer(apiUrl);
+
+startCore({ name: "zention", server, modules }).then(
   (core) => root.render(<BrowserRouter><Shell core={core} signIn={signIn} /></BrowserRouter>),
   (error) => {
     console.error(error);
