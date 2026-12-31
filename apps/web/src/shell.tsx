@@ -89,7 +89,7 @@ function useTabs() {
 /** The shell knows nothing of what a module lists here. */
 function Sidebar({ modules, className }: { modules: ReturnType<typeof useTabs>; className?: string }) {
   return (
-    <nav className={cn("flex min-h-0 flex-1 flex-col gap-4 overflow-auto px-3 py-4 max-md:pb-28 md:w-sidebar md:flex-none", className)} aria-label="Sidebar">
+    <nav data-slot="ground" className={cn("flex min-h-0 flex-1 flex-col gap-4 overflow-auto px-3 py-4 max-md:pb-28 md:w-sidebar md:flex-none", className)} aria-label="Sidebar">
       <div className="flex flex-wrap items-center gap-2 pr-1 pl-2">
         <img src="/icon.svg" alt="" className="size-6.5 rounded-sm max-md:hidden" />
         <span className="mr-auto font-display text-lg font-bold max-md:hidden">Zention</span>
