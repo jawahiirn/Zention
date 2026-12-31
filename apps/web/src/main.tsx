@@ -1,4 +1,5 @@
 import { createSession, dataName, followSession, moveNotes, openServer, Problem, savedPlace, signedServer, startCore } from "@zention/core";
+import { applyLook, loadLook } from "@zention/design";
 import "@zention/design/styles.css";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
@@ -7,6 +8,8 @@ import { modules } from "./modules.ts";
 import { Shell } from "./shell.tsx";
 import { UpdateNotice } from "./update-notice.tsx";
 
+// Before anything is drawn, so the chosen colours are there from the first moment.
+applyLook(loadLook());
 // On its own, so that it is offered even when the app cannot start: the new version may be the cure.
 createRoot(document.body.appendChild(document.createElement("div"))).render(<UpdateNotice register={registerSW} />);
 const root = createRoot(document.getElementById("root")!);

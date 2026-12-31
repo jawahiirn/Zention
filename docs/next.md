@@ -24,7 +24,7 @@ The owner agreed on 2027-01-01, themes and page icons included. It comes before 
 - [x] The cover runs across the whole sheet
 - [x] First visit: "Start with one page", with starters
 - [x] Phone: the bar with Pages, Search and You, the "You" screen, and "Continue writing"
-- [ ] The eight colour themes of the drawings
+- [x] The eight colour themes of the drawings
 - [ ] Settings: light or dark, theme and your own colour, writing font, spacing, and how many pages there are
 - [ ] A drawn icon for a page, chosen from its menu
 
