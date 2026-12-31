@@ -26,7 +26,7 @@ The owner agreed on 2027-01-01, themes and page icons included. It comes before 
 - [x] Phone: the bar with Pages, Search and You, the "You" screen, and "Continue writing"
 - [x] The eight colour themes of the drawings
 - [x] Settings: light or dark, theme and your own colour, writing font, spacing, and how many pages there are
-- [ ] A drawn icon for a page, chosen from its menu
+- [x] A drawn icon for a page, chosen from its menu
 
 ## Sync (step 1)
 

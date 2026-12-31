@@ -10,7 +10,7 @@ What we skipped on purpose, what does not work yet, and what nobody has checked.
 | Backup. **Clearing the browser's data deletes the notes** | "A copy you hold" in [next.md](next.md), then syncing |
 | Deleting a page for good. The trash only puts pages back | the owner's go-ahead, and the API |
 | The trash, pages inside pages, favourites, covers, search and the Ideas page. All are built, in `main` | the next publish on Netlify |
-| Icons for pages, images, your own pictures as covers | the owner's decision. Pictures need file storage |
+| Images, your own pictures as covers | the owner's decision. Pictures need file storage |
 | Lists, to-dos, code, tables and the "/" menu in the editor | milestone 3 |
 | Public sharing. Links from the old app no longer show their notes | the owner's decision, the API, and moving old data |
 | A screen for changing the theme. The parts for it exist | milestone 5 |

@@ -39,3 +39,12 @@ test("a theme and dark are chosen in Settings and stay after reloading", async (
   await expect(page.locator("html")).toHaveAttribute("data-mode", "dark");
   await expect(page.getByText("0 pages on this device.")).toBeVisible();
 });
+
+test("a page's icon is chosen from its menu and shown in the list", async ({ page }) => {
+  await page.goto("/notes");
+  await page.getByRole("button", { name: "New note" }).click();
+  await page.getByRole("button", { name: "Page menu" }).click();
+  await page.getByRole("menuitem", { name: "Change icon" }).click();
+  await page.getByRole("button", { name: "Seed packet" }).click();
+  await expect(page.getByRole("navigation", { name: "Sidebar" }).locator('[data-icon="packet"]')).toHaveCount(1);
+});
