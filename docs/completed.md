@@ -9,6 +9,7 @@ Newest first. What is still to do is in [next.md](next.md).
 - A module can now have addresses of its own and a place in the navigation.
 - The browser tests no longer read a local sign-in setting, which made them fail on this computer.
 - Checked with the build, 62 unit tests and 15 browser tests. Not tried with a real Google sign-in.
+- Live since 2027-01-01 (`main@a332d03`), with everything built before it. Checked there while signed in: the account page lists this device. Sync stays off. A fresh Google sign-in was not tried.
 
 ## 2027-01-01
 
