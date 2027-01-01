@@ -25,7 +25,7 @@ export function Search({ pages, inBar }: { pages: Page[]; inBar?: boolean }) {
   }, []);
   return (
     <>
-      {inBar ? <PhoneBarItem onClick={() => setOpen(true)}><Glass aria-hidden="true" />Search</PhoneBarItem> : (
+      {inBar ? <PhoneBarItem aria-label="Search" onClick={() => setOpen(true)}><Glass aria-hidden="true" /></PhoneBarItem> : (
         <Button variant="outline" className="min-w-0 flex-1 justify-start bg-background font-normal text-muted-foreground max-md:hidden md:max-w-105" onClick={() => setOpen(true)}>
           <Glass aria-hidden="true" /><span className="truncate">Search pages</span><span className="ml-auto text-xs max-lg:hidden">Ctrl K</span>
         </Button>

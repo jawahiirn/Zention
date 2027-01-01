@@ -28,6 +28,22 @@ test.describe("on a phone", () => {
     await expect(page.getByRole("link", { name: "Trash" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Settings" })).toBeVisible();
   });
+
+  test("the bar's buttons are circles of one size, and its highlight moves to the one you go to", async ({ page }) => {
+    await page.goto("/notes");
+    const bar = page.getByRole("navigation", { name: "Main" });
+    const places = [bar.getByRole("link", { name: "Pages" }), bar.getByRole("button", { name: "Search" }), bar.getByRole("link", { name: "You" }), bar.getByRole("button", { name: "New page" })];
+    const boxes = await Promise.all(places.map(async (p) => (await p.boundingBox())!));
+    expect(new Set(boxes.flatMap((b) => [b.width, b.height])).size).toBe(1);
+    // How far the highlight's middle is from the middle of a place.
+    const off = (i: number) => bar.evaluate((el, x) => {
+      const mark = getComputedStyle(el, "::before");
+      return Math.abs(el.getBoundingClientRect().left + el.clientLeft + parseFloat(mark.left) + parseFloat(mark.translate) + parseFloat(mark.width) / 2 - x);
+    }, boxes[i].x + boxes[i].width / 2);
+    await expect.poll(() => off(0)).toBeLessThan(1);
+    await places[2].click();
+    await expect.poll(() => off(2)).toBeLessThan(1);
+  });
 });
 
 test("a theme and dark are chosen in Settings and stay after reloading", async ({ page }) => {

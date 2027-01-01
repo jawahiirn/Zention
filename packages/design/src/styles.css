@@ -151,6 +151,8 @@
   --transition-duration-quick: 150ms;
   --transition-duration-fill: 200ms;
   --transition-duration-sheet: 250ms;
+  /* A little too far, then back: for something that arrives at its place. */
+  --ease-settle: cubic-bezier(0.3, 1.35, 0.5, 1);
 }
 /* The design's text sizes, under Tailwind's own names, so that components and class merging know them.
    xs: dates and hints, sm: rows and buttons, lg to 2xl: headings, 3xl and 4xl: page titles. */
@@ -179,6 +181,21 @@
   * { @apply border-border outline-ring/50; }
   body { @apply bg-background font-sans text-foreground; }
   h1, h2, h3 { @apply font-display; font-weight: 650; }
+}
+
+/* The phone bar's highlight: a circle behind the place you are in. --at is that place, counted from 0.
+   Each place is 13 units wide with 1 between them, after the bar's 1.5 of padding. */
+[data-slot="phone-bar"] {
+  &::before {
+    content: ""; position: absolute; left: calc(var(--spacing) * 1.5); width: calc(var(--spacing) * 13); height: calc(var(--spacing) * 13);
+    border-radius: 9999px; background: var(--secondary); pointer-events: none;
+    opacity: 0; translate: calc(var(--spacing) * 14 * var(--at, 0));
+    transition: translate 320ms var(--ease-settle), opacity var(--transition-duration-quick);
+  }
+  &:has(> [aria-current="page"])::before { opacity: 1; }
+  &:has(> :nth-child(2)[aria-current="page"]) { --at: 1; }
+  &:has(> :nth-child(3)[aria-current="page"]) { --at: 2; }
+  &:has(> :nth-child(4)[aria-current="page"]) { --at: 3; }
 }
 
 /* Keyboard focus: a line in background inside a line in foreground, so it shows on every colour.

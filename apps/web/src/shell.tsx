@@ -48,7 +48,7 @@ function Workspace() {
         <Status className="ml-auto" />
       </header>
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-      <Sidebar modules={modules} className={cn(!onList && "max-md:hidden", open ? "md:max-lg:fixed md:max-lg:top-14 md:max-lg:bottom-0 md:max-lg:left-0 md:max-lg:z-30 md:max-lg:bg-sidebar md:max-lg:shadow-float" : "md:max-lg:hidden")} />
+      <Sidebar modules={modules} className={cn(!onList && "max-md:hidden", "max-md:animate-in max-md:fade-in-0 max-md:duration-fill", open ? "md:max-lg:fixed md:max-lg:top-14 md:max-lg:bottom-0 md:max-lg:left-0 md:max-lg:z-30 md:max-lg:bg-sidebar md:max-lg:shadow-float" : "md:max-lg:hidden")} />
       {/* A press beside the open sidebar folds it. The button under it does the same for a keyboard. */}
       {open && <div className="fixed inset-x-0 top-14 bottom-0 z-20 hidden md:max-lg:block" aria-hidden="true" onClick={() => setOpenOn(null)} />}
       <main className={cn("flex min-h-0 flex-col md:flex-1 md:rounded-tl-xl md:bg-background", onList ? "max-md:order-first" : "flex-1 bg-background")}>
@@ -73,9 +73,9 @@ function Workspace() {
       </div>
       {bar && (
         <PhoneBar>
-          {modules.map((m) => <PhoneBarItem key={m.id} asChild><NavLink to={`/${m.id}`} end><List aria-hidden="true" />{m.title}</NavLink></PhoneBarItem>)}
+          {modules.map((m) => <PhoneBarItem key={m.id} asChild><NavLink to={`/${m.id}`} end aria-label={m.title}><List aria-hidden="true" /></NavLink></PhoneBarItem>)}
           <ModuleBarItems />
-          <PhoneBarItem asChild><NavLink to="/you"><User aria-hidden="true" />You</NavLink></PhoneBarItem>
+          <PhoneBarItem asChild><NavLink to="/you" aria-label="You"><User aria-hidden="true" /></NavLink></PhoneBarItem>
           <ModuleBarActions />
         </PhoneBar>
       )}
@@ -87,7 +87,7 @@ const CurrentModule = () => <ModulePage id={useParams().moduleId!} />;
 
 /** A phone's place for what a desktop has at the bottom of the sidebar. */
 const You = () => (
-  <div className="h-full overflow-auto">
+  <div className="h-full overflow-auto max-md:animate-in max-md:fade-in-0 max-md:duration-fill">
     <div className="mx-auto grid max-w-xl gap-6 p-4 pb-28 sm:px-6">
       <h1 className="text-3xl">You</h1>
       <ModuleYouParts />
