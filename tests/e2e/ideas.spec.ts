@@ -18,10 +18,11 @@ test("an idea's stage can be chosen from a menu, forward or back", async ({ page
   await newIdea(page, "Balcony", "Clay pots");
   const stage = page.getByRole("button", { name: /^Stage:/ });
   await stage.click();
-  await page.getByRole("menuitemradio", { name: "Done" }).click();
+  await choose(page, "Done");
+  await page.keyboard.press("Escape");
   await expect(stage).toHaveText("Done");
   await stage.click();
-  await page.getByRole("menuitemradio", { name: "Shaping" }).click();
+  await choose(page, "Shaping");
   await page.reload();
   await expect(stage).toHaveText("Shaping");
   await expect(page.getByLabel("Note text")).toContainText("Clay pots");
@@ -32,7 +33,7 @@ test("all ideas are in one place, by stage, and open their page", async ({ page 
   await newIdea(page, "Balcony garden", "Herbs by the door");
   await newIdea(page, "Kitchen shelves", "Hooks under the shelf");
   await page.getByRole("button", { name: /^Stage:/ }).click();
-  await page.getByRole("menuitemradio", { name: "Done" }).click();
+  await choose(page, "Done");
 
   await page.getByRole("link", { name: /^Ideas/ }).click();
   await expect(page.getByRole("region", { name: "Spark" })).toContainText("Herbs by the door");
@@ -60,21 +61,24 @@ test("a stage changed on the Ideas page is changed in the page too", async ({ pa
   await expect(page.getByRole("button", { name: /^Stage:/ })).toHaveText("Doing");
 });
 
+/** In the open card of an idea. */
+const choose = (page: Page, stage: string) => page.getByRole("group", { name: "Stage" }).getByRole("button", { name: stage }).click();
+
 test("moving an idea asks what changed, and Esc skips it", async ({ page }) => {
   await page.goto("/");
   await newIdea(page, "Balcony garden", "Clay pots");
   const stage = page.getByRole("button", { name: /^Stage:/ });
   const why = page.getByRole("textbox", { name: "What changed?" });
   await stage.click();
-  await page.getByRole("menuitemradio", { name: "Shaping" }).click();
+  await choose(page, "Shaping");
   await expect(why).toBeFocused();
   await page.keyboard.type("Clay holds water longer");
   await page.keyboard.press("Enter");
   await expect(why).toHaveCount(0);
   await stage.click();
-  await expect(page.getByRole("menu")).toContainText("How it got here");
-  await expect(page.getByRole("menu")).toContainText("Clay holds water longer");
-  await page.getByRole("menuitemradio", { name: "Doing" }).click();
+  await expect(page.getByLabel("Note text")).toContainText("How it got here");
+  await expect(page.getByLabel("Note text")).toContainText("Clay holds water longer");
+  await choose(page, "Doing");
   await expect(why).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(why).toHaveCount(0);

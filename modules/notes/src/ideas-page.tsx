@@ -33,7 +33,7 @@ export function IdeasPage() {
             <ul className="divide-y">
               {mine.map((idea) => (
                 <li key={idea.id} className="flex items-center gap-3 py-2">
-                  <StageMenu discOnly stage={stage} label={`Stage of ${idea.text}. Change stage`} onChange={(next) => void changeStage(idea, next).then(() => setAsking({ id: idea.id, stage: next }))}>
+                  <StageMenu stage={stage} label={`Stage of ${idea.text}. Change stage`} onChange={(next) => void changeStage(idea, next).then(() => setAsking({ id: idea.id, stage: next }))}>
                     <History ideaId={idea.id} />
                   </StageMenu>
                   <div className="min-w-0 flex-1">

@@ -65,7 +65,8 @@ test("offline work survives closing the browser and reaches another device exact
     await page.getByRole("button", { name: "Idea", exact: true }).click();
     await page.keyboard.type("A custom block");
     await page.getByRole("button", { name: /^Stage: Spark/ }).click();
-    await page.getByRole("menuitemradio", { name: "Shaping" }).click();
+    await page.getByRole("group", { name: "Stage" }).getByRole("button", { name: "Shaping" }).click();
+    await page.keyboard.press("Escape");
     await expect(status(page)).toContainText("Offline");
     const url = page.url();
     const id = idOf(page);

@@ -1,6 +1,6 @@
 import { useCollection } from "@zention/core";
-import { Button, DropdownMenuLabel, DropdownMenuSeparator, Input } from "@zention/design";
-import { useState } from "react";
+import { Button, Input } from "@zention/design";
+import { useId, useState } from "react";
 import { StageDisc, stageOf, type Stage } from "./stages.tsx";
 
 /**
@@ -22,21 +22,20 @@ export function History({ ideaId }: { ideaId: string }) {
   const mine = useMoves().filter((m) => m.ideaId === ideaId);
   if (!mine.length) return null;
   return (
-    <>
-      <DropdownMenuSeparator />
-      <DropdownMenuLabel>How it got here</DropdownMenuLabel>
-      <ul className="max-w-64 px-2 pb-1">
+    <div className="mt-3 border-t pt-2 font-sans" contentEditable={false}>
+      <p className="px-1 pb-1 text-xs text-muted-foreground">How it got here</p>
+      <ul className="px-1">
         {mine.map((m) => (
-          <li key={m.id} className="flex gap-2 py-1 text-sm">
-            <span className="mt-0.5"><StageDisc stage={stageOf(m.stage)} /></span>
-            <span className="min-w-0 wrap-anywhere">
+          <li key={m.id} className="flex gap-3 text-sm">
+            <span className="flex flex-col items-center gap-1 pt-0.5"><StageDisc stage={stageOf(m.stage)} /><span className="w-px flex-1 bg-border in-[li:last-child]:hidden" /></span>
+            <span className="min-w-0 pb-2 wrap-anywhere">
               <span className="block text-xs text-muted-foreground">{stageOf(m.stage)}, {day(m.at)}</span>
               {m.line}
             </span>
           </li>
         ))}
       </ul>
-    </>
+    </div>
   );
 }
 
@@ -44,15 +43,17 @@ export function History({ ideaId }: { ideaId: string }) {
 export function WhyLine({ ideaId, stage, onDone }: { ideaId: string; stage: Stage; onDone: () => void }) {
   const { write } = useCollection<Move>("moves");
   const [line, setLine] = useState("");
+  const field = useId();
   const save = () => {
     if (line.trim()) void write(crypto.randomUUID(), { ideaId, stage, line: line.trim(), at: Date.now() });
     onDone();
   };
   return (
-    <form className="mt-2 font-sans" contentEditable={false} onSubmit={(e) => { e.preventDefault(); save(); }} onKeyDown={(e) => { if (e.key === "Escape") onDone(); }}>
+    <form className="mt-3 font-sans" contentEditable={false} onSubmit={(e) => { e.preventDefault(); save(); }} onKeyDown={(e) => { if (e.key === "Escape") onDone(); }}>
+      <label htmlFor={field} className="mb-1 block text-sm font-medium">What changed?</label>
       <div className="flex gap-2">
-        <Input autoFocus aria-label="What changed?" placeholder="What changed?" maxLength={200} value={line} onChange={(e) => setLine(e.target.value)} />
-        <Button type="submit" variant="outline">Save</Button>
+        <Input id={field} autoFocus data-why maxLength={200} value={line} onChange={(e) => setLine(e.target.value)} />
+        <Button type="submit" variant="outline" className="pointer-fine:sr-only">Save</Button>
       </div>
       <p className="mt-1 text-xs text-muted-foreground">Enter to save. Esc to skip, the stage is kept.</p>
     </form>

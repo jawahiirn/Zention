@@ -113,6 +113,6 @@ test("the cover grows with the page's ideas", async ({ page }) => {
   await page.keyboard.type("Clay pots");
   await expect(cover).toHaveAttribute("data-growth", "0");
   await page.getByRole("button", { name: /^Stage:/ }).click();
-  await page.getByRole("menuitemradio", { name: "Done" }).click();
+  await page.getByRole("group", { name: "Stage" }).getByRole("button", { name: "Done" }).click();
   await expect(cover).toHaveAttribute("data-growth", "2");
 });

@@ -1,6 +1,6 @@
 import { Cover, Disc, type DiscState } from "@zention/design";
 
-const IDEAS: [DiscState, string, string][] = [["two-thirds", "Doing", "Swap the plastic pots for clay"], ["half", "Shaping", "Grow basil from seed"]];
+const IDEAS: [DiscState, string, string][] = [["two-thirds", "Doing", "Swap the plastic pots for clay"], ["third", "Shaping", "Grow basil from seed"]];
 
 /** Beside the form on a wide screen: a few words, and a page as it looks in Zention. */
 export const LoginPicture = () => (
