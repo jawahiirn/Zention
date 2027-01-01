@@ -11,7 +11,7 @@ export function PageMenu({ title, favourite, onFavourite, onAddInside, onMove, o
       <DropdownMenuContent align="end" data-sheet>
         {/* A phone shows this as a sheet from the bottom, named for the page. */}
         <div className="flex items-center gap-2 md:hidden">
-          <DropdownMenuLabel className="mr-auto min-w-0 truncate font-display text-lg text-foreground">{title}</DropdownMenuLabel>
+          <DropdownMenuLabel className="mr-auto min-w-0 truncate font-display text-lg font-bold text-foreground">{title}</DropdownMenuLabel>
           <DropdownMenuItem aria-label="Close"><X aria-hidden="true" /></DropdownMenuItem>
         </div>
         <DropdownMenuItem onSelect={onFavourite}><Star aria-hidden="true" />{favourite ? "Remove from favourites" : "Add to favourites"}</DropdownMenuItem>

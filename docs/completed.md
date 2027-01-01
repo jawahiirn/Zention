@@ -220,6 +220,8 @@ The sidebar, the full-width cover, the first-visit screen, the phone's Pages, Se
 - The Quote button put its text in the block above.
 - Dark mode was nearly black.
 
+**The screens follow the newer drawings** (2027-01-01): the writing page and its path, search, Ideas, why an idea moved, restoring a copy, log in, account, and the phone screens. The spacing setting was taken out, at the owner's wish. Each part passed the unit and browser tests and was looked at in screenshots; what still differs is in [left-out.md](left-out.md).
+
 ## 2026-12-28
 
 **The foundation was built** (milestone 1, commit `bf078c6`):

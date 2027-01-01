@@ -40,6 +40,18 @@ What the app does not do yet:
 - On a phone, search is a row in the list of pages, not in the bottom bar.
 - Pages live in `notes.items`, with the fields `parentId`, `favourite` and `cover`. [The contract](api/contract.md) calls pages `pages.items`: the API refuses loops only there, and there `cover` is a file id, not the name of a drawn scene. To settle before the API handles pages.
 
+## Where the app differs from the drawings (2027-01-01)
+
+Compared by screenshot, in Chrome at phone and desktop size. Not tried on a real phone, and the signed-in screens (account, devices, "You") not with a real sign-in.
+
+- The editor is not done: highlights, to-do lists, the "/" menu. "Heading, Quote, Idea" still stand above the text.
+- No "Share" until public sharing is built, and no "Edited …" in search: a page does not keep that.
+- On a phone, search has no bottom bar under it, and "why an idea moved" opens in the page, not as a sheet.
+- A phone's list keeps the "Ideas" row, which the drawing leaves out: it is the only way there.
+- The page menu has "Change icon" besides what is drawn.
+- Restoring a copy does not list the pages that are joined with it.
+- Still to do: the words for "signed in with no pages", and comparing the growing covers.
+
 ## Skipped on purpose
 
 | What | Why |
