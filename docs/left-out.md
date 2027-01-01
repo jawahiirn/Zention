@@ -37,7 +37,6 @@ What the app does not do yet:
 
 - Nothing has been tried on a real phone, signed in against the real API, or with a screen reader.
 - The drawings also show a "Continue writing" card and a star button on the phone. Not built.
-- On a phone, search is a row in the list of pages, not in the bottom bar.
 - Pages live in `notes.items`, with the fields `parentId`, `favourite` and `cover`. [The contract](api/contract.md) calls pages `pages.items`: the API refuses loops only there, and there `cover` is a file id, not the name of a drawn scene. To settle before the API handles pages.
 
 ## Where the app differs from the drawings (2027-01-01)
@@ -46,7 +45,10 @@ Compared by screenshot, in Chrome at phone and desktop size. Not tried on a real
 
 - The editor is not done: highlights, to-do lists, the "/" menu. "Heading, Quote, Idea" still stand above the text.
 - No "Share" until public sharing is built, and no "Edited …" in search: a page does not keep that.
-- On a phone, search has no bottom bar under it, and "why an idea moved" opens in the page, not as a sheet.
+- On a phone, search covers the whole screen, without the app's name above it or the bottom bar under it.
+- Before the first page, a signed-out wide screen hides Trash, Settings and Account, as drawn. So a copy cannot be opened there until a page exists.
+- The settings screen on a phone is not tinted as drawn, and the phone list says "Saved on this device only", not "On this device only".
+- The first-run screen offers "A page with headings", not "with to-dos", and Settings still warns that a copy is not encrypted.
 - A phone's list keeps the "Ideas" row, which the drawing leaves out: it is the only way there.
 - The page menu has "Change icon" besides what is drawn.
 - Restoring a copy does not list the pages that are joined with it.
