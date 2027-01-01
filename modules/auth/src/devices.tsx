@@ -1,5 +1,6 @@
 import type { Session } from "@zention/core";
 import { Badge, Button } from "@zention/design";
+import { Laptop, Smartphone } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { listDevices, signOutDevice, signOutOthers, type Device } from "./sessions.ts";
 
@@ -31,14 +32,15 @@ export function Devices({ session }: { session: Session }) {
     <section className="grid gap-3">
       <h2 className="text-lg">Where you are signed in</h2>
       {!devices && !problem && <p className="text-muted-foreground">Loading…</p>}
-      <ul className="divide-y border-y">
+      <ul className="divide-y border-b">
         {devices?.map((d) => (
           <li key={d.id} className="flex items-center gap-4 py-3">
+            {/Android|iPhone/.test(d.device) ? <Smartphone className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" /> : <Laptop className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />}
             <div className="mr-auto">
               <p>{d.device} {d.current && <Badge variant="secondary">This device</Badge>}</p>
               <p className="text-xs text-muted-foreground">Last used {new Date(d.lastUsedAt).toLocaleString()}</p>
             </div>
-            {!d.current && <Button variant="outline" size="sm" disabled={busy} aria-label={`Sign out ${d.device}`} onClick={() => void run(() => signOutDevice(session, d.id))}>Sign out</Button>}
+            {!d.current && <Button variant="ghost" size="sm" className="text-primary" disabled={busy} aria-label={`Sign out ${d.device}`} onClick={() => void run(() => signOutDevice(session, d.id))}>Sign out</Button>}
           </li>
         ))}
       </ul>

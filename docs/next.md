@@ -41,7 +41,8 @@ The parts above were worked from 5 of the 31 drawings. The other 26 follow, agre
 - [ ] Why an idea moved
 - [x] Restoring a copy (without the list of pages that are joined with the copy)
 - [x] Log in: the drawn balcony beside the form
-- [ ] Account and devices, signed in with no pages
+- [x] Account and devices
+- [ ] Signed in with no pages: its own words
 - [ ] Phone: page (light and dark), page menu, writing, search, ideas, why moved, settings, log in
 - [ ] The other coloured versions (burgundy, indigo, sunny) and the growing covers
 
