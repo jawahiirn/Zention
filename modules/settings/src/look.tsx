@@ -1,4 +1,5 @@
-import { Button, FONTS, MODES, OWN_COLOUR, THEMES, cn, loadLook, saveLook, type Look } from "@zention/design";
+import { Button, buttonVariants, FONTS, MODES, OWN_COLOUR, THEMES, cn, loadLook, saveLook, type Look } from "@zention/design";
+import { Plus } from "lucide-react";
 import { useState } from "react";
 
 /** How the app looks on this device. */
@@ -15,22 +16,27 @@ export function LookSettings() {
       <Choice label="Light or dark" options={MODES} value={look.mode} onChange={(mode) => change({ mode })} />
       <fieldset className="grid gap-2">
         <legend className="pb-2 font-medium">Theme</legend>
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-4 gap-x-3 gap-y-4">
           {THEMES.map(({ id, name }) => (
-            <button key={id} type="button" aria-pressed={look.theme === id} onClick={() => change({ theme: id })} className="cursor-pointer overflow-hidden rounded-lg border text-left text-sm font-medium aria-pressed:border-2 aria-pressed:border-primary">
+            <button key={id} type="button" aria-pressed={look.theme === id} onClick={() => change({ theme: id })} className="cursor-pointer overflow-hidden rounded-lg bg-background text-left text-sm font-medium ring-1 ring-border aria-pressed:ring-2 aria-pressed:ring-primary">
               {/* A small picture of the app in that theme, whatever theme is on now. */}
-              <span data-theme={id} aria-hidden="true" className="flex h-14 bg-sidebar pt-2 pl-7">
-                <span className="grid flex-1 content-start gap-1.5 rounded-tl-md bg-background p-2">
-                  <span className="h-1.5 w-12 rounded-full bg-foreground" />
-                  <span className="h-2.5 w-8 rounded-full bg-primary" />
-                </span>
-              </span>
-              <span className="block px-2 py-1">{name}</span>
+              <svg data-theme={id} viewBox="0 0 148 72" preserveAspectRatio="xMinYMin slice" aria-hidden="true" className="block h-18 w-full">
+                <rect width="148" height="72" className="fill-sidebar" />
+                <rect x="8" y="10" width="28" height="5" rx="2.5" className="fill-primary" />
+                <path d="M8 24h20M8 33h24" strokeWidth="4" strokeLinecap="round" className="stroke-muted-foreground" />
+                <path d="M46 72V16a8 8 0 0 1 8-8h94v64z" className="fill-background" />
+                <rect x="58" y="19" width="52" height="7" rx="3" className="fill-foreground" />
+                <rect x="58" y="33" width="74" height="4" rx="2" className="fill-border" />
+                <rect x="58" y="48" width="36" height="13" rx="4" className="fill-primary" />
+              </svg>
+              <span className="block px-2.5 py-2">{name}</span>
             </button>
           ))}
         </div>
-        <label className="flex items-center gap-2 text-sm font-medium">
-          <input type="color" value={look.own ?? OWN_COLOUR} onChange={(e) => change({ theme: "own", own: e.target.value })} className="size-9 cursor-pointer rounded-md border bg-transparent p-1" />
+        {/* The browser's own colour picker, behind a button that says what it is for. */}
+        <label className={cn(buttonVariants({ variant: "outline" }), "mt-2 cursor-pointer justify-self-start focus-within:outline-2", look.theme === "own" && "border-2 border-primary")}>
+          <Plus aria-hidden="true" />
+          <input type="color" value={look.own ?? OWN_COLOUR} onChange={(e) => change({ theme: "own", own: e.target.value })} className="sr-only" />
           Make your own{look.theme === "own" && " (on)"}
         </label>
       </fieldset>

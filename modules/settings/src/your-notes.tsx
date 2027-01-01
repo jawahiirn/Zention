@@ -1,5 +1,6 @@
 import { useCore } from "@zention/core";
 import { Button } from "@zention/design";
+import { Download } from "lucide-react";
 import { useEffect, useState } from "react";
 import { OpenCopy } from "./open-copy.tsx";
 
@@ -37,11 +38,14 @@ export function YourNotes() {
   return (
     <section className="grid justify-items-start gap-3" aria-labelledby="your-notes">
       <h2 id="your-notes" className="text-lg">Your notes</h2>
-      {pages !== null && <p>{pages === 1 ? "1 page" : `${pages} pages`} on this device.</p>}
-      <p className="text-muted-foreground">Save every page in one file that you keep. The file is not encrypted: anyone who has it can read your notes.</p>
-      <Button onClick={() => void save()}>Save a copy</Button>
-      <OpenCopy />
-      <p className="text-sm text-muted-foreground">{last ? `Last copy saved ${new Date(last).toLocaleString()}` : "You have not saved a copy yet."}</p>
+      <div className="grid gap-1">
+        {pages !== null && <p className="text-base">{pages === 1 ? "1 page" : `${pages} pages`}, only on this device.</p>}
+        <p className="text-sm text-muted-foreground">Clearing the browser's data deletes them, so keep a copy. The file is not encrypted. {last ? `Last copy: ${new Date(last).toLocaleDateString()}.` : "You have not saved a copy yet."}</p>
+      </div>
+      <div className="flex flex-wrap items-start gap-2">
+        <Button onClick={() => void save()}><Download aria-hidden="true" />Save a copy</Button>
+        <OpenCopy />
+      </div>
       {problem && <p role="alert" className="text-destructive">{problem}</p>}
     </section>
   );

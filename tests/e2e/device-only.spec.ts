@@ -87,7 +87,7 @@ test("Settings saves a copy of the notes as a file, and says when", async ({ pag
   const file = await download;
   expect(file.suggestedFilename()).toMatch(/^zention-notes-\d{4}-\d{2}-\d{2}\.json$/);
   expect(await text(file)).toContain("In the file");
-  await expect(page.getByText(/^Last copy saved /)).toBeVisible();
+  await expect(page.getByText(/Last copy: /)).toBeVisible();
 });
 
 test("Open a copy lists what would come back, and refuses another file", async ({ page }) => {

@@ -39,7 +39,7 @@ export function AccountYou({ session }: { session: Session }) {
 export function AccountPage({ session }: { session: Session }) {
   const user = useUser(session);
   if (!user) return <Navigate to="/login" replace />;
-  return <div className="h-full overflow-auto"><div className="mx-auto grid max-w-2xl gap-8 p-4 sm:px-6 md:pt-16"><h1 className="text-3xl">Account</h1><SignedIn session={session} user={user} /><Devices key={user.id} session={session} /></div></div>;
+  return <div className="h-full overflow-auto"><div className="mx-auto grid max-w-[42.5rem] gap-8 p-4 sm:px-6 md:pt-18"><h1 className="text-3xl md:text-2xl">Account</h1><SignedIn session={session} user={user} /><Devices key={user.id} session={session} /></div></div>;
 }
 
 function SignedIn({ session, user }: { session: Session; user: User }) {
