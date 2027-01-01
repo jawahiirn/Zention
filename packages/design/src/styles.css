@@ -183,18 +183,16 @@
   h1, h2, h3 { @apply font-display; font-weight: 650; }
 }
 
-/* The phone bar's marks: a pill behind the icon and a line under the word. --at is the place you are in,
-   counted from 0. Each place is 18 units wide with 1 between them, after the bar's 1.5 of padding. */
+/* The phone bar's highlight: a circle behind the place you are in. --at is that place, counted from 0.
+   Each place is 13 units wide with 1 between them, after the bar's 1.5 of padding. */
 [data-slot="phone-bar"] {
-  &::before, &::after {
-    content: ""; position: absolute; left: calc(var(--spacing) * 1.5); border-radius: 9999px; pointer-events: none;
-    opacity: 0; translate: calc(var(--spacing) * (19 * var(--at, 0) + var(--inset)));
+  &::before {
+    content: ""; position: absolute; left: calc(var(--spacing) * 1.5); width: calc(var(--spacing) * 13); height: calc(var(--spacing) * 13);
+    border-radius: 9999px; background: var(--secondary); pointer-events: none;
+    opacity: 0; translate: calc(var(--spacing) * 14 * var(--at, 0));
     transition: translate 320ms var(--ease-settle), opacity var(--transition-duration-quick);
   }
-  &::before { --inset: 2.5; top: calc(var(--spacing) * 2); width: calc(var(--spacing) * 13); height: calc(var(--spacing) * 7); background: var(--secondary); }
-  /* The line comes a moment later. */
-  &::after { --inset: 6.5; bottom: calc(var(--spacing) * 1.5); width: calc(var(--spacing) * 5); height: 3px; background: var(--primary); transition-duration: 400ms, var(--transition-duration-quick); }
-  &:has(> [aria-current="page"])::before, &:has(> [aria-current="page"])::after { opacity: 1; }
+  &:has(> [aria-current="page"])::before { opacity: 1; }
   &:has(> :nth-child(2)[aria-current="page"]) { --at: 1; }
   &:has(> :nth-child(3)[aria-current="page"]) { --at: 2; }
   &:has(> :nth-child(4)[aria-current="page"]) { --at: 3; }

@@ -6,8 +6,8 @@ import { Slot } from "radix-ui"
 /**
  * The bar at the bottom of a phone: the places you go, and the one thing you start. Not shown from
  * 768px, where the sidebar is. A screen under it leaves 98px free, plus the phone's safe area.
- * Every place is the same size. The highlight behind the icon and the line under the word belong to
- * the bar, so they slide to the place you go to: see "phone-bar" in styles.css.
+ * Everything in it is a circle of the same size, with an icon and no word. The highlight belongs to the
+ * bar, so it slides to the place you go to: see "phone-bar" in styles.css.
  */
 function PhoneBar({ className, ...props }: React.ComponentProps<"nav">) {
   return (
@@ -23,7 +23,7 @@ function PhoneBar({ className, ...props }: React.ComponentProps<"nav">) {
   )
 }
 
-/* A place. With asChild around a NavLink, the place you are in is marked (aria-current="page"). */
+/* A place: an icon, named with aria-label. With asChild around a NavLink, the place you are in is marked (aria-current="page"). */
 function PhoneBarItem({ className, asChild = false, ...props }: React.ComponentProps<"button"> & { asChild?: boolean }) {
   const Comp = asChild ? Slot.Root : "button"
 
@@ -31,8 +31,8 @@ function PhoneBarItem({ className, asChild = false, ...props }: React.ComponentP
     <Comp
       data-slot="phone-bar-item"
       className={cn(
-        "relative flex h-13 w-18 shrink-0 cursor-pointer flex-col items-center gap-1.5 rounded-lg pt-1.5 text-xs/4 font-medium text-muted-foreground transition-colors duration-fill hover:text-foreground [&>svg]:size-5 [&>svg]:shrink-0",
-        "aria-[current=page]:text-secondary-foreground",
+        "relative grid size-13 shrink-0 cursor-pointer place-items-center rounded-full text-muted-foreground transition-colors duration-fill hover:text-foreground [&>svg]:size-5.5",
+        "aria-[current=page]:text-secondary-foreground aria-[current=page]:[&>svg]:stroke-[2.5]",
         "[&>svg]:transition-transform [&>svg]:duration-fill [&>svg]:ease-settle aria-[current=page]:[&>svg]:scale-110 active:[&>svg]:scale-80",
         className
       )}

@@ -29,12 +29,12 @@ test.describe("on a phone", () => {
     await expect(page.getByRole("link", { name: "Settings" })).toBeVisible();
   });
 
-  test("the bar's places are the same size, and its highlight moves to the one you go to", async ({ page }) => {
+  test("the bar's buttons are circles of one size, and its highlight moves to the one you go to", async ({ page }) => {
     await page.goto("/notes");
     const bar = page.getByRole("navigation", { name: "Main" });
-    const places = [bar.getByRole("link", { name: "Pages" }), bar.getByRole("button", { name: "Search" }), bar.getByRole("link", { name: "You" })];
+    const places = [bar.getByRole("link", { name: "Pages" }), bar.getByRole("button", { name: "Search" }), bar.getByRole("link", { name: "You" }), bar.getByRole("button", { name: "New page" })];
     const boxes = await Promise.all(places.map(async (p) => (await p.boundingBox())!));
-    expect(new Set(boxes.map((b) => `${b.width} x ${b.height}`)).size).toBe(1);
+    expect(new Set(boxes.flatMap((b) => [b.width, b.height])).size).toBe(1);
     // How far the highlight's middle is from the middle of a place.
     const off = (i: number) => bar.evaluate((el, x) => {
       const mark = getComputedStyle(el, "::before");

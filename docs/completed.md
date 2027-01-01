@@ -4,6 +4,8 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2027-01-01, after the owner's remarks on the drawings
 
+**The phone's bar is four circles** (`feat/phone-bar-circles`), all the size of the pen button, with icons and no words, as the owner asked. Screen readers still hear the names. Checked: build, unit and browser tests, and pictures in four looks.
+
 **The phone's bar slides** (`feat/phone-bar-slides`), which the owner asked for. Every place is the same size, and the highlight sits behind the icon only. It slides to the place you go to, and the screens of the bar fade in. With "reduce motion" on, nothing moves. Checked: build, unit and browser tests, and pictures taken during the slide. Not tried on a real phone.
 
 **The app's header** (`feat/app-header`): one bar across the top with the logo, search, the save status and "New note". The sidebar under it only has places to go. Checked: build, unit and browser tests, and screenshots from phone to desktop width beside the drawings.

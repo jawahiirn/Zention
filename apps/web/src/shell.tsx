@@ -70,9 +70,9 @@ function Workspace() {
       </div>
       {bar && (
         <PhoneBar>
-          {modules.map((m) => <PhoneBarItem key={m.id} asChild><NavLink to={`/${m.id}`} end><List aria-hidden="true" />{m.title}</NavLink></PhoneBarItem>)}
+          {modules.map((m) => <PhoneBarItem key={m.id} asChild><NavLink to={`/${m.id}`} end aria-label={m.title}><List aria-hidden="true" /></NavLink></PhoneBarItem>)}
           <ModuleBarItems />
-          <PhoneBarItem asChild><NavLink to="/you"><User aria-hidden="true" />You</NavLink></PhoneBarItem>
+          <PhoneBarItem asChild><NavLink to="/you" aria-label="You"><User aria-hidden="true" /></NavLink></PhoneBarItem>
           <ModuleBarActions />
         </PhoneBar>
       )}
