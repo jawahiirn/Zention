@@ -28,9 +28,9 @@ export function PageList({ pages }: { pages: ({ id: string } & Partial<Note>)[] 
     return (
       <li key={page.id}>
         <PageRow link={<NavLink to={`/notes/${page.id}`} />} picture={<PagePicture page={page} />} depth={depth} open={open.has(page.id)} onToggle={some ? () => change([page.id], !open.has(page.id)) : undefined}>{page.title || "Untitled"}</PageRow>
-        {some && open.has(page.id) && <ul>{rows(page.id, depth + 1)}</ul>}
+        {some && open.has(page.id) && <ul className="mt-0.5 flex flex-col gap-0.5">{rows(page.id, depth + 1)}</ul>}
       </li>
     );
   });
-  return <ul>{rows(null, 0)}</ul>;
+  return <ul className="flex flex-col gap-0.5">{rows(null, 0)}</ul>;
 }

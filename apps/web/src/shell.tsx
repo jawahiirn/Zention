@@ -37,10 +37,10 @@ function Workspace() {
   const open = openOn === pathname;
   return (
     <div className="flex h-dvh flex-col bg-sidebar">
-      <header data-slot="ground" className={cn("flex h-14 shrink-0 items-center gap-3 px-4", !top && "max-md:hidden")}>
+      <header data-slot="ground" className={cn("flex h-14 shrink-0 items-center gap-4 px-4", !top && "max-md:hidden")}>
         <Button variant="ghost" size="sm" className="-ml-2 hidden md:max-lg:inline-flex" aria-expanded={open} onClick={() => setOpenOn(open ? null : pathname)}>Menu</Button>
         {/* As wide as the sidebar, so that what follows starts where the sheet does. */}
-        <div className="flex items-center gap-2 pl-1 lg:w-[calc(var(--container-sidebar)-1.75rem)]">
+        <div className="flex items-center gap-2 pl-1 lg:w-64">
           <img src="/icon.svg" alt="" className="size-6.5 rounded-sm" />
           <span className="font-display text-lg font-bold">Zention</span>
         </div>
@@ -106,7 +106,7 @@ function useTabs() {
 /** The shell knows nothing of what a module lists here. */
 function Sidebar({ modules, className }: { modules: ReturnType<typeof useTabs>; className?: string }) {
   return (
-    <nav data-slot="ground" className={cn("flex min-h-0 flex-1 flex-col gap-4 overflow-auto px-3 pt-2 pb-4 max-md:pb-28 md:w-sidebar md:flex-none", className)} aria-label="Sidebar">
+    <nav data-slot="ground" className={cn("flex min-h-0 flex-1 flex-col gap-5 overflow-auto px-3 pt-3 pb-4 max-md:pb-28 md:w-sidebar md:flex-none", className)} aria-label="Sidebar">
       {/* A phone's list is named for what it lists. */}
       <h1 className="px-2 text-3xl md:hidden">{modules[0]?.title}</h1>
       {/* One module needs no tab: its own list is the sidebar. */}
@@ -120,7 +120,7 @@ function Sidebar({ modules, className }: { modules: ReturnType<typeof useTabs>; 
         </div>
       )}
       <ModuleSidebars />
-      <div className="mt-auto flex flex-col gap-1 max-md:hidden"><ModuleNavItems /></div>
+      <div className="mt-auto flex flex-col gap-0.5 max-md:hidden"><ModuleNavItems /></div>
     </nav>
   );
 }

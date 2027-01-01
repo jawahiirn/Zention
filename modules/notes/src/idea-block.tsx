@@ -13,10 +13,10 @@ export function IdeaBlock({ data, update, children }: BlockProps) {
   const id = typeof data.id === "string" ? data.id : null;
   return (
     // The idea's words stay in the same place, open or closed, so the editor keeps its cursor.
-    <div ref={card} className={cn("my-2 rounded-xl border p-3 focus-within:bg-secondary", open && "bg-card p-5 shadow-float focus-within:bg-card")} onKeyDown={(e) => { if (open && e.key === "Escape") setOpen(false); }}>
-      <div className="flex items-baseline gap-3 max-md:flex-col max-md:gap-1">
+    <div ref={card} className={cn("my-2 rounded-lg border p-3 focus-within:bg-secondary", stage === "Doing" && "border-transparent bg-secondary", open && "bg-card p-5 shadow-float focus-within:bg-card")} onKeyDown={(e) => { if (open && e.key === "Escape") setOpen(false); }}>
+      <div className="flex items-center gap-2 max-md:flex-col max-md:items-start max-md:gap-1">
         {!open && (
-          <Button variant="ghost" size="sm" className="min-w-28 justify-start font-sans text-primary select-none pointer-coarse:min-h-12" contentEditable={false} aria-expanded={false} aria-label={`Stage: ${stage}. Change stage`} onClick={() => setOpen(true)}>
+          <Button variant="ghost" size="sm" className="h-7 min-w-30 justify-start font-sans text-primary select-none pointer-coarse:min-h-12" contentEditable={false} aria-expanded={false} aria-label={`Stage: ${stage}. Change stage`} onClick={() => setOpen(true)}>
             <StageDisc stage={stage} />
             {stage}
             <ChevronDown aria-hidden="true" />

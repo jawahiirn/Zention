@@ -73,8 +73,8 @@ function NotePage({ onDelete }: { onDelete: (id: string) => void }) {
         <Button variant="ghost" size="icon" className="max-md:hidden" aria-label="Favourite" aria-pressed={!!note.favourite} onClick={() => void write(id, { favourite: !note.favourite })}><Star aria-hidden="true" className={cn(note.favourite && "fill-marigold text-marigold")} /></Button>
         <PageMenu title={note.title || "Untitled"} onIcon={() => setPicking(true)} onCover={() => setChanging(true)} favourite={!!note.favourite} onFavourite={() => void write(id, { favourite: !note.favourite })} onAddInside={() => void create(id)} onMove={() => setMoving(true)} onTrash={() => { void write(id, { deleted: true }); onDelete(id); navigate("/notes"); }} />
       </div>
-      {scene && <Cover scene={scene} growth={growth} className="mb-6 h-32 w-full rounded-lg md:h-42" />}
-      <div className="mx-auto max-w-2xl">
+      {scene && <Cover scene={scene} growth={growth} className="mb-8 h-32 w-full rounded-lg md:h-42" />}
+      <div className="mx-auto max-w-[39.5rem]">
         <Input className="h-auto w-full rounded-none border-0 bg-transparent p-0 font-display text-3xl font-bold shadow-none md:text-4xl md:pointer-coarse:text-4xl dark:bg-transparent" data-writing aria-label="Title" placeholder="Untitled" value={note.title ?? ""} onChange={(e) => void write(id, { title: e.target.value })} />
       <ListedEditor id={id} />
       <IconDialog current={iconOf({ ...note, id })} open={picking} onOpenChange={setPicking} onChoose={(icon) => void write(id, { icon })} />

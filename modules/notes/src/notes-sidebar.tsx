@@ -71,7 +71,7 @@ export function NotesSidebar() {
   const none = !pageTree(rows).inside(null).length;
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-5">
       <ContinueWriting pages={rows} />
       <PageRow link={<NavLink to="/notes/ideas" />} picture={<Disc state="half" className="text-muted-foreground" />}>
         <span className="flex justify-between gap-2">Ideas{ideas > 0 && <span className="text-muted-foreground">{ideas}</span>}</span>
@@ -80,7 +80,7 @@ export function NotesSidebar() {
       <Favourites pages={rows} />
       {!none && (
         <section aria-label="Pages">
-          <h2 className="px-2 pb-1 font-sans text-xs text-muted-foreground max-md:sr-only">Pages</h2>
+          <h2 className="px-2 pb-1 font-sans text-xs font-normal text-muted-foreground max-md:sr-only">Pages</h2>
           <PageList pages={rows} />
         </section>
       )}
@@ -94,8 +94,8 @@ function Favourites({ pages }: { pages: ({ id: string } & Partial<Note>)[] }) {
   const mine = pages.filter((p) => p.createdAt && p.favourite && !tree.trashed(p)).sort((a, b) => b.createdAt! - a.createdAt!);
   return mine.length > 0 && (
     <section aria-label="Favourites" className="max-md:hidden">
-      <h2 className="px-2 pb-1 font-sans text-xs text-muted-foreground">Favourites</h2>
-      <ul>{mine.map((p) => <li key={p.id}><PageRow link={<Link to={`/notes/${p.id}`} />} picture={<PagePicture page={p} />}>{p.title || "Untitled"}</PageRow></li>)}</ul>
+      <h2 className="px-2 pb-1 font-sans text-xs font-normal text-muted-foreground">Favourites</h2>
+      <ul className="flex flex-col gap-0.5">{mine.map((p) => <li key={p.id}><PageRow link={<Link to={`/notes/${p.id}`} />} picture={<PagePicture page={p} />}>{p.title || "Untitled"}</PageRow></li>)}</ul>
     </section>
   );
 }
