@@ -221,7 +221,6 @@
   [data-loop="first-out"] { animation: zen-first-out 12s infinite; }
   [data-loop="then-in"] { animation: zen-then-in 12s infinite; }
   [data-loop="then-out"] { animation: zen-then-out 12s infinite; }
-  [data-paused] [data-loop] { animation-play-state: paused; }
 }
 @keyframes zen-type { 0%, 6% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(43); } 34%, 100% { clip-path: inset(0 0 0 0); } }
 @keyframes zen-caret { 0%, 6% { left: 0; animation-timing-function: steps(43); } 34%, 100% { left: 100%; } }

@@ -1,18 +1,16 @@
-import { Button, Cover, Disc } from "@zention/design";
-import { useState } from "react";
+import { Cover, Disc } from "@zention/design";
 
 const idea = "flex items-center gap-3 rounded-lg bg-secondary px-3.5 py-2.5";
 const stage = "flex gap-2 text-sm font-medium text-secondary-foreground";
 
 /**
  * Beside the form, and above it on a phone: a few words, and a page being written. It moves in a
- * loop (see "data-loop" in styles.css), can be paused, and stands still for who asks for less motion.
+ * loop (see "data-loop" in styles.css), and stands still for who asks for less motion.
  */
 export function LoginPicture() {
-  const [paused, setPaused] = useState(false);
   return (
-    <aside data-paused={paused || undefined} className="relative flex h-63 shrink-0 max-md:border-b flex-col gap-5 overflow-hidden bg-primary pt-8 pl-6 text-primary-foreground md:h-auto md:flex-[1.25_1_30rem] md:gap-12 md:pt-18 md:pl-16">
-      <div className="grid max-w-140 gap-3.5 pr-24 md:pr-16">
+    <aside className="relative flex h-63 shrink-0 max-md:border-b flex-col gap-5 overflow-hidden bg-primary pt-8 pl-6 text-primary-foreground md:h-auto md:flex-[1.25_1_30rem] md:gap-12 md:pt-18 md:pl-16">
+      <div className="grid max-w-140 gap-3.5 pr-6 md:pr-16">
         <p className="font-display text-[1.75rem] leading-8 font-bold tracking-[-0.02em] text-balance md:text-[clamp(2.25rem,3.6vw,3.75rem)] md:leading-[1.05]">Write it down, signal or not.</p>
         <p className="text-lg leading-7 text-pretty max-md:hidden">Zention opens and saves without a connection. Start a page on the train and it is still there when you get off.</p>
       </div>
@@ -52,7 +50,6 @@ export function LoginPicture() {
           <span data-loop="then-in" className="col-start-1 row-start-1 flex items-center gap-2.5"><Disc state="full" className="text-secondary" />Saved on this device</span>
         </p>
       </div>
-      <Button variant="ghost" className="absolute top-4 right-4 h-11 px-4 bg-overlay text-primary-foreground hover:text-primary-foreground motion-reduce:hidden md:top-20 md:right-10" onClick={() => setPaused(!paused)}>{paused ? "Play" : "Pause"}</Button>
     </aside>
   );
 }
