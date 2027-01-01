@@ -40,11 +40,11 @@ const STARTERS = [
 export function FirstVisit() {
   const create = useNewNote();
   return (
-    <div className="mx-auto grid max-w-[39.5rem] gap-7 py-6 md:py-12">
+    <div className="mx-auto grid max-w-[39.5rem]! gap-7 py-6 md:py-12">
       <Cover scene="balcony" growth={2} preserveAspectRatio="xMidYMax slice" className="h-32 w-full rounded-lg md:h-50" />
       <div className="grid gap-3">
         <h1 className="text-3xl md:text-4xl">Start with one page</h1>
-        <p className="text-[1.0625rem] leading-7 text-pretty text-muted-foreground">You can write now, without an account or a connection. Pages are kept in this browser, so clearing its data deletes them.</p>
+        <p className="text-[1.0625rem] leading-7 text-pretty text-muted-foreground"><span className="group-has-[[data-signed-in]]/app:hidden">You can write now, without an account or a connection.</span><span className="hidden group-has-[[data-signed-in]]/app:inline">You are signed in and can write without a connection.</span> Pages are kept in this browser, so clearing its data deletes them.</p>
       </div>
       <ul className="grid gap-3 sm:grid-cols-3">
         {STARTERS.map((s) => (

@@ -84,7 +84,7 @@ export function NotesSidebar() {
       {ready && (
         <section aria-label="Pages">
           <h2 className="px-2 pb-1 font-sans text-xs font-normal text-muted-foreground max-md:sr-only">Pages</h2>
-          {none ? <p className="px-2 text-muted-foreground">Your pages will appear here.</p> : <PageList pages={rows} />}
+          {none ? <p className="px-2 text-sm text-muted-foreground">Your pages will appear here.</p> : <PageList pages={rows} />}
         </section>
       )}
     </div>

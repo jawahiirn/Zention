@@ -20,7 +20,7 @@ export function AccountLink() {
  * there is none (data-no-pages), and this says someone is signed out (data-way-in).
  */
 export function WayIn({ session }: { session: Session }) {
-  if (useUser(session)) return null;
+  if (useUser(session)) return <span data-signed-in hidden />;
   return (
     <div data-way-in className="order-last hidden gap-2 md:group-has-[[data-no-pages]]/app:flex">
       <NavLink to="/login" className={cn(buttonVariants({ variant: "outline" }))}>Log in</NavLink>
