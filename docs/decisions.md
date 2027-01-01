@@ -6,6 +6,7 @@ Newest first.
 
 | Date | Before | Now | Why |
 |---|---|---|---|
+| 2027-01-01 | Settings had a spacing choice: compact, normal or roomy | It is gone; the design system's own spacing is used | the owner's choice |
 | 2027-01-01 | The logo, search, the save status and "+" were in the sidebar, and the status also on the page | One header across the top holds them; the sidebar is only for finding your way | the owner found it odd that the app had no header |
 | 2027-01-01 | Every theme but pine had a bright sidebar | Those sidebars are deep and quiet | the owner found them too bright |
 | 2026-12-31 | The screens come right after the design system; the sign-in module has no place in the order | The sign-in module comes between them | the owner wants those changes before the screens |
