@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { Button } from "@zention/design";
-import { StageMenu, stageOf, type Stage } from "./stages.tsx";
+import { PagePicture } from "./covers.tsx";
+import { StageDisc, StageMenu, stageOf, type Stage } from "./stages.tsx";
 import { useChangeStage } from "./use-change-stage.ts";
 import { useIdeas } from "./use-ideas.ts";
 import { History, useMoves, WhyLine } from "./why-line.tsx";
@@ -28,18 +29,21 @@ export function IdeasPage() {
         const mine = ideas.filter((i) => stageOf(i.stage) === stage);
         return mine.length > 0 && (
           <section key={stage} aria-label={stage}>
-            <h2 className="flex gap-2 text-lg">{stage}<span className="text-muted-foreground">{mine.length}</span></h2>
+            <h2 className="flex items-baseline gap-2 text-lg">{stage}<span className="font-sans text-sm font-normal text-muted-foreground">{mine.length}</span></h2>
             <ul className="divide-y">
               {mine.map((idea) => (
-                <li key={idea.id} className="flex items-start gap-3 py-3">
+                <li key={idea.id} className="flex items-center gap-3 py-2">
                   <StageMenu discOnly stage={stage} label={`Stage of ${idea.text}. Change stage`} onChange={(next) => void changeStage(idea, next).then(() => setAsking({ id: idea.id, stage: next }))}>
                     <History ideaId={idea.id} />
                   </StageMenu>
                   <div className="min-w-0 flex-1">
-                    <Link to={`/notes/${idea.noteId}`} className="block rounded-md hover:bg-accent active:bg-accent pointer-coarse:min-h-11">
-                      <span className="block wrap-anywhere">{idea.text}</span>
+                    {/* The page it is on stands at the right, and under the words on a phone. */}
+                    <Link to={`/notes/${idea.noteId}`} className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 rounded-md hover:bg-accent active:bg-accent">
+                      <span className="min-w-0 flex-1 basis-60">
+                        <span className="block wrap-anywhere">{idea.text}</span>
                         <LatestLine line={moves.find((m) => m.ideaId === idea.id)?.line} />
-                      <span className="block truncate text-xs text-muted-foreground">{idea.pageTitle}</span>
+                      </span>
+                      <span className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground"><PagePicture page={idea.page} /><span className="truncate">{idea.pageTitle}</span></span>
                     </Link>
                     {asking?.id === idea.id && <WhyLine key={asking.stage} ideaId={idea.id} stage={asking.stage} onDone={() => setAsking(null)} />}
                   </div>
@@ -49,7 +53,7 @@ export function IdeasPage() {
           </section>
         );
       })}
-      {done > 0 && <Button variant="ghost" className="self-start" aria-expanded={showDone} onClick={() => setShowDone(!showDone)}>{showDone ? "Hide" : "Show"} {done} that {done === 1 ? "is" : "are"} done</Button>}
+      {done > 0 && <Button variant="ghost" className="self-start text-primary" aria-expanded={showDone} onClick={() => setShowDone(!showDone)}><StageDisc stage="Done" />{showDone ? "Hide" : "Show"} {done} that {done === 1 ? "is" : "are"} done</Button>}
     </article>
   );
 }

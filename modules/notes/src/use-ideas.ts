@@ -10,7 +10,7 @@ export function useIdeas() {
   const pages = pageTree(notes.rows);
   const ideas = rows.rows.flatMap((idea) => {
     const page = pages.get(idea.noteId ?? "");
-    return !idea.removed && idea.text && page && !pages.trashed(page) ? [{ ...idea, text: idea.text, noteId: page.id, pageTitle: page.title || "Untitled" }] : [];
+    return !idea.removed && idea.text && page && !pages.trashed(page) ? [{ ...idea, text: idea.text, noteId: page.id, pageTitle: page.title || "Untitled", page }] : [];
   });
   return { ideas, ready: notes.ready && rows.ready };
 }

@@ -1,6 +1,6 @@
 import { useCollection, useCore } from "@zention/core";
-import { Button, Cover, PageRow, PhoneBarNew } from "@zention/design";
-import { Lightbulb, Plus, Trash2 } from "lucide-react";
+import { Button, Cover, Disc, PageRow, PhoneBarNew } from "@zention/design";
+import { Plus, Trash2 } from "lucide-react";
 import { Link, NavLink, useNavigate } from "react-router";
 import { useIdeaBackfill } from "./idea-backfill.ts";
 import { useIdeas } from "./use-ideas.ts";
@@ -73,7 +73,7 @@ export function NotesSidebar() {
   return (
     <div className="flex flex-col gap-2">
       <ContinueWriting pages={rows} />
-      <PageRow link={<NavLink to="/notes/ideas" />} picture={<Lightbulb aria-hidden="true" />}>
+      <PageRow link={<NavLink to="/notes/ideas" />} picture={<Disc state="half" className="text-muted-foreground" />}>
         <span className="flex justify-between gap-2">Ideas{ideas > 0 && <span className="text-muted-foreground">{ideas}</span>}</span>
       </PageRow>
       {ready && none && <p className="px-2 text-muted-foreground">Your notes will appear here.</p>}
