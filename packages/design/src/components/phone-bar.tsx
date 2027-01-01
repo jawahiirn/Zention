@@ -6,6 +6,8 @@ import { Slot } from "radix-ui"
 /**
  * The bar at the bottom of a phone: the places you go, and the one thing you start. Not shown from
  * 768px, where the sidebar is. A screen under it leaves 98px free, plus the phone's safe area.
+ * Every place is the same size. The highlight behind the icon and the line under the word belong to
+ * the bar, so they slide to the place you go to: see "phone-bar" in styles.css.
  */
 function PhoneBar({ className, ...props }: React.ComponentProps<"nav">) {
   return (
@@ -29,9 +31,9 @@ function PhoneBarItem({ className, asChild = false, ...props }: React.ComponentP
     <Comp
       data-slot="phone-bar-item"
       className={cn(
-        "relative flex h-13 min-w-19 flex-col items-center justify-center rounded-full text-xs font-medium text-muted-foreground active:bg-accent hover:bg-accent [&>svg]:size-5",
-        "aria-[current=page]:bg-secondary aria-[current=page]:font-semibold aria-[current=page]:text-secondary-foreground",
-        "aria-[current=page]:after:absolute aria-[current=page]:after:bottom-0.5 aria-[current=page]:after:h-[3px] aria-[current=page]:after:w-6 aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-primary",
+        "relative flex h-13 w-18 shrink-0 cursor-pointer flex-col items-center gap-1.5 rounded-lg pt-1.5 text-xs/4 font-medium text-muted-foreground transition-colors duration-fill hover:text-foreground [&>svg]:size-5 [&>svg]:shrink-0",
+        "aria-[current=page]:text-secondary-foreground",
+        "[&>svg]:transition-transform [&>svg]:duration-fill [&>svg]:ease-settle aria-[current=page]:[&>svg]:scale-110 active:[&>svg]:scale-80",
         className
       )}
       {...props}
@@ -46,7 +48,7 @@ function PhoneBarNew({ className, ...props }: React.ComponentProps<"button">) {
       type="button"
       data-slot="phone-bar-new"
       aria-label="New page"
-      className={cn("grid size-13 shrink-0 cursor-pointer place-items-center rounded-full bg-primary text-primary-foreground hover:shade active:shade", className)}
+      className={cn("grid size-13 shrink-0 cursor-pointer place-items-center rounded-full bg-primary text-primary-foreground transition-transform duration-fill ease-settle hover:shade active:scale-92 active:shade", className)}
       {...props}
     >
       <PenLine className="size-5.5" aria-hidden="true" />

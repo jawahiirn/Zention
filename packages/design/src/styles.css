@@ -151,6 +151,8 @@
   --transition-duration-quick: 150ms;
   --transition-duration-fill: 200ms;
   --transition-duration-sheet: 250ms;
+  /* A little too far, then back: for something that arrives at its place. */
+  --ease-settle: cubic-bezier(0.3, 1.35, 0.5, 1);
 }
 /* The design's text sizes, under Tailwind's own names, so that components and class merging know them.
    xs: dates and hints, sm: rows and buttons, lg to 2xl: headings, 3xl and 4xl: page titles. */
@@ -179,6 +181,23 @@
   * { @apply border-border outline-ring/50; }
   body { @apply bg-background font-sans text-foreground; }
   h1, h2, h3 { @apply font-display; font-weight: 650; }
+}
+
+/* The phone bar's marks: a pill behind the icon and a line under the word. --at is the place you are in,
+   counted from 0. Each place is 18 units wide with 1 between them, after the bar's 1.5 of padding. */
+[data-slot="phone-bar"] {
+  &::before, &::after {
+    content: ""; position: absolute; left: calc(var(--spacing) * 1.5); border-radius: 9999px; pointer-events: none;
+    opacity: 0; translate: calc(var(--spacing) * (19 * var(--at, 0) + var(--inset)));
+    transition: translate 320ms var(--ease-settle), opacity var(--transition-duration-quick);
+  }
+  &::before { --inset: 2.5; top: calc(var(--spacing) * 2); width: calc(var(--spacing) * 13); height: calc(var(--spacing) * 7); background: var(--secondary); }
+  /* The line comes a moment later. */
+  &::after { --inset: 6.5; bottom: calc(var(--spacing) * 1.5); width: calc(var(--spacing) * 5); height: 3px; background: var(--primary); transition-duration: 400ms, var(--transition-duration-quick); }
+  &:has(> [aria-current="page"])::before, &:has(> [aria-current="page"])::after { opacity: 1; }
+  &:has(> :nth-child(2)[aria-current="page"]) { --at: 1; }
+  &:has(> :nth-child(3)[aria-current="page"]) { --at: 2; }
+  &:has(> :nth-child(4)[aria-current="page"]) { --at: 3; }
 }
 
 /* Keyboard focus: a line in background inside a line in foreground, so it shows on every colour.
