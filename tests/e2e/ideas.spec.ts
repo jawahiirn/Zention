@@ -23,6 +23,8 @@ test("an idea's stage can be chosen from a menu, forward or back", async ({ page
   await expect(stage).toHaveText("Done");
   await stage.click();
   await choose(page, "Shaping");
+  await expect(page.getByRole("group", { name: "Stage" }).getByRole("button", { name: "Shaping" })).toHaveAttribute("aria-pressed", "true");
+  await page.waitForTimeout(300); // the change reaches the disk a moment later
   await page.reload();
   await expect(stage).toHaveText("Shaping");
   await expect(page.getByLabel("Note text")).toContainText("Clay pots");
