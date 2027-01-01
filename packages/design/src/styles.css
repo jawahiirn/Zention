@@ -213,6 +213,23 @@
   [data-sheet] { width: 100vw; border-radius: 1.25rem 1.25rem 0 0; padding-bottom: calc(1rem + env(safe-area-inset-bottom)); box-shadow: 0 0 0 100vmax var(--color-overlay); }
 }
 
+/* The picture beside the log in form: a line is typed, an idea moves on, and the page is saved. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-loop="type"] { animation: zen-type 12s infinite; }
+  [data-loop="caret"] { animation: zen-caret 12s infinite; }
+  [data-loop="first-in"] { animation: zen-first-in 12s infinite; }
+  [data-loop="first-out"] { animation: zen-first-out 12s infinite; }
+  [data-loop="then-in"] { animation: zen-then-in 12s infinite; }
+  [data-loop="then-out"] { animation: zen-then-out 12s infinite; }
+  [data-paused] [data-loop] { animation-play-state: paused; }
+}
+@keyframes zen-type { 0%, 6% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(43); } 34%, 100% { clip-path: inset(0 0 0 0); } }
+@keyframes zen-caret { 0%, 6% { left: 0; animation-timing-function: steps(43); } 34%, 100% { left: 100%; } }
+@keyframes zen-first-in { 0%, 44% { opacity: 0; } 47%, 100% { opacity: 1; } }
+@keyframes zen-first-out { 0%, 44% { opacity: 1; } 47%, 100% { opacity: 0; } }
+@keyframes zen-then-in { 0%, 58% { opacity: 0; } 61%, 100% { opacity: 1; } }
+@keyframes zen-then-out { 0%, 58% { opacity: 1; } 61%, 100% { opacity: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

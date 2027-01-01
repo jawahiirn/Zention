@@ -35,7 +35,7 @@ export function SignIn({ session, clientId, isNew }: { session: Session; clientI
   }
 
   return (
-    <div className="grid min-h-11 place-items-center">
+    <div className="grid min-h-12 place-items-center">
       {/* Google's frame is made for a light page. Without this, dark mode paints a white box behind it. */}
       {step.at === "button" && <div ref={button} className="scheme-light" />}
       {step.at === "waiting" && <p role="alert">{step.slow ? "Starting the server. This can take a minute…" : "Signing in…"}</p>}
