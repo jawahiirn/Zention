@@ -15,7 +15,7 @@ export function LookSettings() {
       <Choice label="Light or dark" options={MODES} value={look.mode} onChange={(mode) => change({ mode })} />
       <fieldset className="grid gap-2">
         <legend className="pb-2 font-medium">Theme</legend>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div className="grid grid-cols-4 gap-2">
           {THEMES.map(({ id, name }) => (
             <button key={id} type="button" aria-pressed={look.theme === id} onClick={() => change({ theme: id })} className="cursor-pointer overflow-hidden rounded-lg border text-left text-sm font-medium aria-pressed:border-2 aria-pressed:border-primary">
               {/* A small picture of the app in that theme, whatever theme is on now. */}
@@ -41,8 +41,8 @@ export function LookSettings() {
 
 function Choice<T extends string>({ label, options, value, onChange }: { label: string; options: readonly { id: T; name: string }[]; value: T; onChange: (id: T) => void }) {
   return (
-    <div role="group" aria-label={label} className="flex flex-wrap items-center gap-2">
-      <span className="mr-auto font-medium">{label}</span>
+    <div role="group" aria-label={label} className="flex flex-wrap items-center gap-2 max-md:grid max-md:grid-cols-3">
+      <span className="mr-auto font-medium max-md:col-span-3">{label}</span>
       {options.map(({ id, name }) => (
         <Button key={id} variant="outline" size="sm" aria-pressed={value === id} className={cn(value === id && "border-2 border-primary")} onClick={() => onChange(id)}>{name}</Button>
       ))}

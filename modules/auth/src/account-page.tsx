@@ -21,7 +21,7 @@ export function AccountLink({ session }: { session: Session }) {
 export function AccountYou({ session }: { session: Session }) {
   const user = useUser(session);
   if (!user) return <div className="flex gap-2"><NavLink to="/login" className={cn(buttonVariants({ variant: "outline" }))}>Log in</NavLink><NavLink to="/signup" className={cn(buttonVariants())}>Sign up</NavLink></div>;
-  return <div className="grid gap-6"><SignedIn session={session} user={user} /><Devices key={user.id} session={session} /></div>;
+  return <><SignedIn session={session} user={user} /><div className="order-2"><Devices key={user.id} session={session} /></div></>;
 }
 
 export function AccountPage({ session }: { session: Session }) {

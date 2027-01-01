@@ -91,7 +91,8 @@ const You = () => (
     <div className="mx-auto grid max-w-xl gap-6 p-4 pb-28 sm:px-6">
       <h1 className="text-3xl">You</h1>
       <ModuleYouParts />
-      <div className="flex flex-col gap-1"><ModuleNavItems /></div>
+      {/* Between who is signed in and the list of devices. */}
+      <div className="order-1 flex flex-col gap-1 [&_[data-slot=page-row]]:after:pr-2 [&_[data-slot=page-row]]:after:text-muted-foreground [&_[data-slot=page-row]]:after:content-['›']"><ModuleNavItems /></div>
     </div>
   </div>
 );
