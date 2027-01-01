@@ -67,7 +67,7 @@ function Finder({ pages, onClose }: { pages: Page[]; onClose: () => void }) {
     <form className="flex min-h-0 flex-col" onSubmit={(e) => { e.preventDefault(); if (results[0]) go(results[0].id); }}>
       <div className="flex items-center gap-3 border-b px-4">
         <Glass className="size-4.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-        <Input autoFocus type="search" aria-label="Search for" placeholder="Search" className="h-14 rounded-none border-0 bg-transparent px-0 text-base shadow-none focus-visible:ring-0 focus-visible:outline-0 dark:bg-transparent" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <Input autoFocus data-writing type="search" aria-label="Search for" placeholder="Search" className="h-14 rounded-none border-0 bg-transparent px-0 text-base shadow-none focus-visible:ring-0 focus-visible:outline-0 dark:bg-transparent [&::-webkit-search-cancel-button]:hidden" value={query} onChange={(e) => setQuery(e.target.value)} />
       </div>
       {query.trim() && !results.length && <p className="p-4 text-muted-foreground" role="status">Nothing found.</p>}
       <ul className="max-h-96 overflow-y-auto p-2 empty:hidden" aria-label="Found">
