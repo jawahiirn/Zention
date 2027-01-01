@@ -19,7 +19,7 @@ const STARTERS = [
   ] },
   { name: "Collect ideas", about: "A page with a first idea", picture: (
     <Picture>
-      <rect x="-80" width="200" height="40" className="fill-cover-pine" />
+      <rect x="-80" width="200" height="40" className="fill-scene-rail" />
       <circle cx="20" cy="20" r="10" fill="none" strokeWidth="2.5" className="stroke-primary-foreground" />
       <path d="M20 20v-6a6 6 0 0 1 5.2 9z" className="fill-primary-foreground" />
     </Picture>
@@ -42,7 +42,7 @@ export function FirstVisit() {
   return (
     <div className="mx-auto grid max-w-[39.5rem]! gap-7 py-6 md:py-12">
       <Cover scene="balcony" growth={2} preserveAspectRatio="xMidYMax slice" className="h-32 w-full rounded-lg md:h-50" />
-      <div className="grid gap-3">
+      <div className="grid gap-2">
         <h1 className="text-3xl md:text-4xl">Start with one page</h1>
         <p className="text-[1.0625rem] leading-7 text-pretty text-muted-foreground"><span className="group-has-[[data-signed-in]]/app:hidden">You can write now, without an account or a connection.</span><span className="hidden group-has-[[data-signed-in]]/app:inline">You are signed in and can write without a connection.</span> Pages are kept in this browser, so clearing its data deletes them.</p>
       </div>
