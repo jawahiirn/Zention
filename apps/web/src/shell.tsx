@@ -1,6 +1,6 @@
 import { CoreProvider, ModuleBarActions, ModuleBarItems, ModuleHeaderActions, ModuleNavItems, ModulePage, ModuleRoute, ModuleSidebars, ModuleYouParts, useCore, useModules, useSyncStatus, type Core } from "@zention/core";
 import { Button, PhoneBar, PhoneBarItem, SaveStatus, buttonVariants, cn } from "@zention/design";
-import { List, User } from "lucide-react";
+import { ChevronLeft, List, User } from "lucide-react";
 import { useState } from "react";
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useParams } from "react-router";
 
@@ -28,14 +28,16 @@ function Workspace() {
   const [first, ...deeper] = pathname.split("/").filter(Boolean);
   const current = modules.find((m) => m.id === first);
   const onList = current !== undefined && !deeper.length;
-  // A phone has the header and the bar on the two places the bar goes between: the list, and "You".
-  const bar = onList || first === "you";
+  // A phone has the header on the two places the bar goes between: the list, and "You".
+  const top = onList || first === "you";
+  // The bar stays on a module's own screens too. Elsewhere, such as Settings, there is only the way back.
+  const bar = top || current !== undefined;
   // Between a phone and a desktop the sidebar is folded away. Going anywhere folds it again.
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
   return (
     <div className="flex h-dvh flex-col bg-sidebar">
-      <header data-slot="ground" className={cn("flex h-14 shrink-0 items-center gap-3 px-4", !bar && "max-md:hidden")}>
+      <header data-slot="ground" className={cn("flex h-14 shrink-0 items-center gap-3 px-4", !top && "max-md:hidden")}>
         <Button variant="ghost" size="sm" className="-ml-2 hidden md:max-lg:inline-flex" aria-expanded={open} onClick={() => setOpenOn(open ? null : pathname)}>Menu</Button>
         {/* As wide as the sidebar, so that what follows starts where the sheet does. */}
         <div className="flex items-center gap-2 pl-1 lg:w-[calc(var(--container-sidebar)-1.75rem)]">
@@ -51,14 +53,15 @@ function Workspace() {
       {open && <div className="fixed inset-x-0 top-14 bottom-0 z-20 hidden md:max-lg:block" aria-hidden="true" onClick={() => setOpenOn(null)} />}
       <main className={cn("flex min-h-0 flex-col md:flex-1 md:rounded-tl-xl md:bg-background", onList ? "max-md:order-first" : "flex-1 bg-background")}>
         {/* On a phone a page fills the screen, with the way back in the header's place. */}
-        {!bar && (
-          <div className="flex items-center gap-3 px-4 py-3 md:hidden">
-            <Link to={current ? `/${current.id}` : "/"} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "-ml-2")}>‹ {current?.title ?? "Back"}</Link>
-            <Status />
+        {!top && (
+          <div className="flex items-center gap-3 px-4 py-2 md:hidden">
+            <Link to={current ? `/${current.id}` : "/you"} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "-ml-2")}><ChevronLeft aria-hidden="true" />{current?.title ?? "You"}</Link>
+            {/* Room at the right for what the screen puts here, such as a page's menu. */}
+            <Status className="mr-12 ml-auto" />
           </div>
         )}
         {/* Still there under a phone's list, so that what a module shows over the screen stays. */}
-        <div className={cn("min-h-0 flex-1", onList && "max-md:h-0 max-md:flex-none max-md:overflow-hidden")}>
+        <div className={cn("min-h-0 flex-1", onList && "max-md:h-0 max-md:flex-none max-md:overflow-hidden", bar && !top && "max-md:*:pb-28")}>
           <Routes>
             {moduleRoutes(useCore(), false)}
             <Route path="/you" element={<You />} />
