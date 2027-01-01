@@ -39,7 +39,8 @@ The parts above were worked from 5 of the 31 drawings. The other 26 follow, agre
 - [x] Search (no "Edited …" line: a page does not keep when it was last edited)
 - [x] Ideas
 - [ ] Why an idea moved
-- [ ] Restoring a copy, log in, account and devices, signed in with no pages
+- [x] Restoring a copy (without the list of pages that are joined with the copy)
+- [ ] Log in, account and devices, signed in with no pages
 - [ ] Phone: page (light and dark), page menu, writing, search, ideas, why moved, settings, log in
 - [ ] The other coloured versions (burgundy, indigo, sunny) and the growing covers
 
