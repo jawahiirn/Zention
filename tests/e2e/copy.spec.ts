@@ -13,7 +13,7 @@ test("after the browser is emptied, the file brings every note back, once howeve
   // No server, or it would give the note back before the file does.
   await page.route(`${API}/**`, (route) => route.abort());
   await page.goto("/");
-  await page.getByRole("button", { name: "New note" }).click();
+  await page.getByRole("button", { name: "New page" }).click();
   await page.getByRole("textbox", { name: "Title" }).fill("Saved from the fire");
   await page.getByLabel("Note text").click();
   await page.keyboard.type("Words to bring back");
@@ -49,12 +49,12 @@ test("after the browser is emptied, the file brings every note back, once howeve
 
 test("one file holds every note: its row, deleted or not, and its text", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "New note" }).click();
+  await page.getByRole("button", { name: "New page" }).click();
   await page.getByRole("textbox", { name: "Title" }).fill("Kept in a copy");
   await page.getByLabel("Note text").click();
   await page.keyboard.type("Words worth keeping");
   const id = page.url().split("/").pop()!;
-  await page.getByRole("button", { name: "New note" }).click();
+  await page.getByRole("button", { name: "New page" }).click();
   await page.getByRole("textbox", { name: "Title" }).fill("Thrown away");
   await trash(page);
 

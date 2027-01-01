@@ -25,7 +25,7 @@ export function useNewNote() {
 /** On a phone the new note starts from the bar at the bottom. */
 export function NewNoteInBar() {
   const create = useNewNote();
-  return <PhoneBarNew aria-label="New note" onClick={() => void create()} />;
+  return <PhoneBarNew aria-label="New page" onClick={() => void create()} />;
 }
 
 /** Search, and at the end of the header, after the save status, the new note. */
@@ -34,7 +34,7 @@ export function NotesInHeader() {
   return (
     <>
       <Search pages={useCollection<Note>("items").rows} />
-      <Button className="order-last max-md:hidden" onClick={() => void create()}><Plus aria-hidden="true" />New note</Button>
+      <Button className="order-last max-md:hidden" onClick={() => void create()}><Plus aria-hidden="true" />New page</Button>
     </>
   );
 }
@@ -76,7 +76,7 @@ export function NotesSidebar() {
       <PageRow link={<NavLink to="/notes/ideas" />} picture={<Disc state="half" className="text-muted-foreground" />}>
         <span className="flex justify-between gap-2">Ideas{ideas > 0 && <span className="text-muted-foreground">{ideas}</span>}</span>
       </PageRow>
-      {ready && none && <p className="px-2 text-muted-foreground">Your notes will appear here.</p>}
+      {ready && none && <p className="px-2 text-muted-foreground">Your pages will appear here.</p>}
       <Favourites pages={rows} />
       {!none && (
         <section aria-label="Pages">

@@ -6,7 +6,7 @@ test.use({ baseURL: DEVICE_ONLY });
 
 async function newPage(page: Page, title: string) {
   const before = page.url();
-  await page.getByRole("button", { name: "New note" }).click();
+  await page.getByRole("button", { name: "New page" }).click();
   await page.waitForURL((url) => url.href !== before);
   await expect(page.getByRole("textbox", { name: "Title" })).toHaveValue("");
   await page.getByRole("textbox", { name: "Title" }).fill(title);

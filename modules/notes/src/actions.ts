@@ -3,7 +3,7 @@ import { z } from "zod";
 
 export const createNote = defineAction({
   name: "notes.create",
-  description: "Create a note with a title",
+  description: "Create a page with a title",
   access: "write",
   input: z.object({ title: z.string().max(200).default(""), parentId: z.string().optional() }),
   async run({ collection }, { title, parentId }) {

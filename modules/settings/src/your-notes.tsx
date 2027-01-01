@@ -38,7 +38,7 @@ export function YourNotes() {
     <section className="grid justify-items-start gap-3" aria-labelledby="your-notes">
       <h2 id="your-notes" className="text-lg">Your notes</h2>
       {pages !== null && <p>{pages === 1 ? "1 page" : `${pages} pages`} on this device.</p>}
-      <p className="text-muted-foreground">Save every note in one file that you keep. The file is not encrypted: anyone who has it can read your notes.</p>
+      <p className="text-muted-foreground">Save every page in one file that you keep. The file is not encrypted: anyone who has it can read your notes.</p>
       <Button onClick={() => void save()}>Save a copy</Button>
       <OpenCopy />
       <p className="text-sm text-muted-foreground">{last ? `Last copy saved ${new Date(last).toLocaleString()}` : "You have not saved a copy yet."}</p>

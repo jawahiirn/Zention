@@ -19,7 +19,7 @@ test("without a server, notes are kept on the device and nothing else is contact
 
   await page.goto("/");
   await expect(page.getByRole("status")).toHaveText("Saved on this device only");
-  await page.getByRole("button", { name: "New note" }).click();
+  await page.getByRole("button", { name: "New page" }).click();
   await page.getByRole("textbox", { name: "Title" }).fill("Kept here");
   const text = page.getByLabel("Note text");
   await text.click();
@@ -54,8 +54,8 @@ test.describe("on a touch screen", () => {
       }
     };
     // The list: the new note starts from the bar at the bottom. The note then fills the screen.
-    await tall("New note");
-    await page.getByRole("button", { name: "New note" }).tap();
+    await tall("New page");
+    await page.getByRole("button", { name: "New page" }).tap();
     await page.getByRole("button", { name: "Idea" }).tap();
     await tall("Page menu", "Idea", /^Stage:/);
     await page.getByRole("link", { name: "‹ Pages" }).tap();
@@ -67,7 +67,7 @@ test("between a phone and a desktop the sidebar is folded away, and opens over t
   await page.setViewportSize({ width: 900, height: 800 });
   await page.goto("/");
   // The header stays, whatever the sidebar does.
-  await expect(page.getByRole("button", { name: "New note" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "New page" })).toBeVisible();
   const trash = page.getByRole("link", { name: "Trash" });
   await expect(trash).toBeHidden();
   await page.getByRole("button", { name: "Menu" }).click();
@@ -78,7 +78,7 @@ test("between a phone and a desktop the sidebar is folded away, and opens over t
 
 test("Settings saves a copy of the notes as a file, and says when", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "New note" }).click();
+  await page.getByRole("button", { name: "New page" }).click();
   await page.getByRole("textbox", { name: "Title" }).fill("In the file");
   await page.getByRole("link", { name: "Settings" }).click();
   await expect(page.getByText("You have not saved a copy yet.")).toBeVisible();
@@ -106,7 +106,7 @@ test("Open a copy lists what would come back, and refuses another file", async (
 
 test("a deleted note can be brought back with Undo", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "New note" }).click();
+  await page.getByRole("button", { name: "New page" }).click();
   await page.getByRole("textbox", { name: "Title" }).fill("Brought back");
   await trash(page);
   await expect(page.getByRole("link", { name: "Brought back" })).toHaveCount(0);

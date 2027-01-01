@@ -31,7 +31,7 @@ const text = (page: Page) => page.getByLabel("Note text");
 const start = async (page: Page) => { await page.goto("/notes"); await expect(status(page)).toHaveText("All changes synced"); };
 async function newNote(page: Page, name: string) {
   const before = page.url();
-  await page.getByRole("button", { name: "New note" }).click();
+  await page.getByRole("button", { name: "New page" }).click();
   await expect.poll(() => page.url()).not.toBe(before);
   await title(page).fill(name);
 }
@@ -260,7 +260,7 @@ test("the notes module runs with only the core", async ({ page }) => {
 
 test("a theme colour reaches the shared components", async ({ page }) => {
   await start(page);
-  const button = page.getByRole("button", { name: "New note" });
+  const button = page.getByRole("button", { name: "New page" });
   await page.emulateMedia({ colorScheme: "light" });
   await page.evaluate(() => document.documentElement.style.setProperty("--zen-primary", "rgb(120, 40, 160)"));
   await expect(button).toHaveCSS("background-color", "rgb(120, 40, 160)");

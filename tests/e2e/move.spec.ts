@@ -9,7 +9,7 @@ test.use({ baseURL: NOTES });
 
 test("notes written before signing in move into the workspace once, ready to be sent", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "New note" }).click();
+  await page.getByRole("button", { name: "New page" }).click();
   await page.getByRole("textbox", { name: "Title" }).fill("From before");
   await page.getByLabel("Note text").click();
   await page.keyboard.type("Written signed out");

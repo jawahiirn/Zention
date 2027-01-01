@@ -34,7 +34,7 @@ The parts above were worked from 5 of the 31 drawings. The other 26 follow, agre
 - [x] Writing page: star and page menu along the top of the sheet; the save status has moved to the header (no "Share" until public sharing is built)
 - [x] Writing page: where the page is ("Pages / Balcony garden"), at the left of that row
 - [x] Writing page: sidebar rows (the arrow at the end of a row, Account)
-- [ ] The app says both "page" and "note". Say "page" everywhere, as the drawings do
+- [x] The app says "page", as the drawings do ("Your notes" stays where they draw it)
 - [x] Page menu and the "Undo" message ("Change icon" is added to the drawn menu)
 - [x] Search (no "Edited …" line: a page does not keep when it was last edited)
 - [x] Ideas

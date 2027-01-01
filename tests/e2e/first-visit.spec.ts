@@ -17,7 +17,7 @@ test.describe("on a phone", () => {
 
   test("the bar goes to Pages, Search and You, and the list offers the last page again", async ({ page }) => {
     await page.goto("/notes");
-    await page.getByRole("button", { name: "New note" }).click();
+    await page.getByRole("button", { name: "New page" }).click();
     await page.getByRole("textbox", { name: "Title" }).fill("Balcony");
     await page.getByRole("link", { name: "‹ Pages" }).click();
     await expect(page.getByRole("link", { name: /Continue writing/ })).toContainText("Balcony");
@@ -44,7 +44,7 @@ test("a theme and dark are chosen in Settings and stay after reloading", async (
 
 test("a page's icon is chosen from its menu and shown in the list", async ({ page }) => {
   await page.goto("/notes");
-  await page.getByRole("button", { name: "New note" }).click();
+  await page.getByRole("button", { name: "New page" }).click();
   await page.getByRole("button", { name: "Page menu" }).click();
   await page.getByRole("menuitem", { name: "Change icon" }).click();
   await page.getByRole("button", { name: "Seed packet" }).click();

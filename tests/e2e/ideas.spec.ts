@@ -4,7 +4,7 @@ import { DEVICE_ONLY } from "./ports";
 test.use({ baseURL: DEVICE_ONLY });
 
 async function newIdea(page: Page, title: string, words: string) {
-  await page.getByRole("button", { name: "New note" }).click();
+  await page.getByRole("button", { name: "New page" }).click();
   await page.getByRole("textbox", { name: "Title" }).fill(title);
   await page.getByRole("button", { name: "Idea", exact: true }).click();
   // The cursor reaches the new block a moment after it shows.

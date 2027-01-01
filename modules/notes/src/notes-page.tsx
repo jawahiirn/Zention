@@ -45,7 +45,7 @@ export function NotesPage() {
 function Nothing() {
   const { rows, ready } = useCollection<Note>("items");
   if (!ready) return null;
-  return pageTree(rows).inside(null).length ? <p className="text-muted-foreground">Open a note, or start a new one.</p> : <FirstVisit />;
+  return pageTree(rows).inside(null).length ? <p className="text-muted-foreground">Open a page, or start a new one.</p> : <FirstVisit />;
 }
 
 function NotePage({ onDelete }: { onDelete: (id: string) => void }) {
@@ -60,7 +60,7 @@ function NotePage({ onDelete }: { onDelete: (id: string) => void }) {
   const [picking, setPicking] = useState(false);
   useEffect(() => localStorage.setItem(LAST_PAGE, id), [id]);
   if (!ready) return null;
-  if (!note) return <p className="text-muted-foreground">This note is not on this device.</p>;
+  if (!note) return <p className="text-muted-foreground">This page is not on this device.</p>;
   if (pageTree(rows).trashed(note)) return <p className="text-muted-foreground">This page is in the trash.</p>;
   const scene = coverOf(note);
   const growth = growthOf(ideas.filter((i) => i.noteId === id).map((i) => i.stage));
