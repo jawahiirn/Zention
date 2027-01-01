@@ -249,7 +249,8 @@ test("the notes module runs with only the core", async ({ page }) => {
   await page.keyboard.type("A quote");
   await expect(text(page).locator("h2")).toHaveText("A heading");
   await expect(text(page).locator("blockquote")).toHaveText("A quote");
-  await expect(page.getByRole("navigation")).toHaveCount(0);
+  // No shell around it: the only way about is the page's own.
+  await expect(page.getByRole("navigation")).toHaveAccessibleName("Where this page is");
   await page.waitForTimeout(300); // text reaches the disk a moment after each key
   await page.reload();
   await expect(title(page)).toHaveValue("Alone");

@@ -35,7 +35,7 @@ test("a page inside another folds with it, and goes to the trash and back with i
   await page.getByRole("button", { name: "Show pages inside Garden" }).click();
   await expect(child).toBeVisible();
 
-  await page.getByRole("link", { name: "Garden" }).click();
+  await page.getByRole("region", { name: "Pages" }).getByRole("link", { name: "Garden" }).click();
   await trash(page);
   await expect(child).toHaveCount(0);
   await page.getByRole("button", { name: "Undo" }).click();
