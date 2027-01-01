@@ -18,7 +18,7 @@ export function StageMenu({ stage, onChange, label, children }: { stage: Stage; 
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="shrink-0" aria-label={label}><StageDisc stage={stage} /></Button>
+        <Button variant="ghost" size="icon" className="shrink-0 [&_[data-slot=disc]]:size-5.5" aria-label={label}><StageDisc stage={stage} /></Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" aria-label="Stage" onCloseAutoFocus={(e) => { if (changed.current) e.preventDefault(); changed.current = false; }}>
         <DropdownMenuRadioGroup value={stage} onValueChange={(next) => { if (next !== stage) { changed.current = true; onChange(stageOf(next)); } }}>

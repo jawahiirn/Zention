@@ -13,8 +13,8 @@ export function TrashPage() {
   const gone = rows.filter((n) => n.deleted).sort((a, b) => Number(b.createdAt) - Number(a.createdAt));
 
   return (
-    <article className="flex flex-col gap-4">
-      <h1 className="text-3xl font-bold md:text-4xl">Trash</h1>
+    <article className="flex max-w-[39.5rem]! flex-col gap-4 md:pt-14">
+      <h1 className="text-3xl font-bold md:text-2xl">Trash</h1>
       {!gone.length && <p className="text-muted-foreground">The trash is empty.</p>}
       <ul className="divide-y">
         {gone.map((note) => (

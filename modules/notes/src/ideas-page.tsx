@@ -25,8 +25,8 @@ export function IdeasPage() {
   const done = ideas.filter((i) => stageOf(i.stage) === "Done").length;
 
   return (
-    <article className="flex flex-col gap-6">
-      <h1 className="text-3xl font-bold md:text-4xl">Ideas</h1>
+    <article className="flex max-w-[39.5rem]! flex-col gap-6 md:gap-7 md:pt-14">
+      <h1 className="text-3xl font-bold md:text-2xl">Ideas</h1>
       {!ideas.length && <p className="text-muted-foreground">Add an idea block to a page, and it is listed here.</p>}
       <div role="group" aria-label="Show stage" className="grid grid-cols-4 gap-2 md:hidden">
         {STAGES.map((s) => (
@@ -39,7 +39,7 @@ export function IdeasPage() {
         return mine.length > 0 && (
           <section key={stage} aria-label={stage} className={cn(stage !== shown && "max-md:hidden")}>
             <h2 className="flex items-baseline gap-2 text-lg max-md:sr-only">{stage}<span className="font-sans text-sm font-normal text-muted-foreground">{mine.length}</span></h2>
-            <ul className="divide-y">
+            <ul className="[&>li]:border-b">
               {mine.map((idea) => (
                 <li key={idea.id} className="flex items-center gap-3 py-2">
                   <StageMenu stage={stage} label={`Stage of ${idea.text}. Change stage`} onChange={(next) => void changeStage(idea, next).then(() => { setTab(next); setAsking({ id: idea.id, stage: next }); })}>

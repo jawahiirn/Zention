@@ -65,9 +65,9 @@ function Finder({ pages, onClose }: { pages: Page[]; onClose: () => void }) {
   const go = (id: string) => { onClose(); navigate(`/notes/${id}`); };
   return (
     <form className="flex min-h-0 min-w-0 flex-col" onSubmit={(e) => { e.preventDefault(); if (results[0]) go(results[0].id); }}>
-      <div className="flex items-center gap-3 border-b px-4 max-md:m-4 max-md:mb-2 max-md:rounded-lg max-md:border max-md:pr-1">
+      <div className="flex items-center gap-3.5 border-b px-4 max-md:m-4 max-md:mb-2 max-md:rounded-lg max-md:border max-md:pr-1">
         <Glass className="size-4.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-        <Input autoFocus data-writing type="search" aria-label="Search for" placeholder="Search" className="h-14 rounded-none border-0 bg-transparent px-0 text-base shadow-none focus-visible:ring-0 focus-visible:outline-0 dark:bg-transparent [&::-webkit-search-cancel-button]:hidden" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <Input autoFocus data-writing type="search" aria-label="Search for" placeholder="Search" className="h-15 rounded-none border-0 bg-transparent px-0 text-base shadow-none focus-visible:ring-0 focus-visible:outline-0 dark:bg-transparent [&::-webkit-search-cancel-button]:hidden" value={query} onChange={(e) => setQuery(e.target.value)} />
         <DialogClose asChild><Button type="button" variant="ghost" size="icon" className="md:hidden" aria-label="Close search"><X aria-hidden="true" /></Button></DialogClose>
       </div>
       {results.length > 0 && <p className="px-4 text-xs text-muted-foreground md:hidden">{results.length} {results.length === 1 ? "page" : "pages"} on this device</p>}
@@ -78,7 +78,7 @@ function Finder({ pages, onClose }: { pages: Page[]; onClose: () => void }) {
           const parent = page.parentId ? tree.get(page.parentId) : undefined;
           return (
             <li key={id}>
-              <PageRow className={cn("h-auto items-start py-2 pointer-coarse:h-auto", i === 0 && "md:bg-secondary md:shadow-[inset_3px_0_0_var(--primary)]")} link={<button type="button" onClick={() => go(id)} />} picture={<PagePicture page={page} />}>
+              <PageRow className={cn("h-auto items-start py-3 pointer-coarse:h-auto [&_[data-slot=page-icon]]:size-8", i === 0 && "md:bg-secondary md:shadow-[inset_3px_0_0_var(--primary)]")} link={<button type="button" onClick={() => go(id)} />} picture={<PagePicture page={page} />}>
                 <span className="block truncate">{page.title || "Untitled"}</span>
                 <span className="block truncate font-normal max-md:line-clamp-2 max-md:whitespace-normal"><Marked text={snippet} word={query.trim()} /></span>
                 {parent && <span className="block truncate text-xs font-normal text-muted-foreground">In {parent.title || "Untitled"}</span>}
