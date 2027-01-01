@@ -15,7 +15,6 @@ export const THEMES = [
   { id: "bubblegum", name: "Bubblegum" }, { id: "ocean", name: "Ocean" }, { id: "grape", name: "Grape" }, { id: "sunny", name: "Sunny" },
 ] as const;
 export const FONTS = [{ id: "instrument", name: "Instrument" }, { id: "serif", name: "Serif" }, { id: "mono", name: "Mono" }] as const;
-export const SPACINGS = [{ id: "compact", name: "Compact" }, { id: "normal", name: "Normal" }, { id: "roomy", name: "Roomy" }] as const;
 export const MODES = [{ id: "light", name: "Light" }, { id: "dark", name: "Dark" }, { id: "device", name: "Device" }] as const;
 
 /** How someone likes the app to look. Kept on this device only. `own` is the colour of a theme of their own. */
@@ -23,14 +22,12 @@ export type Look = {
   theme: (typeof THEMES)[number]["id"] | "own";
   mode: (typeof MODES)[number]["id"];
   font: (typeof FONTS)[number]["id"];
-  spacing: (typeof SPACINGS)[number]["id"];
   own?: string;
 };
 
 const LOOK = "zention:look";
-const PLAIN: Look = { theme: "pine", mode: "device", font: "instrument", spacing: "normal" };
+const PLAIN: Look = { theme: "pine", mode: "device", font: "instrument" };
 const READING = { instrument: undefined, serif: 'ui-serif, Georgia, "Times New Roman", serif', mono: 'ui-monospace, "Cascadia Code", Menlo, monospace' };
-const DENSITY = { compact: "0.9", normal: undefined, roomy: "1.12" };
 
 export function loadLook(): Look {
   try { return { ...PLAIN, ...JSON.parse(localStorage.getItem(LOOK) ?? "{}") }; } catch { return PLAIN; }
@@ -40,7 +37,7 @@ export function applyLook(look: Look, root: HTMLElement = document.documentEleme
   // Pine is what the app looks like with no theme named.
   if (look.theme === "pine" || look.theme === "own") delete root.dataset.theme; else root.dataset.theme = look.theme;
   if (look.mode === "device") delete root.dataset.mode; else root.dataset.mode = look.mode;
-  applyTheme({ primary: look.theme === "own" ? look.own : undefined, "reading-font": READING[look.font], density: DENSITY[look.spacing] }, root);
+  applyTheme({ primary: look.theme === "own" ? look.own : undefined, "reading-font": READING[look.font] }, root);
 }
 
 export function saveLook(look: Look) {

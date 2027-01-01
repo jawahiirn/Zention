@@ -26,7 +26,7 @@ The owner agreed on 2027-01-01, themes and page icons included. It comes before 
 - [x] First visit: "Start with one page", with starters
 - [x] Phone: the bar with Pages, Search and You, the "You" screen, and "Continue writing"
 - [x] The eight colour themes of the drawings
-- [x] Settings: light or dark, theme and your own colour, writing font, spacing, and how many pages there are
+- [x] Settings: light or dark, theme and your own colour, writing font (spacing was taken out: the design system's own is used), and how many pages there are
 - [x] A drawn icon for a page, chosen from its menu
 
 The parts above were worked from 5 of the 31 drawings. The other 26 follow, agreed on 2027-01-01, in this order. Editor parts (highlights, to-do lists, the "/" menu) stay for later.

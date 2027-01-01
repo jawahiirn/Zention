@@ -1,4 +1,4 @@
-import { Button, FONTS, MODES, SPACINGS, OWN_COLOUR, THEMES, cn, loadLook, saveLook, type Look } from "@zention/design";
+import { Button, FONTS, MODES, OWN_COLOUR, THEMES, cn, loadLook, saveLook, type Look } from "@zention/design";
 import { useState } from "react";
 
 /** How the app looks on this device. */
@@ -35,7 +35,6 @@ export function LookSettings() {
         </label>
       </fieldset>
       <Choice label="Writing font" options={FONTS} value={look.font} onChange={(font) => change({ font })} />
-      <Choice label="Spacing" options={SPACINGS} value={look.spacing} onChange={(spacing) => change({ spacing })} />
     </section>
   );
 }
