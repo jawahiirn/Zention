@@ -34,7 +34,8 @@ export function NotesInHeader() {
   const { rows, ready } = useCollection<Note>("items");
   return (
     <>
-      {ready && !pageTree(rows).inside(null).length && <span data-no-pages hidden />}
+      {/* Not even one in the trash: someone who binned everything still needs the way to it. */}
+      {ready && !rows.some((r) => r.createdAt) && <span data-no-pages hidden />}
       <Search pages={rows} />
       <Button className="order-last group-has-[[data-no-pages]]/app:group-has-[[data-way-in]]/app:hidden max-md:hidden" onClick={() => void create()}><Plus aria-hidden="true" />New page</Button>
     </>
