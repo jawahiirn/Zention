@@ -19,7 +19,7 @@ test.describe("on a phone", () => {
     await page.goto("/notes");
     await page.getByRole("button", { name: "New page" }).click();
     await page.getByRole("textbox", { name: "Title" }).fill("Balcony");
-    await page.getByRole("link", { name: "‹ Pages" }).click();
+    await page.getByRole("main").getByRole("link", { name: "Pages" }).click();
     await expect(page.getByRole("link", { name: /Continue writing/ })).toContainText("Balcony");
     await page.getByRole("button", { name: "Search", exact: true }).click();
     await expect(page.getByRole("searchbox", { name: "Search for" })).toBeVisible();
