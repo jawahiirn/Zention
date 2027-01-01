@@ -36,7 +36,7 @@ function Workspace() {
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
   return (
-    <div className="flex h-dvh flex-col bg-sidebar">
+    <div className="group/app flex h-dvh flex-col bg-sidebar">
       <header data-slot="ground" className={cn("flex h-14 shrink-0 items-center gap-4 px-4", !top && "max-md:hidden")}>
         <Button variant="ghost" size="sm" className="-ml-2 hidden md:max-lg:inline-flex" aria-expanded={open} onClick={() => setOpenOn(open ? null : pathname)}>Menu</Button>
         {/* As wide as the sidebar, so that what follows starts where the sheet does. */}
@@ -120,7 +120,7 @@ function Sidebar({ modules, className }: { modules: ReturnType<typeof useTabs>; 
         </div>
       )}
       <ModuleSidebars />
-      <div className="mt-auto flex flex-col gap-0.5 max-md:hidden"><ModuleNavItems /></div>
+      <div className="mt-auto flex flex-col gap-0.5 group-has-[[data-no-pages]]/app:group-has-[[data-way-in]]/app:hidden max-md:hidden"><ModuleNavItems /></div>
     </nav>
   );
 }

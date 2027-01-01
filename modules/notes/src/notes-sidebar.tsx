@@ -31,10 +31,12 @@ export function NewNoteInBar() {
 /** Search, and at the end of the header, after the save status, the new note. */
 export function NotesInHeader() {
   const create = useNewNote();
+  const { rows, ready } = useCollection<Note>("items");
   return (
     <>
-      <Search pages={useCollection<Note>("items").rows} />
-      <Button className="order-last max-md:hidden" onClick={() => void create()}><Plus aria-hidden="true" />New page</Button>
+      {ready && !pageTree(rows).inside(null).length && <span data-no-pages hidden />}
+      <Search pages={rows} />
+      <Button className="order-last group-has-[[data-no-pages]]/app:group-has-[[data-way-in]]/app:hidden max-md:hidden" onClick={() => void create()}><Plus aria-hidden="true" />New page</Button>
     </>
   );
 }
@@ -73,15 +75,16 @@ export function NotesSidebar() {
   return (
     <div className="flex flex-col gap-5">
       <ContinueWriting pages={rows} />
-      <PageRow link={<NavLink to="/notes/ideas" />} picture={<Disc state="half" className="text-muted-foreground" />}>
-        <span className="flex justify-between gap-2">Ideas{ideas > 0 && <span className="text-muted-foreground">{ideas}</span>}</span>
-      </PageRow>
-      {ready && none && <p className="px-2 text-muted-foreground">Your pages will appear here.</p>}
-      <Favourites pages={rows} />
       {!none && (
+        <PageRow link={<NavLink to="/notes/ideas" />} picture={<Disc state="half" className="text-muted-foreground" />}>
+          <span className="flex justify-between gap-2">Ideas{ideas > 0 && <span className="text-muted-foreground">{ideas}</span>}</span>
+        </PageRow>
+      )}
+      <Favourites pages={rows} />
+      {ready && (
         <section aria-label="Pages">
           <h2 className="px-2 pb-1 font-sans text-xs font-normal text-muted-foreground max-md:sr-only">Pages</h2>
-          <PageList pages={rows} />
+          {none ? <p className="px-2 text-muted-foreground">Your pages will appear here.</p> : <PageList pages={rows} />}
         </section>
       )}
     </div>

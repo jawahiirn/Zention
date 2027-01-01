@@ -9,12 +9,24 @@ export type AuthSetup = { session: Session; clientId: string };
 
 export const useUser = (session: Session) => useSyncExternalStore(session.subscribe, session.user);
 
-export function AccountLink({ session }: { session: Session }) {
-  const user = useUser(session);
+export function AccountLink() {
   // The "You" screen says all of this itself.
   if (useLocation().pathname === "/you") return null;
-  if (user) return <PageRow link={<NavLink to="/account" />} picture={<Person aria-hidden="true" />}>Account</PageRow>;
-  return <div className="flex gap-2"><NavLink to="/login" className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}>Log in</NavLink><NavLink to="/signup" className={cn(buttonVariants({ size: "sm" }))}>Sign up</NavLink></div>;
+  return <PageRow link={<NavLink to="/account" />} picture={<Person aria-hidden="true" />}>Account</PageRow>;
+}
+
+/**
+ * The way in, at the end of the header, on a wide screen before the first page. The notes say when
+ * there is none (data-no-pages), and this says someone is signed out (data-way-in).
+ */
+export function WayIn({ session }: { session: Session }) {
+  if (useUser(session)) return null;
+  return (
+    <div data-way-in className="order-last hidden gap-2 md:group-has-[[data-no-pages]]/app:flex">
+      <NavLink to="/login" className={cn(buttonVariants({ variant: "outline" }))}>Log in</NavLink>
+      <NavLink to="/signup" className={cn(buttonVariants())}>Sign up</NavLink>
+    </div>
+  );
 }
 
 /** Who is signed in and where, or the way in. */
