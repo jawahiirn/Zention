@@ -51,11 +51,11 @@ export function WhyLine({ ideaId, stage, onDone }: { ideaId: string; stage: Stag
   return (
     <form className="mt-3 font-sans" contentEditable={false} onSubmit={(e) => { e.preventDefault(); save(); }} onKeyDown={(e) => { if (e.key === "Escape") onDone(); }}>
       <label htmlFor={field} className="mb-1 block text-sm font-medium">What changed?</label>
-      <div className="flex gap-2">
-        <Input id={field} autoFocus data-why className="h-10 text-base focus-visible:border-primary focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-primary" maxLength={200} value={line} onChange={(e) => setLine(e.target.value)} />
-        <Button type="submit" variant="outline" className="pointer-fine:sr-only">Save</Button>
+      <div className="flex gap-2 max-md:flex-col">
+        <Input id={field} autoFocus data-why className="h-10 text-base focus-visible:border-primary focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:shadow-none! focus-visible:outline-primary!" maxLength={200} value={line} onChange={(e) => setLine(e.target.value)} />
+        <Button type="submit" className="pointer-fine:sr-only">Save</Button>
       </div>
-      <p className="mt-1 text-xs text-muted-foreground">Enter to save. Esc to skip, the stage is kept.</p>
+      <p className="mt-1 text-xs text-muted-foreground pointer-coarse:hidden">Enter to save. Esc to skip, the stage is kept.</p>
     </form>
   );
 }

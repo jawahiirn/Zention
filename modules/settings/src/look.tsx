@@ -18,23 +18,24 @@ export function LookSettings() {
         <legend className="pb-2 font-medium">Theme</legend>
         <div className="grid grid-cols-4 gap-x-3 gap-y-4">
           {THEMES.map(({ id, name }) => (
-            <button key={id} type="button" aria-pressed={look.theme === id} onClick={() => change({ theme: id })} className="cursor-pointer overflow-hidden rounded-lg bg-background text-left text-sm font-medium ring-1 ring-border aria-pressed:ring-2 aria-pressed:ring-primary">
+            <button key={id} type="button" aria-pressed={look.theme === id} onClick={() => change({ theme: id })} className="cursor-pointer overflow-hidden rounded-lg bg-background text-left text-sm font-medium ring-1 ring-border aria-pressed:ring-2 aria-pressed:ring-primary max-md:bg-transparent max-md:ring-0">
               {/* A small picture of the app in that theme, whatever theme is on now. */}
-              <svg data-theme={id} viewBox="0 0 148 72" preserveAspectRatio="xMinYMin slice" aria-hidden="true" className="block h-18 w-full">
-                <rect width="148" height="72" className="fill-sidebar" />
-                <rect x="8" y="10" width="28" height="5" rx="2.5" className="fill-primary" />
-                <path d="M8 24h20M8 33h24" strokeWidth="4" strokeLinecap="round" className="stroke-muted-foreground" />
-                <path d="M46 72V16a8 8 0 0 1 8-8h94v64z" className="fill-background" />
-                <rect x="58" y="19" width="52" height="7" rx="3" className="fill-foreground" />
-                <rect x="58" y="33" width="74" height="4" rx="2" className="fill-border" />
-                <rect x="58" y="48" width="36" height="13" rx="4" className="fill-primary" />
+              <svg data-theme={id} aria-hidden="true" className="block h-18 w-full max-md:rounded-lg">
+                {/* Across in shares of the width, as a phone's picture is half as wide. */}
+                <rect width="100%" height="100%" className="fill-sidebar" />
+                <rect x="8" y="10" width="16" height="5" rx="2.5" className="fill-primary" />
+                <path d="M8 24h12M8 33h14" strokeWidth="4" strokeLinecap="round" className="stroke-muted-foreground" />
+                <rect x="33%" y="8" width="75%" height="100%" rx="8" className="fill-background" />
+                <rect x="43%" y="19" width="40%" height="7" rx="3" className="fill-foreground" />
+                <rect x="43%" y="33" width="50%" height="4" rx="2" className="fill-border" />
+                <rect x="43%" y="48" width="30%" height="13" rx="4" className="fill-primary" />
               </svg>
-              <span className="block px-2.5 py-2">{name}</span>
+              <span className="block px-2.5 py-2 max-md:px-1.5">{name}</span>
             </button>
           ))}
         </div>
         {/* The browser's own colour picker, behind a button that says what it is for. */}
-        <label className={cn(buttonVariants({ variant: "outline" }), "mt-2 cursor-pointer justify-self-start focus-within:outline-2", look.theme === "own" && "border-2 border-primary")}>
+        <label className={cn(buttonVariants({ variant: "outline" }), "mt-2 cursor-pointer justify-self-start focus-within:outline-2 max-md:justify-self-center max-md:border-0 max-md:bg-transparent max-md:shadow-none", look.theme === "own" && "border-2 border-primary")}>
           <Plus aria-hidden="true" />
           <input type="color" value={look.own ?? OWN_COLOUR} onChange={(e) => change({ theme: "own", own: e.target.value })} className="sr-only" />
           Make your own{look.theme === "own" && " (on)"}

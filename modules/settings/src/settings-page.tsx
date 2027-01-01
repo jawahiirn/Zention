@@ -8,7 +8,7 @@ export const SettingsLink = () => <PageRow link={<NavLink to="/settings" />} pic
 
 export const SettingsPage = () => (
   <div className="h-full overflow-auto">
-    <div className="mx-auto grid max-w-[42.5rem] gap-8 p-4 pb-28 sm:px-6 md:gap-9 md:pt-8 md:pb-8">
+    <div className="mx-auto grid max-w-[42.5rem] gap-8 p-4 pb-28 max-md:pt-1 sm:px-6 md:gap-9 md:pt-8 md:pb-8">
       <h1 className="text-3xl md:text-2xl">Settings</h1>
       <LookSettings />
       <YourNotes />

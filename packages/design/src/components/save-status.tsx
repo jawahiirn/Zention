@@ -5,8 +5,8 @@ import { Disc, type DiscState } from "@zention/design/components/disc"
 type Saving = { deviceOnly: boolean; online: boolean; waiting: number; error: string | null; refused?: number | boolean }
 
 /* The design's exact words. */
-function describe({ deviceOnly, online, waiting, error, refused }: Saving): [DiscState, string] {
-  if (deviceOnly) return ["empty", "Saved on this device only"]
+function describe({ deviceOnly, online, waiting, error, refused }: Saving, brief?: boolean): [DiscState, string] {
+  if (deviceOnly) return ["empty", brief ? "Saved" : "Saved on this device only"]
   if (error) return ["problem", "Sync problem, will retry"]
   if (!online) return ["dashed", waiting ? `Offline, ${waiting} to send` : "Offline"]
   if (refused) return ["problem", "Some changes were not saved to the server"]
@@ -15,8 +15,8 @@ function describe({ deviceOnly, online, waiting, error, refused }: Saving): [Dis
 }
 
 /** Says where the writing is now: the disc and its words. It takes what `useSyncStatus()` gives. */
-function SaveStatus({ deviceOnly, online, waiting, error, refused, className, ...props }: Omit<React.ComponentProps<"span">, keyof Saving> & Saving) {
-  const [disc, words] = describe({ deviceOnly, online, waiting, error, refused })
+function SaveStatus({ deviceOnly, online, waiting, error, refused, brief, className, ...props }: Omit<React.ComponentProps<"span">, keyof Saving> & Saving & { brief?: boolean }) {
+  const [disc, words] = describe({ deviceOnly, online, waiting, error, refused }, brief)
   const failed = disc === "problem"
 
   return (

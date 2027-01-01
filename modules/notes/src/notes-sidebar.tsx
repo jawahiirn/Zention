@@ -57,7 +57,7 @@ function ContinueWriting({ pages }: { pages: ({ id: string } & Partial<Note>)[] 
   const scene = coverOf(page);
   return (
     <Link to={`/notes/${page.id}`} className="block shrink-0 overflow-hidden rounded-lg bg-background md:hidden">
-      {scene && <Cover scene={scene} className="h-24 w-full" />}
+      {scene && <Cover scene={scene} className="h-27.5 w-full" />}
       <span className="block p-3">
         <span className="block text-xs text-muted-foreground">Continue writing</span>
         <span className="block truncate font-display font-bold">{page.title || "Untitled"}</span>

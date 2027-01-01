@@ -28,7 +28,7 @@ export function NotesPage() {
 
   return (
     <div className="h-full overflow-auto">
-      <section className="p-4 *:mx-auto *:max-w-2xl sm:px-6">
+      <section className="p-4 *:mx-auto *:max-w-2xl max-md:pt-0 sm:px-6">
         <Routes>
           <Route path="ideas" element={<IdeasPage />} />
           <Route path="trash" element={<TrashPage />} />
@@ -66,14 +66,14 @@ function NotePage({ onDelete }: { onDelete: (id: string) => void }) {
   const growth = growthOf(ideas.filter((i) => i.noteId === id).map((i) => i.stage));
   return (
     // The cover runs across the sheet; the writing under it keeps to a readable width.
-    <article key={id} className="max-w-none!">
+    <article key={id} data-page-open className="max-w-none!">
       {/* Along the top of the sheet. The save status is in the shell's header. */}
-      <div className="-mt-2 mb-2 flex h-9 items-center justify-end gap-1 max-md:fixed max-md:top-2 max-md:right-3 max-md:z-10 max-md:m-0">
+      <div className="-mt-2 mb-2 flex h-9 items-center justify-end gap-1 max-md:fixed max-md:top-2.5 max-md:right-2 max-md:z-10 max-md:m-0">
         <Where pages={rows} page={note} />
         <Button variant="ghost" size="icon" className="max-md:hidden" aria-label="Favourite" aria-pressed={!!note.favourite} onClick={() => void write(id, { favourite: !note.favourite })}><Star aria-hidden="true" className={cn(note.favourite && "fill-marigold text-marigold")} /></Button>
         <PageMenu title={note.title || "Untitled"} onIcon={() => setPicking(true)} onCover={() => setChanging(true)} favourite={!!note.favourite} onFavourite={() => void write(id, { favourite: !note.favourite })} onAddInside={() => void create(id)} onMove={() => setMoving(true)} onTrash={() => { void write(id, { deleted: true }); onDelete(id); navigate("/notes"); }} />
       </div>
-      {scene && <Cover scene={scene} growth={growth} className="mb-8 h-32 w-full rounded-lg md:h-42" />}
+      {scene && <Cover scene={scene} growth={growth} className="mb-5 h-31 w-full rounded-lg md:mb-8 md:h-42" />}
       <div className="mx-auto max-w-[39.5rem]">
         <Input className="h-auto w-full rounded-none border-0 bg-transparent p-0 font-display text-3xl font-bold shadow-none md:text-4xl md:pointer-coarse:text-4xl dark:bg-transparent" data-writing aria-label="Title" placeholder="Untitled" value={note.title ?? ""} onChange={(e) => void write(id, { title: e.target.value })} />
       <ListedEditor id={id} />

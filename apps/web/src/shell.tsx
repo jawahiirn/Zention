@@ -37,7 +37,8 @@ function Workspace() {
   const open = openOn === pathname;
   return (
     <div className="group/app flex h-dvh flex-col bg-sidebar">
-      <header data-slot="ground" className={cn("flex h-14 shrink-0 items-center gap-4 px-4", !top && "max-md:hidden")}>
+      {/* "You" on a phone is a plain sheet from the top, not the ground. */}
+      <header data-slot={first === "you" ? undefined : "ground"} className={cn("flex h-14 shrink-0 items-center gap-4 px-4", first === "you" && "bg-background", !top && "max-md:hidden")}>
         <Button variant="ghost" size="sm" className="-ml-2 hidden md:max-lg:inline-flex" aria-expanded={open} onClick={() => setOpenOn(open ? null : pathname)}>Menu</Button>
         {/* As wide as the sidebar, so that what follows starts where the sheet does. */}
         <div className="flex items-center gap-2 pl-1 lg:w-64">
@@ -54,10 +55,10 @@ function Workspace() {
       <main className={cn("flex min-h-0 flex-col md:flex-1 md:rounded-tl-xl md:bg-background", onList ? "max-md:order-first" : "flex-1 bg-background")}>
         {/* On a phone a page fills the screen, with the way back in the header's place. */}
         {!top && (
-          <div className="flex items-center gap-3 px-4 py-2 md:hidden">
-            <Link to={current ? `/${current.id}` : "/you"} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "-ml-2")}><ChevronLeft aria-hidden="true" />{current?.title ?? "You"}</Link>
-            {/* Room at the right for what the screen puts here, such as a page's menu. */}
-            <Status className="mr-12 ml-auto" />
+          <div className="flex h-14 shrink-0 items-center gap-3 px-4 md:hidden">
+            <Link to={current ? `/${current.id}` : "/you"} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "-ml-2")}><ChevronLeft className="size-5.5" aria-hidden="true" />{current?.title ?? "You"}</Link>
+            {/* Only an open page says it here. The room at the right is for its menu. */}
+            <Status brief className="mr-12 ml-auto hidden group-has-[[data-page-open]]/app:inline-flex" />
           </div>
         )}
         {/* Still there under a phone's list, so that what a module shows over the screen stays. */}
@@ -92,7 +93,7 @@ const You = () => (
       <h1 className="text-3xl">You</h1>
       <ModuleYouParts />
       {/* Between who is signed in and the list of devices. */}
-      <div className="order-1 flex flex-col gap-1 [&_[data-slot=page-row]]:after:pr-2 [&_[data-slot=page-row]]:after:text-muted-foreground [&_[data-slot=page-row]]:after:content-['›']"><ModuleNavItems /></div>
+      <div className="order-1 flex flex-col-reverse gap-1 [&_[data-slot=page-row]]:after:pr-2 [&_[data-slot=page-row]]:after:text-xl [&_[data-slot=page-row]]:after:text-muted-foreground [&_[data-slot=page-row]]:after:content-['›']"><ModuleNavItems /></div>
     </div>
   </div>
 );
@@ -125,6 +126,6 @@ function Sidebar({ modules, className }: { modules: ReturnType<typeof useTabs>; 
   );
 }
 
-function Status({ className }: { className?: string }) {
-  return <SaveStatus {...useSyncStatus()} className={className} />;
+function Status(props: { className?: string; brief?: boolean }) {
+  return <SaveStatus {...useSyncStatus()} {...props} />;
 }

@@ -25,12 +25,12 @@ export function IdeasPage() {
   const done = ideas.filter((i) => stageOf(i.stage) === "Done").length;
 
   return (
-    <article className="flex max-w-[39.5rem]! flex-col gap-6 md:gap-7 md:pt-14">
+    <article className="flex max-w-[39.5rem]! flex-col gap-6 max-md:pt-1 md:gap-7 md:pt-14">
       <h1 className="text-3xl font-bold md:text-2xl">Ideas</h1>
       {!ideas.length && <p className="text-muted-foreground">Add an idea block to a page, and it is listed here.</p>}
       <div role="group" aria-label="Show stage" className="grid grid-cols-4 gap-2 md:hidden">
         {STAGES.map((s) => (
-          <Button key={s} variant="outline" className={cn("h-auto flex-col gap-1 px-1 py-2", s === shown && "border-2 border-primary font-bold")} aria-pressed={s === shown} onClick={() => setTab(s)}><StageDisc stage={s} />{s}</Button>
+          <Button key={s} variant="outline" className={cn("h-auto flex-col gap-1 px-1 py-2 pointer-coarse:h-auto pointer-coarse:min-h-16 pointer-coarse:text-sm", s === shown && "border-2 border-primary font-bold")} aria-pressed={s === shown} onClick={() => setTab(s)}><StageDisc stage={s} />{s}</Button>
         ))}
       </div>
       {!ideas.some((i) => stageOf(i.stage) === shown) && ideas.length > 0 && <p className="text-muted-foreground md:hidden">Nothing is at this stage.</p>}
