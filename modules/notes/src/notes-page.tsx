@@ -2,7 +2,7 @@ import { useCollection } from "@zention/core";
 import { Button, Cover, Input, Message, cn, iconOf } from "@zention/design";
 import { Star } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Route, Routes, useLocation, useNavigate, useParams } from "react-router";
+import { Link, Route, Routes, useLocation, useNavigate, useParams } from "react-router";
 import { NoteEditor } from "./editor.tsx";
 import { useIdeaList } from "./idea-list.ts";
 import { PageMenu } from "./page-menu.tsx";
@@ -69,6 +69,7 @@ function NotePage({ onDelete }: { onDelete: (id: string) => void }) {
     <article key={id} className="max-w-none!">
       {/* Along the top of the sheet. The save status is in the shell's header. */}
       <div className="-mt-2 mb-2 flex h-9 items-center justify-end gap-1">
+        <Where pages={rows} page={note} />
         <Button variant="ghost" size="icon" aria-label="Favourite" aria-pressed={!!note.favourite} onClick={() => void write(id, { favourite: !note.favourite })}><Star aria-hidden="true" className={cn(note.favourite && "fill-marigold text-marigold")} /></Button>
         <PageMenu onIcon={() => setPicking(true)} onCover={() => setChanging(true)} favourite={!!note.favourite} onFavourite={() => void write(id, { favourite: !note.favourite })} onAddInside={() => void create(id)} onMove={() => setMoving(true)} onTrash={() => { void write(id, { deleted: true }); onDelete(id); navigate("/notes"); }} />
       </div>
@@ -81,6 +82,23 @@ function NotePage({ onDelete }: { onDelete: (id: string) => void }) {
       <MoveDialog id={id} pages={rows} open={moving} onOpenChange={setMoving} onMove={(parentId) => void write(id, { parentId })} />
       </div>
     </article>
+  );
+}
+
+/** The way down to this page. A phone has "‹ Pages" in its header instead. */
+function Where({ pages, page }: { pages: ({ id: string } & Partial<Note>)[]; page: Partial<Note> }) {
+  const tree = pageTree(pages);
+  const above: ({ id: string } & Partial<Note>)[] = [];
+  // A page moved offline can end up inside itself, so each is passed once.
+  for (let at = page.parentId ? tree.get(page.parentId) : undefined; at && !above.includes(at); at = at.parentId ? tree.get(at.parentId) : undefined) above.unshift(at);
+  const link = "shrink-0 max-w-40 truncate rounded-sm hover:bg-accent active:bg-accent";
+  return (
+    <nav aria-label="Where this page is" className="mr-auto flex min-w-0 items-center gap-1 overflow-hidden text-sm text-muted-foreground max-md:hidden">
+      <Link to="/notes" className={link}>Pages</Link>
+      {above.map((p) => <span key={p.id} className="contents"><span aria-hidden="true">/</span><Link to={`/notes/${p.id}`} className={link}>{p.title || "Untitled"}</Link></span>)}
+      <span aria-hidden="true">/</span>
+      <span className="truncate" aria-current="location">{page.title || "Untitled"}</span>
+    </nav>
   );
 }
 
