@@ -1,5 +1,5 @@
 import { useCore } from "@zention/core";
-import { Button, Dialog, DialogContent, DialogDescription, DialogTitle, Input, PageRow, PhoneBarItem } from "@zention/design";
+import { Button, Dialog, DialogContent, DialogDescription, DialogTitle, Input, PageRow, PhoneBarItem, cn } from "@zention/design";
 import { Search as Glass } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
@@ -31,9 +31,10 @@ export function Search({ pages, inBar }: { pages: Page[]; inBar?: boolean }) {
         </Button>
       )}
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="content-start max-md:h-[85dvh] md:top-24 md:w-140 md:translate-y-0">
-          <DialogTitle>Search</DialogTitle>
-          <DialogDescription>Titles and words of the pages on this device.</DialogDescription>
+        <DialogContent className="content-start gap-0 overflow-hidden p-0 pb-0 max-md:h-[85dvh] md:top-30 md:w-150 md:translate-y-0 md:pb-0">
+          {/* The drawing has no heading; a screen reader still gets one. */}
+          <DialogTitle className="sr-only">Search</DialogTitle>
+          <DialogDescription className="sr-only">Titles and words of the pages on this device.</DialogDescription>
           <Finder pages={pages} onClose={() => setOpen(false)} />
         </DialogContent>
       </Dialog>
@@ -63,22 +64,35 @@ function Finder({ pages, onClose }: { pages: Page[]; onClose: () => void }) {
   const results = find(here, texts, query);
   const go = (id: string) => { onClose(); navigate(`/notes/${id}`); };
   return (
-    <form onSubmit={(e) => { e.preventDefault(); if (results[0]) go(results[0].id); }}>
-      <Input autoFocus type="search" aria-label="Search for" placeholder="Search" value={query} onChange={(e) => setQuery(e.target.value)} />
-      {query.trim() && !results.length && <p className="pt-3 text-muted-foreground" role="status">Nothing found.</p>}
-      <ul className="pt-2" aria-label="Found">
-        {results.map(({ id, snippet }) => {
+    <form className="flex min-h-0 flex-col" onSubmit={(e) => { e.preventDefault(); if (results[0]) go(results[0].id); }}>
+      <div className="flex items-center gap-3 border-b px-4">
+        <Glass className="size-4.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+        <Input autoFocus type="search" aria-label="Search for" placeholder="Search" className="h-14 rounded-none border-0 bg-transparent px-0 text-base shadow-none focus-visible:ring-0 focus-visible:outline-0 dark:bg-transparent" value={query} onChange={(e) => setQuery(e.target.value)} />
+      </div>
+      {query.trim() && !results.length && <p className="p-4 text-muted-foreground" role="status">Nothing found.</p>}
+      <ul className="max-h-96 overflow-y-auto p-2 empty:hidden" aria-label="Found">
+        {results.map(({ id, snippet }, i) => {
           const page = tree.get(id)!;
+          const parent = page.parentId ? tree.get(page.parentId) : undefined;
           return (
             <li key={id}>
-              <PageRow className="h-auto py-1 pointer-coarse:h-auto" link={<button type="button" onClick={() => go(id)} />} picture={<PagePicture page={page} />}>
+              <PageRow className={cn("h-auto items-start py-2 pointer-coarse:h-auto", i === 0 && "bg-secondary shadow-[inset_3px_0_0_var(--primary)]")} link={<button type="button" onClick={() => go(id)} />} picture={<PagePicture page={page} />}>
                 <span className="block truncate">{page.title || "Untitled"}</span>
-                <span className="block truncate text-xs font-normal text-muted-foreground">{snippet}</span>
+                <span className="block truncate font-normal"><Marked text={snippet} word={query.trim()} /></span>
+                {parent && <span className="block truncate text-xs font-normal text-muted-foreground">In {parent.title || "Untitled"}</span>}
               </PageRow>
             </li>
           );
         })}
       </ul>
+      <p className="flex justify-between border-t px-5 py-3 text-xs text-muted-foreground"><span>Searches the pages on this device</span><span className="max-md:hidden">Enter to open</span></p>
     </form>
   );
+}
+
+/** The text with what was typed marked in it. */
+function Marked({ text, word }: { text: string; word: string }) {
+  const at = text.toLowerCase().indexOf(word.toLowerCase());
+  if (!word || at < 0) return text;
+  return <>{text.slice(0, at)}<mark className="rounded-sm bg-highlight px-0.5 text-foreground">{text.slice(at, at + word.length)}</mark>{text.slice(at + word.length)}</>;
 }
