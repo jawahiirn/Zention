@@ -44,7 +44,8 @@ The parts above were worked from 5 of the 31 drawings. The other 26 follow, agre
 - [x] Account and devices
 - [ ] Signed in with no pages: its own words
 - [x] Phone: page header, the list, search (no bar under it)
-- [ ] Phone: page menu, ideas, settings, log in, You
+- [x] Phone: ideas one stage at a time, and the page menu as a sheet
+- [ ] Phone: settings, log in, You
 - [ ] The other coloured versions (burgundy, indigo, sunny) and the growing covers
 
 ## Sync (step 1)

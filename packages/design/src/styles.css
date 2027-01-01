@@ -207,6 +207,12 @@
 }
 
 /* With "reduce motion" on, things simply appear. Not quite zero, so that "animation ended" is still told. */
+/* A menu marked data-sheet rises from the bottom of a phone, over a dimmed screen. */
+@media (max-width: 767px) {
+  [data-radix-popper-content-wrapper]:has(> [data-sheet]) { position: fixed !important; inset: auto 0 0 0 !important; transform: none !important; min-width: 0 !important; }
+  [data-sheet] { width: 100vw; border-radius: 1.25rem 1.25rem 0 0; padding-bottom: calc(1rem + env(safe-area-inset-bottom)); box-shadow: 0 0 0 100vmax var(--color-overlay); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
