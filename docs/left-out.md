@@ -77,7 +77,6 @@ More technical ones are in section 13 of [plan.md](plan.md) and section 10 of [t
 ## Loose ends
 
 - A stage changed on the Ideas page can be lost if another device, before the two meet, splits or moves that very idea's block: the editor then writes the block anew. No words are lost. Not tried.
-- **A new version of the app shows only after every Zention tab is closed.** Reloading is not enough, and the app does not say that a new version is waiting. Seen on the preview on 2026-12-30.
 - The old app's marketing page. It is in Git under the tag `release-1.1`, in `src/app/(marketing)`. See [next.md](next.md).
 - **The old backend is down.** Its Render service `zention` puts every change to `main` online by itself, so it broke on 2026-12-29 when the new API replaced the old code there. The new code never started there (the service calls a script it does not have), so it did not touch the old database. The last working version can be put back from Render's list of deploys.
 - The API has its own copy of `api/sync-cases.json`, in its `test` folder. When the cases change here, that copy must be replaced by hand.

@@ -78,7 +78,7 @@ Permanent delete waits until there is a trash to delete from.
 Done before this list: renewing tokens, the sign-in screen, the device list, the login pages, the Google client id and the forwarding of `/api`.
 
 - [ ] A marketing page at `/`. People who are signed in or have notes go straight to their notes. **Waiting for the owner:** its details
-- [ ] Say when a new version of the app is ready, with a button to load it
+- [x] Say when a new version of the app is ready, with a button to load it
 - [ ] Publish the Google project, which is in "Testing" now, before other people sign up
 
 ## The API (milestone 2)
