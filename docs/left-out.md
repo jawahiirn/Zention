@@ -54,6 +54,15 @@ Compared by screenshot, in Chrome at phone and desktop size. Not tried on a real
 - Restoring a copy does not list the pages that are joined with it.
 - Still to do: the words for "signed in with no pages", and comparing the growing covers.
 
+## Permanent delete: only half there (2027-01-02)
+
+- The app does not yet drop a row that arrives as `_gone`, and has no "delete for good" button. **Both are needed before anyone uses it.** The drawings show no such button.
+- Any member of a workspace can do it, as any member can already bin a page. A key that is not in the trash is passed over without an error. The owner may want otherwise.
+
+## Offline against the real API (2027-01-02)
+
+Tried once, with the API and its database on this computer and a test sign-in: writing offline then sending, a second device, and edits from both made offline. All passed. It was a script used once and not kept, and it does not cover the whole set of offline tests, or the online server.
+
 ## Skipped on purpose
 
 | What | Why |

@@ -16,6 +16,16 @@ The owner set steps 1 to 4 on 2026-12-31. Take the first unticked part of the fi
 
 The order of steps 5 to 7 is Claude's proposal. **The full editor comes last**, after everything else on this page and in "After that". The owner decided this on 2026-12-31. Today's editor gets fixes only.
 
+## Built on 2027-01-02, on the owner's computer only
+
+Nothing is pushed, so nothing is ticked. The owner looks at the screens first. In the API, each is a branch of its own from `main`:
+
+- `feat/backup`: `pnpm backup` saves the online database to this computer. **The owner has to add its address** (the API's `README.md`)
+- `feat/erase-workspaces`: what a workspace holds is erased 30 days after it was deleted
+- `feat/purge` (on nothing else): permanent delete of rows in the trash, with their text
+
+In this app, on top of the screen branches: the dropped field name is fixed, and the phone bar takes the theme's colours.
+
 ## Match the drawings (now)
 
 The owner agreed on 2027-01-01, themes and page icons included. It comes before anything else left on this page. The editor is not part of it. **A part is ticked only after its screenshot was looked at beside the drawing.**
