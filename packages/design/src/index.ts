@@ -8,6 +8,7 @@ export * from "./components/disc.tsx";
 export * from "./components/dropdown-menu.tsx";
 export * from "./components/field.tsx";
 export * from "./components/input.tsx";
+export * from "./components/logo.tsx";
 export * from "./components/message.tsx";
 export * from "./components/page-row.tsx";
 export * from "./components/phone-bar.tsx";
