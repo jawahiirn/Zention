@@ -72,13 +72,16 @@ function Workspace() {
         </div>
       </main>
       </div>
+      {/* On a phone's list the bar stands on the ground, so it takes the ground's colours. */}
       {bar && (
+        <div data-slot={onList ? "ground" : undefined} className="contents">
         <PhoneBar>
           {modules.map((m) => <PhoneBarItem key={m.id} asChild><NavLink to={`/${m.id}`} end aria-label={m.title}><List aria-hidden="true" /></NavLink></PhoneBarItem>)}
           <ModuleBarItems />
           <PhoneBarItem asChild><NavLink to="/you" aria-label="You"><User aria-hidden="true" /></NavLink></PhoneBarItem>
           <ModuleBarActions />
         </PhoneBar>
+        </div>
       )}
     </div>
   );
