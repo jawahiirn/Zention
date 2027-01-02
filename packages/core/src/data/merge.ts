@@ -24,7 +24,9 @@ export function mergeRow(current: Row | undefined, key: string, incoming: { fiel
   for (const [name, value] of Object.entries(incoming.fields)) {
     const stamp = incoming.at[name];
     if (isReserved(name) || !stamp) continue;
-    const seen = (next ?? current)?._at[name];
+    // Only stamps of its own: a field may be named like something every object has, such as "toString".
+    const stamps = (next ?? current)?._at;
+    const seen = stamps && Object.hasOwn(stamps, name) ? stamps[name] : undefined;
     if (seen !== undefined && seen >= stamp) continue;
     next ??= current ? { ...current, _at: { ...current._at } } : { id: key, _at: {} };
     next[name] = value;

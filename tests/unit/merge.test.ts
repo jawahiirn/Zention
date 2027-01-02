@@ -14,6 +14,10 @@ test("a repeat returns the very same row", () => {
   expect(applyOp(row, op({ title: "A" }, "1"))).toBe(row);
   expect(applyRow(row, row)).toBe(row);
 });
+test("a field named like something every object has is still written to a row that exists", () => {
+  const row = fold([op({ title: "A" }, "1"), op({ toString: "B", valueOf: 2 }, "2")]) as Record<string, unknown>;
+  expect([row.toString, row.valueOf]).toEqual(["B", 2]);
+});
 test("reserved names cannot be written", () => {
   const row = fold([op(JSON.parse('{"id":"evil","_at":{},"__proto__":{"x":1},"title":"ok"}'), "1")])!;
   expect(row.id).toBe("k");
