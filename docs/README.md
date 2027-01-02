@@ -2,9 +2,9 @@
 
 These documents are the project's **brain**. In any session, say **"check brain"** and Claude reads them before answering. Say **"add to the brain"** with whatever is on your mind, and Claude sorts it into the right document.
 
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 
-**Where things stand:** the new Zention is live at https://zention.netlify.app. It takes notes and works offline, but it has no sync: notes stay in the browser they were written in. Sign-in with Google works on the live site. **The API** has a repository of its own and is online at https://zention-api.onrender.com. Sign-in, workspaces and syncing work there; the live app uses it only for sign-in. The app's syncing is built and switched off. **The design system, sign-in as its own module, the new screens, "a copy you hold", ideas in one place with their history, and pages with drawn covers and search are built. The newest of these need a publish on Netlify, which the owner does. Sync still waits for the database backup.** The full editor comes last.
+**Where things stand:** the new Zention is live at https://zention.netlify.app. It takes notes and works offline, but it has no sync: notes stay in the browser they were written in. Sign-in with Google works on the live site. **The API** has a repository of its own and is online at https://zention-api.onrender.com. Sign-in, workspaces and syncing work there; the live app uses it only for sign-in. The app's syncing is built and switched off. **The design system, sign-in as its own module, the new screens, "a copy you hold", ideas in one place with their history, and pages with drawn covers and search are built and live (`main@cca2657`, published 2027-01-02). Sync still waits for the database backup.** The full editor comes last.
 
 ## Which document to open
 
@@ -38,7 +38,7 @@ The full rules for agents are in [CLAUDE.md](../CLAUDE.md).
 | The API online | Render, free service `zention-api`. Its settings, such as the Google client id and the number of proxies, are under "Environment" there. **A push to `main` of the API goes live by itself.** The service `zention` beside it is the old backend |
 | The API's database | Neon, free project `zention-api`. The other projects there are not used by the new API |
 | Live site | Netlify, project `zention`. A push to `main` only makes a preview at https://main--zention.netlify.app, so agents publish it after merging. To make it live, open that deploy in Netlify and choose "Publish deploy" |
-| Building `main` again in Netlify | open the newest `main` deploy, then Options, "Retry with latest branch commit". "Trigger deploy" fails: it looks for the old branch `develop` |
+| Building `main` again in Netlify | open the newest `main` deploy, then Options, "Retry with latest branch commit". "Trigger deploy" fails: it looks for the old branch `develop`. Netlify may say that production deploys are paused for lack of credits: "Publish deploy" on a finished `main` deploy still worked on 2027-01-02 |
 | Going back to the old app | in Netlify, publish the deploy `main@598c6d9` |
 | Old notes, accounts and images | Convex, Clerk and EdgeStore. **Keep all three running** until the data is moved |
 | Old Git branches | one backup file, `D:\Projects\Build\zention-old-branches.bundle` |
