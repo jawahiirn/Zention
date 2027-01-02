@@ -34,6 +34,7 @@ Newest first.
 - The screens must match the drawings, with their eight colour themes and drawn page icons. A screen is done only after it was compared by eye with its drawing. *(Owner, 2027-01-01)*
 - Every screen has the app's header. On a phone it is on Pages and "You"; a page that fills the screen has the way back in its place. *(Owner, 2027-01-01; what is in it is Claude's proposal)*
 - The phone's bar has icons only, each a circle like the pen button. *(Owner, 2027-01-01)*
+- The logo is a Z of two leaves, always black and white. It never takes a theme's colours. *(Owner, 2027-01-02)*
 - Sidebars are dark, not bright; pine keeps its pale one. A theme's bright colour is only in small things there, such as the new-note button. *(Owner, 2027-01-01)*
 **The product**
 - Six goals: own editor, independent modules, offline, AI with MCP, closer to Notion, user themes. See section 2 of [plan.md](plan.md).
