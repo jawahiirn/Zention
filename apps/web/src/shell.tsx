@@ -1,5 +1,5 @@
 import { CoreProvider, ModuleBarActions, ModuleBarItems, ModuleHeaderActions, ModuleNavItems, ModulePage, ModuleRoute, ModuleSidebars, ModuleYouParts, useCore, useModules, useSyncStatus, type Core } from "@zention/core";
-import { Button, PhoneBar, PhoneBarItem, SaveStatus, buttonVariants, cn } from "@zention/design";
+import { Button, Logo, PhoneBar, PhoneBarItem, SaveStatus, buttonVariants, cn } from "@zention/design";
 import { ChevronLeft, List, User } from "lucide-react";
 import { useState } from "react";
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useParams } from "react-router";
@@ -42,7 +42,7 @@ function Workspace() {
         <Button variant="ghost" size="sm" className="-ml-2 hidden md:max-lg:inline-flex" aria-expanded={open} onClick={() => setOpenOn(open ? null : pathname)}>Menu</Button>
         {/* As wide as the sidebar, so that what follows starts where the sheet does. */}
         <div className="flex items-center gap-2 pl-1 lg:w-64">
-          <img src="/icon.svg" alt="" className="size-6.5 rounded-sm" />
+          <Logo />
           <span className="font-display text-lg font-bold">Zention</span>
         </div>
         <ModuleHeaderActions />

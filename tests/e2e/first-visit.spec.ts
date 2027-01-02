@@ -12,6 +12,15 @@ test("with no page yet, a starter makes one that already has its first idea", as
   await expect(page.getByLabel("Note text").getByRole("button", { name: /Spark/ })).toHaveCount(1);
 });
 
+test("the logo is black, and white in dark mode", async ({ page }) => {
+  const square = page.locator('[data-slot="logo"] rect').first();
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/notes");
+  await expect(square).toHaveCSS("fill", "rgb(0, 0, 0)");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(square).toHaveCSS("fill", "rgb(255, 255, 255)");
+});
+
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 390, height: 800 } });
 

@@ -2,6 +2,12 @@
 
 Newest first. What is still to do is in [next.md](next.md).
 
+## 2027-01-02
+
+**The logo for dark mode** (`feat/logo-dark`): black on white, also when dark mode is chosen in Settings. The browser tab follows the device. Checked: build, unit and browser tests, and pictures in light and dark.
+
+**The new logo** (`feat/new-logo`): a white Z with a leaf at each end, on a black square, from three ideas. Not final: see [decisions.md](decisions.md). It is in the header, on the log in page, in the browser tab and on the installed app. The drawings and the design system have it too. Checked: build, unit and browser tests, and pictures of light, dark and coloured themes.
+
 ## 2027-01-01, after the owner's remarks on the drawings
 
 **The phone's bar is four circles** (`feat/phone-bar-circles`), all the size of the pen button, with icons and no words, as the owner asked. Screen readers still hear the names. Checked: build, unit and browser tests, and pictures in four looks.
