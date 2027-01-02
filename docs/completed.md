@@ -4,6 +4,8 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2027-01-02
 
+**Backup, erasing and permanent delete, in the API** (pushed at the owner's word): `pnpm backup` saves the online database to the owner's computer; what a workspace holds is erased 30 days after it was deleted; rows in the trash can be deleted for good, which the app does not use yet. Checked: 124 tests, types and build.
+
 **The tab's logo follows Settings** (`feat/tab-logo-settings`): choosing Light or Dark there also changes the logo in the browser tab; "Device" follows the device. Checked: build, unit and browser tests, and by asking Chrome which icon the tab uses.
 
 **The logo is "Quiet evening"** (`feat/evening-logo`), chosen by the owner: a setting sun over lines of writing, in place of the Z of two leaves. The browser tab has a simpler one with fewer lines. Checked: build, unit and browser tests, and pictures in light and dark.

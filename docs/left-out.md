@@ -16,7 +16,7 @@ What we skipped on purpose, what does not work yet, and what nobody has checked.
 
 ## Sync: not yet in the live app
 
-- Our own backup of the database. **The owner has to say where it goes**: a copy on this computer, or an online store.
+- No copy of the database has been made yet. `pnpm backup` saves one to the owner's computer once the owner adds the address. It runs only when someone runs it.
 - Turning sync on: the two settings `VITE_API_URL` and `VITE_TEXT_URL`, after the backup and the offline tests.
 - The whole set of offline tests has not run against the real API.
 
@@ -52,7 +52,7 @@ Compared by screenshot, in Chrome at phone and desktop size. Not tried on a real
 - The page menu has "Change icon" besides what is drawn.
 - Restoring a copy does not list the pages that are joined with it.
 
-## Permanent delete: only half there (2027-01-02)
+## Permanent delete: only in the API (2027-01-02)
 
 - The app does not yet drop a row that arrives as `_gone`, and has no "delete for good" button. **Both are needed before anyone uses it.** The drawings show no such button.
 - Any member of a workspace can do it, as any member can already bin a page. A key that is not in the trash is passed over without an error. The owner may want otherwise.
@@ -89,7 +89,6 @@ More technical ones are in section 13 of [plan.md](plan.md) and section 10 of [t
 - The old app's marketing page. It is in Git under the tag `release-1.1`, in `src/app/(marketing)`. See [next.md](next.md).
 - **The old backend is down.** Its Render service `zention` puts every change to `main` online by itself, so it broke on 2026-12-29 when the new API replaced the old code there. The new code never started there (the service calls a script it does not have), so it did not touch the old database. The last working version can be put back from Render's list of deploys.
 - The API has its own copy of `api/sync-cases.json`, in its `test` folder. When the cases change here, that copy must be replaced by hand.
-- Of the 7 `server` cases in that file, 2 do not run yet: the ones for `gone` and `would_loop`. They belong to parts that are not built.
-- Workspaces deleted more than 30 days ago can no longer be restored, but they are not erased yet. See [next.md](next.md).
+- Of the 7 `server` cases in that file, 1 does not run yet: the one for `would_loop`. It belongs to a part that is not built.
 - The API does not look at the header `X-Zention-Contract` yet, and never answers `app_too_old`. Needed before there is a second version of the contract.
 - Folders named `zention-profile-…` in the Windows Temp folder are left from tests and can be deleted.

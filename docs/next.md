@@ -16,14 +16,6 @@ The owner set steps 1 to 4 on 2026-12-31. Take the first unticked part of the fi
 
 The order of steps 5 to 7 is Claude's proposal. **The full editor comes last**, after everything else on this page and in "After that". The owner decided this on 2026-12-31. Today's editor gets fixes only.
 
-## Built on 2027-01-02, in the API, on the owner's computer only
-
-Not pushed: a push to the API's `main` goes live, and two of these erase data. Each is a branch of its own from `main`:
-
-- `feat/backup`: `pnpm backup` saves the online database to this computer. **The owner has to add its address** (the API's `README.md`)
-- `feat/erase-workspaces`: what a workspace holds is erased 30 days after it was deleted
-- `feat/purge` (on nothing else): permanent delete of rows in the trash, with their text
-
 ## Match the drawings (now)
 
 The owner agreed on 2027-01-01, themes and page icons included. It comes before anything else left on this page. The editor is not part of it. **A part is ticked only after its screenshot was looked at beside the drawing.**
@@ -66,7 +58,7 @@ The split is Claude's proposal. It follows [the contract](api/contract.md). The 
 - [x] Open and save one page's text, with access checks
 - [x] Tell devices when rows change
 - [x] Close documents when someone is removed
-- [ ] Our own backup of the online database. It must be in place before real notes are stored
+- [ ] The first copy from our own backup (see "Start" below). It must be in place before real notes are stored
 
 **In this app**
 - [x] Sync requests carry the sign-in and renew it
@@ -100,7 +92,8 @@ On the owner's computer it is in `D:\Projects\Build\nestjs\zention-api`. It is o
 - [x] Database connection and the first migration
 - [x] The contract's error format and response headers
 - [x] Put it online: the server on Render, the database on Neon, both free and in Singapore
-- [ ] Our own backup of the online database, before real notes are stored there. Neon's free plan goes back only 6 hours
+- [x] The command that saves our own copy of the online database: `pnpm backup`
+- [ ] Make the first copy, before real notes are stored there. Neon's free plan goes back only 6 hours. **The owner has to add the address** (the API's `README.md`)
 
 **Sign-in**
 - [x] Tables for people and sessions (one session is one signed-in device)
@@ -121,14 +114,15 @@ On the owner's computer it is in `D:\Projects\Build\nestjs\zention-api`. It is o
 - [x] Accepting and declining invitations
 - [x] Deleting a workspace. Nothing in it is erased
 - [x] Undoing that within 30 days
-- [ ] Erasing a workspace 30 days after it was deleted
+- [x] Erasing a workspace 30 days after it was deleted
 
 **Sync for rows**
 - [x] The merge rule alone, passing `api/sync-cases.json`
 - [x] Receiving changes from a device
 - [x] Sending changes to a device, in a safe order
 - [x] Refusals and limits: `clock_ahead`, 200 ops and 1 MB per request, 64 KB per op. Bad names and stamps are refused already.
-- [ ] Permanent delete
+- [x] Permanent delete in the API
+- [ ] Permanent delete in the app: drop a row that arrives as `_gone`, then a "delete for good" button in the trash
 
 **Sync for page text**
 - [x] Tickets for the live connection
