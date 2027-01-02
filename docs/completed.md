@@ -4,6 +4,10 @@ Newest first. What is still to do is in [next.md](next.md).
 
 ## 2027-01-02
 
+**The tab's logo follows Settings** (`feat/tab-logo-settings`): choosing Light or Dark there also changes the logo in the browser tab; "Device" follows the device. Checked: build, unit and browser tests, and by asking Chrome which icon the tab uses.
+
+**The logo is "Quiet evening"** (`feat/evening-logo`), chosen by the owner: a setting sun over lines of writing, in place of the Z of two leaves. The browser tab has a simpler one with fewer lines. Checked: build, unit and browser tests, and pictures in light and dark.
+
 **The logo for dark mode** (`feat/logo-dark`): black on white, also when dark mode is chosen in Settings. The browser tab follows the device. Checked: build, unit and browser tests, and pictures in light and dark.
 
 **The new logo** (`feat/new-logo`): a white Z with a leaf at each end, on a black square, from three ideas. Not final: see [decisions.md](decisions.md). It is in the header, on the log in page, in the browser tab and on the installed app. The drawings and the design system have it too. Checked: build, unit and browser tests, and pictures of light, dark and coloured themes.

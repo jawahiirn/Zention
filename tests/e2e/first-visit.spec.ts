@@ -21,6 +21,20 @@ test("the logo is black, and white in dark mode", async ({ page }) => {
   await expect(square).toHaveCSS("fill", "rgb(255, 255, 255)");
 });
 
+test("the browser tab's logo follows the device, until a mode is chosen in Settings", async ({ page }) => {
+  const shown = () => page.evaluate(() => [...document.querySelectorAll<HTMLLinkElement>('link[rel="icon"]')]
+    .filter((icon) => matchMedia(icon.media).matches).map((icon) => icon.getAttribute("href")));
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/settings");
+  expect(await shown()).toEqual(["/tab.svg"]);
+  await page.getByRole("button", { name: "Dark" }).click();
+  await expect.poll(shown).toEqual(["/tab-dark.svg"]);
+  await page.reload();
+  await expect.poll(shown).toEqual(["/tab-dark.svg"]);
+  await page.getByRole("button", { name: "Device" }).click();
+  await expect.poll(shown).toEqual(["/tab.svg"]);
+});
+
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 390, height: 800 } });
 
