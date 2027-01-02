@@ -52,7 +52,6 @@ Compared by screenshot, in Chrome at phone and desktop size. Not tried on a real
 - A phone's list keeps the "Ideas" row, which the drawing leaves out: it is the only way there.
 - The page menu has "Change icon" besides what is drawn.
 - Restoring a copy does not list the pages that are joined with it.
-- Still to do: the words for "signed in with no pages", and comparing the growing covers.
 
 ## Permanent delete: only half there (2027-01-02)
 

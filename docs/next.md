@@ -16,15 +16,13 @@ The owner set steps 1 to 4 on 2026-12-31. Take the first unticked part of the fi
 
 The order of steps 5 to 7 is Claude's proposal. **The full editor comes last**, after everything else on this page and in "After that". The owner decided this on 2026-12-31. Today's editor gets fixes only.
 
-## Built on 2027-01-02, on the owner's computer only
+## Built on 2027-01-02, in the API, on the owner's computer only
 
-Nothing is pushed, so nothing is ticked. The owner looks at the screens first. In the API, each is a branch of its own from `main`:
+Not pushed: a push to the API's `main` goes live, and two of these erase data. Each is a branch of its own from `main`:
 
 - `feat/backup`: `pnpm backup` saves the online database to this computer. **The owner has to add its address** (the API's `README.md`)
 - `feat/erase-workspaces`: what a workspace holds is erased 30 days after it was deleted
 - `feat/purge` (on nothing else): permanent delete of rows in the trash, with their text
-
-In this app, on top of the screen branches: the dropped field name is fixed, and the phone bar takes the theme's colours.
 
 ## Match the drawings (now)
 
@@ -52,11 +50,11 @@ The parts above were worked from 5 of the 31 drawings. The other 26 follow, agre
 - [x] Restoring a copy (without the list of pages that are joined with the copy)
 - [x] Log in: the drawn balcony beside the form
 - [x] Account and devices
-- [ ] Signed in with no pages: its own words
+- [x] Signed in with no pages: its own words
 - [x] Phone: page header, the list, search (no bar under it)
 - [x] Phone: ideas one stage at a time, and the page menu as a sheet
 - [x] Phone: settings, log in, You
-- [ ] The other coloured versions (burgundy, indigo, sunny) and the growing covers
+- [x] The other coloured versions (burgundy, indigo, sunny) and the growing covers
 
 ## Sync (step 1)
 
@@ -157,7 +155,7 @@ The owner decided this on 2026-12-31. The screens were in `apps/web/src/account`
 ## Small fixes in this app
 
 - [x] Browser tests run in two worktrees at once: each checkout has ports of its own and reuses no server (`fix/e2e-own-ports`)
-- [ ] `packages/core/src/data/merge.ts` drops a field named like something every object has, such as `toString`, when the row already exists. The contract allows such names, and the API keeps them
+- [x] `packages/core/src/data/merge.ts` drops a field named like something every object has, such as `toString`, when the row already exists. The contract allows such names, and the API keeps them
 
 ## Move to the new design (steps 2 and 4)
 

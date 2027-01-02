@@ -237,7 +237,7 @@ The sidebar, the full-width cover, the first-visit screen, the phone's Pages, Se
 
 ## Screens matched to the drawings (2027-01-01)
 
-Desktop and phone screens brought closer to the drawings, screen by screen. Checked with 81 unit and 36 browser tests, and by screenshots in Chrome. **On local branches only: not pushed or published**, at the owner's request, until the owner has looked. What still differs is in [left-out.md](left-out.md).
+Desktop and phone screens brought closer to the drawings, screen by screen. Checked with 81 unit and 36 browser tests, and by screenshots in Chrome. Kept local until the owner said to push and publish, on 2027-01-02. What still differs is in [left-out.md](left-out.md).
 
 ## Checks at the last code change
 
