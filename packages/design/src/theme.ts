@@ -37,7 +37,17 @@ export function applyLook(look: Look, root: HTMLElement = document.documentEleme
   // Pine is what the app looks like with no theme named.
   if (look.theme === "pine" || look.theme === "own") delete root.dataset.theme; else root.dataset.theme = look.theme;
   if (look.mode === "device") delete root.dataset.mode; else root.dataset.mode = look.mode;
+  showTabIcon(look.mode, root.ownerDocument);
   applyTheme({ primary: look.theme === "own" ? look.own : undefined, "reading-font": READING[look.font] }, root);
+}
+
+/** The browser tab has a logo for light and one for dark. The device picks one, unless someone chose a mode. */
+function showTabIcon(mode: Look["mode"], page: Document) {
+  const device = { light: "not (prefers-color-scheme: dark)", dark: "(prefers-color-scheme: dark)" };
+  for (const icon of page.querySelectorAll<HTMLLinkElement>("link[data-tab-icon]")) {
+    const own = icon.dataset.tabIcon as "light" | "dark";
+    icon.media = mode === "device" ? device[own] : mode === own ? "all" : "not all";
+  }
 }
 
 export function saveLook(look: Look) {

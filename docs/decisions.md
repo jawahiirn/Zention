@@ -34,7 +34,7 @@ Newest first.
 - The screens must match the drawings, with their eight colour themes and drawn page icons. A screen is done only after it was compared by eye with its drawing. *(Owner, 2027-01-01)*
 - Every screen has the app's header. On a phone it is on Pages and "You"; a page that fills the screen has the way back in its place. *(Owner, 2027-01-01; what is in it is Claude's proposal)*
 - The phone's bar has icons only, each a circle like the pen button. *(Owner, 2027-01-01)*
-- The logo is "Quiet evening": a setting sun whose light becomes lines of writing. White on black, turned around in dark mode, never a theme's colours. *(Owner, 2027-01-02)* It was compared with 3,480 known logos by shape; a legal check is still needed before a launch.
+- The logo is "Quiet evening": a setting sun whose light becomes lines of writing. White on black, turned around in dark mode, never a theme's colours. The browser tab follows the mode chosen in Settings too. *(Owner, 2027-01-02)* It was compared with 3,480 known logos by shape; a legal check is still needed before a launch.
 - Sidebars are dark, not bright; pine keeps its pale one. A theme's bright colour is only in small things there, such as the new-note button. *(Owner, 2027-01-01)*
 **The product**
 - Six goals: own editor, independent modules, offline, AI with MCP, closer to Notion, user themes. See section 2 of [plan.md](plan.md).
